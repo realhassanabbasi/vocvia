@@ -1370,13 +1370,13 @@
     document.querySelector('.brand').focus({preventScroll:true});
     window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
   });
-  // Trigger the stagger when the lettering itself reaches the viewport.
+  // Reset only when the logo is offscreen. Without an observer it stays sharp.
   if ('IntersectionObserver' in window) {
-    const steps = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) $('site-ending').classList.remove('stepping');
-      else if (entry.intersectionRatio >= .12) $('site-ending').classList.add('stepping');
-    }, {threshold:[0,.12]});
-    steps.observe(document.querySelector('.footer-mark'));
+    const footer = $('site-ending');
+    const focusFooter = new IntersectionObserver(entries => {
+      footer.classList.toggle('defocused', !entries[entries.length - 1].isIntersecting);
+    });
+    focusFooter.observe(footer.querySelector('.footer-mark'));
   }
   updateHero();
 

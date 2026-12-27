@@ -51,7 +51,7 @@ diagram. Other words without a dedicated diagram use a short letter mark.
 
 On desktop, the hero scales with the window height to keep search visible.
 As you scroll, the wordmark and speaker zoom out at different speeds. The footer
-letters rise in sequence as they come into view. Browsers
+wordmark comes into focus as it enters the screen. Links stay sharp. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
 uses a two-sided page turn where View Transitions are available, with a
 single-page entrance on older browsers. Enable reduced motion on your device

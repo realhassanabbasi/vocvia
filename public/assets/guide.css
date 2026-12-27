@@ -434,7 +434,7 @@ select{cursor:pointer;max-width:208px}
 .graph-node:not(:disabled):active{transform:translate(-50%,-50%)}
 .graph-node.central{background:var(--link);color:var(--bg);font-weight:650}
 .graph-foot{font-size:10px}
-/* Each letter steps up through the baseline as the footer comes into view. */
+/* Footer navigation stays sharp while the wordmark comes into focus. */
 .site-ending{background:var(--tint);color:var(--ink)}
 .footer-inner{padding:22px 0 max(44px,env(safe-area-inset-bottom))}
 .footer-top,.footer-base,.footer-nav,.share-links,#back-top{display:flex;align-items:center}
@@ -444,10 +444,10 @@ select{cursor:pointer;max-width:208px}
 .site-ending :is(a,button){min-height:44px;display:flex;align-items:center;font-weight:520}
 .site-ending :is(a,button):is(:hover,:focus-visible){color:var(--muted)}
 #back-top{gap:10px}
-#back-top svg{color:var(--accent);stroke-width:2.5;transition:transform .32s steps(3)}
+#back-top svg{color:var(--accent);stroke-width:2.5;transition:transform .28s ease-out}
 #back-top:hover svg{transform:translate(4px,-4px)}
 .footer-base{align-items:end;margin-top:clamp(42px,5.4vw,78px)}
-.footer-mark{color:var(--ink);width:36%;overflow:hidden}
+.footer-mark{color:var(--ink);width:36%}
 .footer-mark svg{width:100%;height:auto;stroke:none;fill:currentColor;display:block}
 .byline{text-align:right;display:flex;flex-direction:column-reverse;gap:16px}
 .byline>span{font-size:14px;color:var(--muted)}
@@ -463,16 +463,12 @@ select{cursor:pointer;max-width:208px}
   .byline>span{font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .footer-mark use:nth-child(2){--beat:85ms}
-  .footer-mark use:nth-child(3){--beat:170ms}
-  .footer-mark use:nth-child(4){--beat:255ms}
-  .footer-mark use:nth-child(5){--beat:340ms}
-  .footer-mark use:nth-child(6){--beat:425ms}
-  .stepping .footer-mark use{animation:rise-letter .63s cubic-bezier(.2,.8,.2,1) var(--beat,0ms) backwards}
-  .stepping .byline>*{animation:rise-credit .5s ease-out .42s backwards}
-  .stepping .byline>span{animation-delay:.58s}
-  @keyframes rise-letter{from{transform:translateY(103%)}}
-  @keyframes rise-credit{from{transform:translateY(20px);opacity:0}}
+  .footer-mark:not(:focus-visible) svg{transition:filter .85s cubic-bezier(.22,.62,.3,1),opacity .7s ease-out}
+  .byline>span{transition:filter .55s ease-out,opacity .55s ease-out}
+  .site-ending.defocused .footer-mark:not(:focus-visible) svg{
+    filter:blur(clamp(9px,2.8vw,16px));opacity:.48;transition:none
+  }
+  .site-ending.defocused .byline>span{filter:blur(4px);opacity:.5;transition:none}
 }
 
 @keyframes slide{from{transform:translateX(12%);opacity:0}}
