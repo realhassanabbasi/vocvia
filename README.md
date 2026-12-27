@@ -50,8 +50,9 @@ uses a separate pearl-suit portrait. Each Practical skills term has its own
 diagram. Other words without a dedicated diagram use a short letter mark.
 
 On desktop, the hero scales with the window height to keep search visible.
-As you scroll, the wordmark and speaker zoom out at different speeds. The footer
-wordmark comes into focus as it enters the screen. Links stay sharp. Browsers
+As you scroll, the wordmark and speaker zoom out at different speeds. The centered
+header slides away on downward scroll and returns on upward scroll. The footer
+keeps the social links and a shortcut back to the top. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
 uses a two-sided page turn where View Transitions are available, with a
 single-page entrance on older browsers. Enable reduced motion on your device

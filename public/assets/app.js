@@ -343,7 +343,6 @@
     setView(button.dataset.view);
   }));
   const navMoreGroup = $('nav-more-group'), navMoreTrigger = $('nav-more-trigger');
-  navMoreTrigger.setAttribute('aria-label', 'More pages');
   navMoreTrigger.addEventListener('click', () => setMoreMenuOpen($('nav-more-menu').hidden));
   navMoreGroup.addEventListener('focusout', event => {
     if (event.relatedTarget && !navMoreGroup.contains(event.relatedTarget)) closeMoreMenu();
@@ -1370,14 +1369,24 @@
     document.querySelector('.brand').focus({preventScroll:true});
     window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
   });
-  // Reset only when the logo is offscreen. Without an observer it stays sharp.
-  if ('IntersectionObserver' in window) {
-    const footer = $('site-ending');
-    const focusFooter = new IntersectionObserver(entries => {
-      footer.classList.toggle('defocused', !entries[entries.length - 1].isIntersecting);
-    });
-    focusFooter.observe(footer.querySelector('.footer-mark'));
+  // Ignore small scroll reversals and elastic overscroll at either edge.
+  const topbar = document.querySelector('.topbar');
+  let lastY = 0;
+  function revealNav() {
+    topbar.classList.remove('tucked');
+    lastY = Math.max(0, scrollY);
   }
+  function trackNav() {
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    if (y < 80 || !$('nav-more-menu').hidden || topbar.querySelector(':focus-visible')) {
+      revealNav();
+    } else if (Math.abs(y - lastY) >= 14) {
+      topbar.classList.toggle('tucked', y > lastY);
+      lastY = y;
+    }
+  }
+  topbar.addEventListener('focusin', revealNav);
+  window.addEventListener('scroll', trackNav, {passive:true});
   updateHero();
 
   // Keyboard shortcut and initial render.

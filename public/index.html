@@ -25,7 +25,7 @@
   <link rel="icon" href="/assets/vocvia.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=10">
+  <link rel="stylesheet" href="/assets/guide.css?v=11">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -74,11 +74,11 @@
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
         <div id="nav-more-group">
-          <button id="nav-more-trigger" aria-label="More pages" aria-controls="nav-more-menu" aria-expanded="false">
-            Menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          <button id="nav-more-trigger" aria-label="Menu" aria-controls="nav-more-menu" aria-expanded="false">
+            <span>Menu</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
           </button>
           <nav id="nav-more-menu" aria-label="More pages" hidden>
-            <button class="nav-tab mobile-link" data-view="home">Home</button>
+            <button class="nav-tab mobile-link active" aria-current="page" data-view="home">Home</button>
             <button class="nav-tab mobile-link" data-view="terms">Terms</button>
             <button class="nav-tab mobile-link" data-view="fields">Fields</button>
             <button class="nav-tab mobile-link" data-view="prompts">Prompt studio</button>
@@ -245,28 +245,17 @@
       <div class="saved-empty" id="saved-empty" hidden><div>⌑</div><h2>No saved terms yet</h2><p>Tap Save on a term to keep it here.</p><button class="dark-action" type="button" data-view="terms">Browse terms</button></div>
   </section>
   </main>
-  <footer class="site-ending" id="site-ending">
+  <footer class="site-ending">
     <div class="footer-inner">
-      <div class="footer-top">
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <button data-view="terms">Terms</button><button data-view="fields">Fields</button><button data-view="prompts">Prompts</button>
-        </nav>
-        <button id="back-top" aria-label="Back to top">Top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h5v-5h5V9h5V4h2"/></svg></button>
-      </div>
-      <div class="footer-base">
-        <a class="footer-mark" href="#home" data-view="home" aria-label="Vocvia home">
-          <svg viewBox="0 0 491 249" fill-rule="evenodd" aria-hidden="true">
-            <use href="#letter-v"/><use href="#letter-o"/><use href="#letter-c"/><use href="#letter-v" x="270"/><use href="#letter-i"/><use href="#letter-a"/>
-          </svg>
-        </a>
-        <div class="byline"><span>© 2026 Hassan Abbasi</span>
-          <div class="share-links" aria-label="Social profile links">
-            <a href="https://www.linkedin.com/in/hassanxabbasi" target="_blank" rel="noopener noreferrer" aria-label="Visit the LinkedIn profile"><span>LinkedIn</span></a>
-            <a href="https://www.instagram.com/realhassanabbasi" target="_blank" rel="noopener noreferrer" aria-label="Visit the Instagram profile"><span>Instagram</span></a>
-            <a href="https://wa.me/923355780832" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp"><span>WhatsApp</span></a>
-          </div>
-        </div>
-      </div>
+      <span class="credit">© 2026 Hassan Abbasi</span>
+      <nav class="share-links" aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/hassanxabbasi" target="_blank" rel="noopener noreferrer" aria-label="Visit the LinkedIn profile"><span>LinkedIn</span></a>
+        <a href="https://www.instagram.com/realhassanabbasi" target="_blank" rel="noopener noreferrer" aria-label="Visit the Instagram profile"><span>Instagram</span></a>
+        <a href="https://wa.me/923355780832" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp"><span>WhatsApp</span></a>
+      </nav>
+      <button id="back-top" type="button">Back to top
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+      </button>
     </div>
   </footer>
   <div class="modal-backdrop" id="term-modal" hidden>
@@ -283,6 +272,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toast-message">Done</span></div>
   <!-- Term data now streams after first paint (see streamTermData in app.js). -->
   <script defer src="/assets/term-icons.js?v=1"></script>
-  <script defer src="/assets/app.js?v=guide10"></script>
+  <script defer src="/assets/app.js?v=guide11"></script>
 </body>
 </html>
