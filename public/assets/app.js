@@ -276,7 +276,7 @@
       tab.classList.toggle('active', active);
       if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
-    $('nav-more-trigger').classList.toggle('active', ['map', 'paths', 'practice'].includes(name));
+    $('nav-more-trigger').classList.toggle('active', ['map', 'paths', 'practice', 'saved'].includes(name));
     if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     if (name === 'saved') renderSaved();
     if (name === 'paths') renderPaths();
@@ -296,7 +296,7 @@
     document.documentElement.dataset.theme = theme;
     $('theme-toggle').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     $('theme-toggle').title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141615' : '#faf9f5';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141615' : '#ffffff';
     if (persist) { try { localStorage.setItem('vocvia-concept-theme', theme); } catch {} }
   }
   applyTheme(storedTheme || document.documentElement.dataset.theme || 'light', false);
@@ -335,7 +335,6 @@
     if (event.key === 'Escape') { closeMoreMenu(); closeAllSearchSuggestions(); }
   });
   // Field rows use real examples and counts from the catalogue.
-  const highlights = ['Web design', 'AI agents', 'Graphic design', 'Video Editing', 'Marketing'];
   const samples = {
     'Web design': ['Responsive design', 'Wireframe', 'Accessibility'],
     'AI agents': ['System prompt', 'Tool use', 'Context window'],
@@ -388,23 +387,19 @@
       `<p class="empty-state">${q ? 'No matching fields. Try a shorter search.' : 'Loading fields…'}</p>`;
   }
   $('field-query').addEventListener('input', filterFields);
-  for (const grid of [$('fields-grid'), $('featured-fields')]) {
-    grid.addEventListener('click', event => {
-      const link = event.target.closest('[data-home-field]');
-      if (!link) return;
-      event.preventDefault();
-      selectedField = link.dataset.homeField;
-      selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
-      $('explore-query').value = '';
-      setView('terms');
-    });
-  }
-  function renderHomeFields() {
+  $('fields-grid').addEventListener('click', event => {
+    const link = event.target.closest('[data-home-field]');
+    if (!link) return;
+    event.preventDefault();
+    selectedField = link.dataset.homeField;
+    selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+    $('explore-query').value = '';
+    setView('terms');
+  });
+  function renderDirectoryAndDailyTerm() {
     entries = new Map(fields.map(field => [field, []]));
     for (const term of terms) entries.get(term.field).push(term);
-    $('featured-fields').innerHTML = highlights.filter(f => entries.has(f)).map(fieldRow).join('');
     filterFields();
-    $('field-total').textContent = fields.length || '';
     $('terms-page-count').textContent = terms.length.toLocaleString();
     $('fields-page-count').textContent = String(fields.length);
     const dayNumber = Math.floor(Date.now() / 86400000);
@@ -477,11 +472,6 @@
   $('home-search').addEventListener('input', debounce(() => renderSearchSuggestions('home-search', 'home-suggestions'), 180));
   $('home-search').addEventListener('focus', () => renderSearchSuggestions('home-search', 'home-suggestions'));
   bindSuggestionKeyboard('home-search', 'home-suggestions');
-  document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {
-    $('home-search').value = button.dataset.query;
-    $('explore-query').value = button.dataset.query;
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
-  }));
 
   // Explorer
   function renderFilters() {
@@ -1046,7 +1036,7 @@
     refreshAfterTerms();
   }
   function refreshAfterTerms() {
-    renderHomeFields();
+    renderDirectoryAndDailyTerm();
     initPromptFields();
     initQuizFields();
     updateCounts();
@@ -1059,7 +1049,7 @@
   }
 
   // Keyboard shortcut and initial render.
-  renderHomeFields(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter();
+  renderDirectoryAndDailyTerm(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter();
   function followAddress() {
     if (!$('term-modal').hidden) closeModal();
     const name = location.hash.slice(1);

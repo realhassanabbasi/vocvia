@@ -13,7 +13,7 @@ and a prompt that actually gets the result.
 
 ## Interface preview
 
-![Vocvia homepage with search and field directory](docs/Vocvia-home.jpg)
+![Vocvia homepage with a speaker, microphones and vocabulary search](docs/Vocvia-home.jpg)
 
 <details>
 <summary>Mobile views of Home, Terms and Fields</summary>
@@ -38,7 +38,7 @@ and a prompt that actually gets the result.
 - **Saved** — bookmark term notes and export them.
 
 The catalogue loads in chunks as you browse. The interface uses locally
-hosted DM Sans, a custom Vocvia wordmark and a reading figure. It supports
+hosted DM Sans, a custom Vocvia wordmark and the original seated speaker artwork. It supports
 light and dark themes, keyboard navigation and reduced motion.
 
 ## Tech
@@ -65,7 +65,7 @@ public/
     app.js                search, term notes, prompts, paths, practice,
                           saved notes, local progress
     vocvia-terms*.js      ordered static catalogue chunks (loaded on demand)
-    reader.webp           home illustration
+    subject-no-bg.webp    original speaker artwork
     vocvia.svg            brand icon
     dm-sans.woff          local font (see dm-sans-LICENSE.txt)
 src/worker.js             Cloudflare Worker: assets + /api signup endpoint
