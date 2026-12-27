@@ -1,0 +1,8 @@
+# Animation glossary sources
+
+- Adobe, [12 Principles of Animation](https://www.adobe.com/creativecloud/animation/discover/principles-of-animation.html) — opened and read for the explanations of squash and stretch, anticipation, staging, pose-to-pose versus straight-ahead methods, follow-through, spacing, arcs, secondary action, timing, exaggeration, solid drawing, and appeal.
+- Blender Manual, [Editing Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html) — opened and read for keyframe insertion/deletion, keying sets, Auto Keyframe, and editing keys in the Graph Editor and Dope Sheet.
+- Blender Manual, [Armatures](https://docs.blender.org/manual/en/latest/animation/armatures/index.html) — opened and read for bones, hierarchy, posing, skinning, and bone constraints in character-rig workflows.
+- OpenEXR, [Technical Introduction](https://openexr.com/en/latest/TechnicalIntroduction.html) — opened and read for channels and data types, alpha conventions, display/data windows, pixel sampling, scanlines, tiles, mipmaps/ripmaps, and deep images.
+- OpenTimelineIO, [Documentation](https://opentimelineio.readthedocs.io/en/v0.18.1/) — opened and read for editorial interchange, timeline structures, clips, tracks, transitions, markers, metadata, and external media references.
+- Animation Mentor, [Straight Ahead Action and Pose to Pose](https://www.animationmentor.com/blog/straight-ahead-action-and-pose-to-pose-the-12-basic-principles-of-animation/) — opened and read for the practical distinction between sequential drawing and planned key poses, and the common mixed approach.
