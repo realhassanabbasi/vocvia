@@ -303,6 +303,14 @@
   applyTheme(storedTheme || document.documentElement.dataset.theme || 'light', false);
   $('theme-toggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
+  // Repeat the hero gesture on arrival so a quick tap can still see it.
+  for (const link of document.querySelectorAll('.side-link')) {
+    const heading = $(link.dataset.view + '-title');
+    const symbol = link.querySelector('svg').cloneNode(true);
+    symbol.classList.add('arrival-icon');
+    heading.before(symbol);
+  }
+
   // Multi-view navigation
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', event => {
     event.preventDefault();
@@ -391,14 +399,36 @@
   }
   setLayout(readStore('vocvia-layout', 'covers') === 'list' ? 'list' : 'covers');
   for (const id of ['list','covers']) $(id).addEventListener('click', () => {
+    if ($(id).getAttribute('aria-pressed') === 'true') return;
+    const grid = $('fields-grid');
+    const art = Array.from(grid.querySelectorAll('.art'));
+    const before = art.map(item => item.getBoundingClientRect());
     setLayout(id);
+    if (!reducedMotion.matches && grid.animate) {
+      const after = art.map(item => item.getBoundingClientRect());
+      art.forEach((item, i) => {
+        const a = before[i], b = after[i];
+        if (!b.width || b.top > innerHeight || b.bottom < 0) return;
+        const x = a.left - b.left, y = a.top - b.top;
+        item.animate([
+          { transform: `translate(${x}px,${y}px) scale(${a.width / b.width})` },
+          { transform:'none' }
+        ], {duration:360, easing:'cubic-bezier(.2,.8,.2,1)'});
+      });
+    }
     writeStore('vocvia-layout',id);
   });
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const rail = $('rail');
+  const railThumb = $('rail-thumb');
   function syncRail() {
-    $('previous-guide').disabled = rail.scrollLeft <= 2;
-    $('next-guide').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    const width = rail.clientWidth, total = rail.scrollWidth;
+    if (!width || !total) return;
+    const left = Math.min(Math.max(rail.scrollLeft, 0), total - width);
+    $('previous-guide').disabled = left <= 2;
+    $('next-guide').disabled = left >= total - width - 2;
+    railThumb.style.transform = `translateX(${left / total * 100}%) scaleX(${width / total})`;
   }
   function moveRail(direction) {
     const step = rail.children[1]?.offsetLeft - rail.children[0]?.offsetLeft;
@@ -470,6 +500,7 @@
   }
   function syncDailySave(term) {
     const isSaved = saved.has(term.name);
+    $('home-day-save').setAttribute('aria-pressed',String(isSaved));
     $('home-day-save').innerHTML = isSaved ? 'Saved <span>✓</span>' : 'Save note <span>＋</span>';
   }
   $('home-search-form').addEventListener('submit', event => {
@@ -533,6 +564,10 @@
     const button = event.target.closest('[data-letter]');
     if (!button) return;
     initial = button.dataset.letter;
+    // Keep adjacent letters within thumb reach without moving the page.
+    const offset = button.getBoundingClientRect().left - alphabet.getBoundingClientRect().left;
+    alphabet.scrollBy({left:offset + (button.offsetWidth - alphabet.clientWidth) / 2,
+      behavior:reducedMotion.matches ? 'instant' : 'smooth'});
     visibleCount = 12;
     renderLibrary();
   });
@@ -547,6 +582,7 @@
   }
   function updateLibraryHeader() {
     const field = selectedField !== 'All';
+    document.querySelector('#view-terms .arrival-icon').classList.toggle('scoped', field);
     $('terms-title').textContent = field ? selectedField : 'Terms';
     $('filter-toggle').classList.toggle('filtered', field || savedOnly || sortOrder !== 'relevance');
     $('terms-page-count').textContent = (entries.get(selectedField)?.length ?? terms.length).toLocaleString();
@@ -610,7 +646,7 @@
       : `<div class="empty-state"><b>${savedOnly ? 'No saved notes here yet.' : 'No close matches found.'}</b>${savedOnly ? 'Open any field note and save it to start your collection.' : 'Try a broader phrase, another field, or reset the filters.'}</div>`;
     bindTermCards($('term-grid'));
     $('load-more').hidden = found.length <= visibleCount;
-    $('load-more').innerHTML = `Show more matches <span>↓</span>`;
+    $('load-more').innerHTML = `Show more matches <span aria-hidden="true">＋</span>`;
   }
   $('explore-query').addEventListener('input', () => { initial = 'All'; visibleCount = 12; });
   $('explore-query').addEventListener('input', debounce(() => {
@@ -777,6 +813,7 @@
     $('modal-save-label').textContent = isSaved ? 'Saved' : 'Save';
     $('modal-save').setAttribute('aria-pressed',String(isSaved));
     $('modal-save').classList.toggle('active', isSaved);
+    $('mastered-toggle').setAttribute('aria-pressed',String(isMastered));
     $('mastered-toggle').classList.toggle('mastered', isMastered);
     $('mastered-toggle').innerHTML = isMastered ? 'Learned <span>✓</span>' : 'Mark as learned <span>✓</span>';
   }
@@ -807,6 +844,7 @@
   }
   function openTerm(term) {
     if (!term) return;
+    resetSheetMotion();
     const alreadyOpen = !$('term-modal').hidden;
     activeTerm = term;
     $('note-art').innerHTML = artwork(term.field);
@@ -836,9 +874,15 @@
       : '<span class="related-empty">Search another phrase or use the concept map to wander further.</span>';
     bindModalTermButtons($('related-list'));
     renderDepth(); syncModalActions();
-    if (!alreadyOpen) { $('term-modal').hidden = false; document.body.style.overflow = 'hidden'; $('modal-close').focus(); }
+    if (!alreadyOpen) {
+      sheet.classList.add('opening');
+      $('term-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('modal-close').focus({preventScroll:true});
+    }
   }
   function closeModal() {
+    resetSheetMotion();
     $('term-modal').hidden = true; document.body.style.overflow = ''; activeTerm = null; activePathId = null;
     const trigger = focusBeforeModal?.isConnected ? focusBeforeModal :
       document.querySelector(`.view.active [data-term-index="${focusBeforeModal?.dataset.termIndex}"]`);
@@ -859,8 +903,49 @@
   }
   $('modal-save').addEventListener('click', () => activeTerm && toggleSaved(activeTerm));
   $('mastered-toggle').addEventListener('click', toggleMastered);
-  $('modal-close').addEventListener('click', closeModal);
-  $('term-modal').addEventListener('click', event => { if (event.target === $('term-modal')) closeModal(); });
+  // Keep native scrolling everywhere except the grip. The close button and
+  // Escape are always available as alternatives to dragging.
+  const sheet = document.querySelector('.term-modal');
+  const grip = sheet.querySelector('.note-grip');
+  let pull, closing;
+  function resetSheetMotion() {
+    pull = null;
+    closing?.cancel();
+    closing = null;
+    sheet.style.transform = '';
+    sheet.classList.remove('dragging', 'opening');
+  }
+  function dismissNote() {
+    if (closing) return;
+    if (reducedMotion.matches || !sheet.animate || !grip.offsetHeight) return closeModal();
+    closing = sheet.animate([{transform:getComputedStyle(sheet).transform}, {transform:'translateY(100%)'}],
+      {duration:210, easing:'cubic-bezier(.38,0,.85,.55)', fill:'forwards'});
+    closing.onfinish = event => {
+      if (event.target === closing) closeModal();
+    };
+  }
+  grip.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || closing) return;
+    grip.setPointerCapture(event.pointerId);
+    pull = {id:event.pointerId, start:event.clientY, distance:0};
+    sheet.classList.remove('opening');
+    sheet.classList.add('dragging');
+  });
+  grip.addEventListener('pointermove', event => {
+    if (pull?.id !== event.pointerId) return;
+    pull.distance = Math.max(0, event.clientY - pull.start);
+    if (!reducedMotion.matches) sheet.style.transform = `translateY(${pull.distance}px)`;
+  });
+  function releaseGrip(event) {
+    if (pull?.id !== event.pointerId) return;
+    const dismiss = event.type === 'pointerup' && pull.distance >= Math.min(96, sheet.clientHeight * .16);
+    pull = null;
+    if (dismiss) dismissNote();
+    else resetSheetMotion();
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) grip.addEventListener(type, releaseGrip);
+  $('modal-close').addEventListener('click', dismissNote);
+  $('term-modal').addEventListener('click', event => { if (event.target === $('term-modal')) dismissNote(); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Tab' && !$('term-modal').hidden) {
       const focusable = [...$('term-modal').querySelectorAll('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
@@ -870,7 +955,7 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     }
-    if (event.key === 'Escape' && !$('term-modal').hidden) closeModal();
+    if (event.key === 'Escape' && !$('term-modal').hidden) dismissNote();
     if ($('term-modal').hidden && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault(); setView('terms'); $('explore-query').focus();
     }

@@ -16,9 +16,9 @@ and a prompt that actually gets the result.
 ![Vocvia homepage with a speaker, microphones and vocabulary search](docs/Vocvia-home.jpg)
 
 <details>
-<summary>Mobile views of Home, Terms and Fields</summary>
+<summary>Mobile views of Home, a term note and Fields</summary>
 
-![Home, Terms and Fields at narrow screen widths](docs/Vocvia-mobile.jpg)
+![Home, a term note and Fields at narrow screen widths](docs/Vocvia-mobile.jpg)
 
 </details>
 
@@ -33,7 +33,7 @@ and a prompt that actually gets the result.
   copyable prompts.
 - **Fields** — swipe through featured guides or open the full directory. Switch
   between illustrated covers and a list with example terms. Your layout choice
-  is saved in this browser.
+  is saved in this browser. On phones, pull the handle at the top of a term note down to close it.
 - **Prompts** — ready-to-copy prompt ideas for terms and fields (writing,
   design, photography, video, SEO, development).
 - **Map & Paths** — topic links and curated learning paths.

@@ -20,7 +20,7 @@
   <link rel="icon" href="/assets/vocvia.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=4">
+  <link rel="stylesheet" href="/assets/guide.css?v=5">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -63,7 +63,7 @@
         </button>
         <div id="nav-more-group">
           <button id="nav-more-trigger" aria-label="More pages" aria-controls="nav-more-menu" aria-expanded="false">
-            Menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+            Menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
           </button>
           <nav id="nav-more-menu" aria-label="More pages" hidden>
             <button class="nav-tab mobile-link" data-view="home">Home</button>
@@ -125,6 +125,7 @@
           </div>
         </div>
         <div class="rail" id="rail" role="group" aria-label="Featured field guides"></div>
+        <div class="rail-track" aria-hidden="true"><span id="rail-thumb"></span></div>
       </section>
       <section class="daily" aria-label="Daily vocabulary" hidden>
         <div class="daily-word">
@@ -245,6 +246,7 @@
   </footer>
   <div class="modal-backdrop" id="term-modal" hidden>
       <article class="term-modal panel-surface" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="depth-content">
+      <div class="note-grip" aria-hidden="true"></div>
       <header class="modal-header"><div id="note-art"></div><div class="note-title"><div class="eyebrow"><span class="live-dot"></span><span id="modal-field">FIELD NOTE</span></div><h2 id="modal-title">Term</h2><span id="modal-kind" class="modal-kind"></span></div><button class="modal-close" id="modal-close" type="button" aria-label="Close field note">×</button></header>
       <div class="modal-meta"><span id="modal-index">FIELDNOTE / 001</span><button type="button" id="modal-save" class="modal-save"><svg><use href="#i-bookmark"/></svg><span id="modal-save-label">Save this note</span></button></div>
       <div class="depth-content term-learning-content" id="depth-content"></div>
@@ -255,6 +257,6 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toast-message">Done</span></div>
   <!-- Term data now streams after first paint (see streamTermData in app.js). -->
-  <script defer src="/assets/app.js?v=guide4"></script>
+  <script defer src="/assets/app.js?v=guide5"></script>
 </body>
 </html>
