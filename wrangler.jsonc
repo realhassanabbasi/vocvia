@@ -1,0 +1,26 @@
+{
+	"name": "vocvia",
+	"main": "./src/worker.js",
+	// Set your own Cloudflare account id here (or remove this line and let
+	// Wrangler use the account you are logged in with).
+	"account_id": "<your-cloudflare-account-id>",
+	"compatibility_date": "2026-10-07",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*"
+		],
+		"not_found_handling": "single-page-application"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "vocvia-signups",
+			// Replace with the id printed by:
+			//   npx wrangler d1 create vocvia-signups
+			"database_id": "<your-d1-database-id>",
+			"migrations_dir": "./migrations"
+		}
+	]
+}
