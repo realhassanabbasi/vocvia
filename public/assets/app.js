@@ -276,12 +276,13 @@
       tab.classList.toggle('active', active);
       if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
-    $('nav-more-trigger').classList.toggle('active', ['map', 'paths', 'practice', 'saved'].includes(name));
+    $('nav-more-trigger').classList.toggle('active', ['map', 'paths'].includes(name));
     if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (name === 'home') syncRail();
     if (name === 'saved') renderSaved();
     if (name === 'paths') renderPaths();
-    if (name === 'terms') { $('terms-page-count').textContent = terms.length.toLocaleString(); renderFilters(); renderLibrary(); }
-    if (name === 'fields') { $('fields-page-count').textContent = String(fields.length).padStart(2, '0'); }
+    if (name === 'terms') { renderFilters(); renderLibrary(); }
+    if (name === 'fields') { $('fields-page-count').textContent = String(availableFields().length).padStart(2, '0'); }
     if (name === 'prompts') { renderPromptStudio(); }
     if (name === 'map') renderMap(mapTerm);
     if (name === 'practice' && !quizAnswer) nextQuiz();
@@ -305,6 +306,16 @@
   // Multi-view navigation
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', event => {
     event.preventDefault();
+    if (button.dataset.view === 'terms' && document.body.dataset.currentView !== 'terms') {
+      initial = selectedField = selectedTopic = 'All';
+      savedOnly = false;
+      visibleCount = 12;
+      $('explore-query').value = '';
+    }
+    if (button.dataset.view === 'fields') {
+      $('field-query').value = '';
+      filterFields();
+    }
     setView(button.dataset.view);
   }));
   const navMoreGroup = $('nav-more-group'), navMoreTrigger = $('nav-more-trigger');
@@ -342,55 +353,84 @@
     'Video Editing': ['Timeline', 'Cutaway', 'Sequence'],
     'Marketing': ['Target audience', 'Buyer persona', 'Positioning']
   };
-  const motifs = {
-    'Web design': '<circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="7" ry="14"/><path d="M2 16h28M5 8h22M5 24h22"/>',
-    'AI agents': Array.from({length:6}, (_,i) => `<ellipse cx="16" cy="16" rx="5.5" ry="14" transform="rotate(${i*30} 16 16)"/>`).join(''),
-    'Graphic design': '<path fill="currentColor" stroke="none" d="M2 2h14v14A14 14 0 0 1 2 2Zm28 0a14 14 0 0 1-14 14V2ZM2 30a14 14 0 0 1 14-14v14Zm28 0H16V16a14 14 0 0 1 14 14Z"/>',
-    'Video Editing': '<path d="m3 4 16 12L3 28Zm9 0 16 12-16 12Z"/>',
-    'Marketing': '<path d="M2 29V19h5v10zm10 0V12h5v17zm10 0V3h5v26Z" fill="currentColor"/>',
-    'Digital Marketing': '<circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4" fill="currentColor"/>',
-    'Sales': '<path d="M2 25 13 14l5 5L30 5M16 5h14v14" stroke-width="3"/>',
-    'Human Resources': '<circle cx="16" cy="10" r="7"/><path d="M3 30a13 12 0 0 1 26 0Z" fill="currentColor"/>',
-    'Product & UX': '<rect x="2" y="3" width="28" height="26" rx="3"/><path d="M2 11h28M12 11v18M6 7h3"/>',
-    'Software engineering': '<path stroke-width="2.4" d="m9 9-7 7 7 7m14-14 7 7-7 7M19 3l-6 26"/>',
-    'Data & analytics': '<path d="M14 2a14 14 0 1 0 16 16H14Z"/><path fill="currentColor" d="M18 2a14 14 0 0 1 12 12H18Z"/>',
-    'Practical skills': '<path d="m16 2 14 8-14 8-14-8Zm-14 14 14 8 14-8M2 22l14 8 14-8"/>',
-    'Animation': '<circle cx="10" cy="16" r="8"/><circle cx="16" cy="16" r="8"/><circle cx="22" cy="16" r="8" fill="currentColor"/>',
-    '3D Modeling': '<path d="m16 1 13 7v16l-13 7-13-7V8Zm0 30V15l13-7M3 8l13 7"/>',
-    'Robotics': '<rect x="2" y="9" width="28" height="19" rx="5"/><path d="M16 4v5M10 16v4m12-4v4" stroke-width="3"/><circle cx="16" cy="3" r="2"/>',
-    'Computer Engineering': '<rect x="6" y="6" width="20" height="20" rx="3"/><path d="M11 11h10v10H11Z" fill="currentColor"/><path d="M11 2v4m10-4v4M11 26v4m10-4v4M2 11h4m-4 10h4m20-10h4m-4 10h4"/>',
-    'Game Development': '<path d="M10 6h12q5 0 6 6l2 12q-2 6-8-2H10q-6 8-8 2l2-12q1-6 6-6Zm0 5v7m-3.5-3.5h7M20 16h1m2-4h1" stroke-width="2"/>',
-    'Prompt Engineering': '<path d="M3 3h26v20H14l-9 7v-7H3ZM8 9l4 4-4 4m8 0h7"/>',
-    'Automotive': '<circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="5"/><path d="M2 14h9m10 0h9M16 21v9" stroke-width="3"/>'
-  };
+  // Cover coordinates follow the artwork, independent of catalogue load order.
+  const covers = [
+    ['Web design','AI agents','Graphic design','Video Editing','3D Modeling','Marketing'],
+    ['Software engineering','Prompt Engineering','Robotics','Automotive',
+     'Product & UX','Sales','Human Resources','Digital Marketing',
+     'Data & analytics','Practical skills','Animation','Computer Engineering','Game Development']
+  ];
+  function artwork(field) {
+    const sheet = covers[0].includes(field) ? 0 : 1;
+    const cols = sheet ? 4 : 3, rows = sheet ? 4 : 2;
+    const cell = covers[sheet].indexOf(field);
+    if (cell < 0) return '<span class="art" aria-hidden="true"></span>';
+    const x = cell % cols * 100 / (cols - 1);
+    const y = Math.floor(cell / cols) * 100 / (rows - 1);
+    return `<span class="art sheet-${sheet}" aria-hidden="true" style="--x:${x}%;--y:${y}%"></span>`;
+  }
+
   let entries = new Map();
   function fieldRow(field) {
-    const items = entries.get(field);
+    const items = entries.get(field) || [];
     const examples = (samples[field] || []).filter(n => lookup.has(`${field}::${n}`.toLowerCase()));
     for (const {name} of items) {
       if (examples.length === 3) break;
       if (name.length < 26 && !examples.includes(name)) examples.push(name);
     }
-    const motif = motifs[field] || motifs['Practical skills'];
     return `<a href="#terms" class="field-row" data-home-field="${esc(field)}">
-      <svg class="motif" viewBox="0 0 32 32" aria-hidden="true">${motif}</svg>
+      ${artwork(field)}
       <strong>${esc(field)}</strong>
-      <span class="examples">${examples.map(n => `<span>${esc(n)}</span>`).join('')}</span>
-      <span class="entry-count">${items.length.toLocaleString()} terms</span>
+      <span class="examples">${examples.map(n => esc(n)).join(' · ')}</span>
+      <span class="entry-count">${items.length ? items.length.toLocaleString() + ' terms' : 'Open guide'}</span>
       <svg class="go" aria-hidden="true"><use href="#i-next"/></svg>
     </a>`;
   }
+  function setLayout(layout) {
+    $('fields-grid').classList.toggle('covers', layout === 'covers');
+    for (const id of ['list', 'covers']) $(id).setAttribute('aria-pressed', String(layout === id));
+  }
+  setLayout(readStore('vocvia-layout', 'covers') === 'list' ? 'list' : 'covers');
+  for (const id of ['list','covers']) $(id).addEventListener('click', () => {
+    setLayout(id);
+    writeStore('vocvia-layout',id);
+  });
+
+  const rail = $('rail');
+  function syncRail() {
+    $('previous-guide').disabled = rail.scrollLeft <= 2;
+    $('next-guide').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  }
+  function moveRail(direction) {
+    const step = rail.children[1]?.offsetLeft - rail.children[0]?.offsetLeft;
+    if (step) rail.scrollBy({left:direction * step, behavior:'auto'});
+    syncRail();
+  }
+  $('previous-guide').addEventListener('click', () => moveRail(-1));
+  $('next-guide').addEventListener('click', () => moveRail(1));
+  rail.addEventListener('scroll', syncRail, {passive:true});
+  new ResizeObserver(syncRail).observe(rail);
+  $('surprise').addEventListener('click', () => {
+    closeAllSearchSuggestions();
+    const pool = baseTerms.length ? baseTerms : terms;
+    openTerm(pool[Math.floor(Math.random() * pool.length)]);
+  });
+  // Show the cover index immediately, even while the term chunks are streaming.
+  function availableFields() {
+    return termsReady ? fields : covers.flat();
+  }
   function filterFields() {
     const q = normalizeSearch($('field-query').value);
-    const matching = fields.filter(f => [f, ...(fieldAliases[f] || [])].some(name => normalizeSearch(name).includes(q)));
+    const matching = availableFields().filter(f => [f, ...(fieldAliases[f] || [])].some(name => normalizeSearch(name).includes(q)));
     $('fields-grid').innerHTML = matching.map(fieldRow).join('') ||
       `<p class="empty-state">${q ? 'No matching fields. Try a shorter search.' : 'Loading fields…'}</p>`;
   }
   $('field-query').addEventListener('input', filterFields);
-  $('fields-grid').addEventListener('click', event => {
+  document.querySelector('.workspace').addEventListener('click', event => {
     const link = event.target.closest('[data-home-field]');
     if (!link) return;
     event.preventDefault();
+    initial = 'All';
     selectedField = link.dataset.homeField;
     selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
     $('explore-query').value = '';
@@ -400,8 +440,19 @@
     entries = new Map(fields.map(field => [field, []]));
     for (const term of terms) entries.get(term.field).push(term);
     filterFields();
-    $('terms-page-count').textContent = terms.length.toLocaleString();
-    $('fields-page-count').textContent = String(fields.length);
+    const featured = covers[0].filter(field => !termsReady || entries.has(field));
+    if (rail.childElementCount !== featured.length) {
+      rail.innerHTML = featured.map(fieldRow).join('');
+    } else {
+      for (const link of rail.children) {
+        const count = entries.get(link.dataset.homeField)?.length;
+        if (count) link.querySelector('.entry-count').textContent = count.toLocaleString() + ' terms';
+      }
+    }
+    $('shelf-count').textContent = availableFields().length || '';
+    $('surprise').disabled = !terms.length;
+    syncRail();
+    $('fields-page-count').textContent = String(availableFields().length);
     const dayNumber = Math.floor(Date.now() / 86400000);
     const daily = baseTerms[(dayNumber % Math.max(1, baseTerms.length))] || terms[0];
     if (daily) {
@@ -409,7 +460,7 @@
       const dayName = $('home-day-name');
       if (dayName) {
         dayName.textContent = daily.name;
-        $('home-day-field').textContent = `${daily.field} · FIELD NOTE`;
+        $('home-day-field').textContent = daily.field;
         $('home-day-definition').textContent = daily.definition;
         $('home-day-open').onclick = () => openTerm(daily);
         $('home-day-save').onclick = () => toggleSaved(daily);
@@ -426,7 +477,7 @@
     event.preventDefault();
     closeAllSearchSuggestions();
     $('explore-query').value = $('home-search').value.trim();
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
+    selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
   });
   function renderSearchSuggestions(inputId, panelId) {
     const input = $(inputId), panel = $(panelId), query = input.value.trim();
@@ -443,7 +494,7 @@
       ? `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-field="${esc(item.field)}"><span class="suggestion-mark" aria-hidden="true">✦</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">FIELD</span></button>`
       : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-term="${item.index}"><span class="suggestion-mark" aria-hidden="true">↗</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
     panel.querySelectorAll('[data-suggestion-field]').forEach(button => button.addEventListener('click', () => {
-      selectedField = button.dataset.suggestionField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+      initial = 'All'; selectedField = button.dataset.suggestionField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
       $('explore-query').value = ''; closeAllSearchSuggestions();
       $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms');
     }));
@@ -474,9 +525,40 @@
   bindSuggestionKeyboard('home-search', 'home-suggestions');
 
   // Explorer
+  let initial = 'All';
+  const alphabet = $('alphabet');
+  alphabet.innerHTML = ['All', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter =>
+    `<button type="button" data-letter="${letter}" aria-pressed="false">${letter}</button>`
+  ).join('');
+  alphabet.addEventListener('click', event => {
+    const button = event.target.closest('[data-letter]');
+    if (!button) return;
+    initial = button.dataset.letter;
+    visibleCount = 12;
+    renderLibrary();
+  });
+  $('filter-toggle').addEventListener('click', () => {
+    const group = $('filter-group');
+    group.hidden = !group.hidden;
+    $('filter-toggle').setAttribute('aria-expanded', String(!group.hidden));
+  });
+  function firstLetter(term) {
+    const letter = term.name[0]?.toUpperCase();
+    return /^[A-Z]$/.test(letter) ? letter : '#';
+  }
+  function updateLibraryHeader() {
+    const field = selectedField !== 'All';
+    $('terms-title').textContent = field ? selectedField : 'Terms';
+    $('filter-toggle').classList.toggle('filtered', field || savedOnly || sortOrder !== 'relevance');
+    $('terms-page-count').textContent = (entries.get(selectedField)?.length ?? terms.length).toLocaleString();
+    if (initial === 'All' && alphabet.firstElementChild.getAttribute('aria-pressed') !== 'true') alphabet.scrollLeft = 0;
+    for (const button of alphabet.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.letter === initial));
+    }
+  }
   function renderFilters() {
     $('saved-filter').setAttribute('aria-pressed', String(savedOnly));
-    $('field-filter').innerHTML = '<option value="All">All fields</option>' + fields.map(f => `<option>${esc(f)}</option>`).join('');
+    $('field-filter').innerHTML = '<option value="All">All fields</option>' + availableFields().map(f => `<option>${esc(f)}</option>`).join('');
     $('field-filter').value = selectedField;
     const topics = [...new Set(terms.filter(term => term.field === selectedField && term.topic).map(term => term.topic))].sort((a, b) => a.localeCompare(b));
     if (!topics.includes(selectedTopic)) selectedTopic = 'All';
@@ -486,7 +568,7 @@
     $('topic-filter').value = selectedTopic;
   }
   $('field-filter').addEventListener('change', () => {
-    selectedField = $('field-filter').value;
+    initial = 'All'; selectedField = $('field-filter').value;
     selectedTopic = 'All'; visibleCount = 12; renderFilters(); renderLibrary();
   });
   function cardMarkup(term) {
@@ -495,6 +577,7 @@
       ? '<svg aria-hidden="true"><use href="#i-bookmark"/></svg><span class="sr-only">Saved</span>'
       : '<span aria-hidden="true">↗</span>';
     return `<button class="term-card" type="button" data-term-index="${index}">
+      ${artwork(term.field)}
       <span class="term-card-top term-field">${esc(term.family || term.field)}</span>
       <h3>${esc(term.name)}</h3><p>${esc(term.definition)}</p>
       <span class="term-card-bottom">${mark}</span>
@@ -503,25 +586,38 @@
   function bindTermCards(container) {
     container.querySelectorAll('[data-term-index]').forEach(button => button.addEventListener('click', () => openTerm(terms[Number(button.dataset.termIndex)])));
   }
+  // Open on useful foundational words. A–Z order remains available in Filters.
+  const introductions = ['Wireframe', 'AI agent', 'Typography', 'Depth of field', 'Keyframe', 'Persona',
+    'Algorithm', 'Color theory', 'Brand identity', 'User journey', 'Contrast', 'Responsive design'];
   function renderLibrary() {
-    if (!$('term-grid')) return;
+    updateLibraryHeader();
     const query = $('explore-query').value.trim().toLowerCase();
     let ranked = query ? rankedTerms(query) : terms.map(term => ({term, score:0}));
     ranked = ranked.filter(({ term }) => (selectedField === 'All' || term.field === selectedField)
       && (selectedTopic === 'All' || term.topic === selectedTopic)
+      && (initial === 'All' || firstLetter(term) === initial)
       && (!savedOnly || saved.has(term.name)));
     if (sortOrder === 'field') ranked.sort((a, b) => a.term.field.localeCompare(b.term.field) || b.score - a.score || a.term.name.localeCompare(b.term.name));
     else if (!query || sortOrder === 'alpha') ranked.sort((a, b) => a.term.name.localeCompare(b.term.name));
+    if (!query && initial === 'All' && sortOrder === 'relevance' && selectedField === 'All' && !savedOnly) {
+      const first = new Set(introductions.map(name => byName.get(name.toLowerCase())).filter(Boolean));
+      ranked = [...Array.from(first, term => ({term})), ...ranked.filter(item => !first.has(item.term))];
+    }
     const found = ranked.map(item => item.term);
     const page = found.slice(0, visibleCount);
     $('library-status').textContent = `Showing ${page.length.toLocaleString()} of ${found.length.toLocaleString()} terms`;
     $('term-grid').innerHTML = page.length ? page.map(cardMarkup).join('')
+      : !termsReady ? '<div class="empty-state">Loading terms…</div>'
       : `<div class="empty-state"><b>${savedOnly ? 'No saved notes here yet.' : 'No close matches found.'}</b>${savedOnly ? 'Open any field note and save it to start your collection.' : 'Try a broader phrase, another field, or reset the filters.'}</div>`;
     bindTermCards($('term-grid'));
     $('load-more').hidden = found.length <= visibleCount;
     $('load-more').innerHTML = `Show more matches <span>↓</span>`;
   }
-  $('explore-query').addEventListener('input', debounce(() => { visibleCount = 12; renderSearchSuggestions('explore-query', 'explore-suggestions'); renderLibrary(); }, 180));
+  $('explore-query').addEventListener('input', () => { initial = 'All'; visibleCount = 12; });
+  $('explore-query').addEventListener('input', debounce(() => {
+    renderSearchSuggestions('explore-query', 'explore-suggestions');
+    renderLibrary();
+  }, 180));
   $('explore-query').addEventListener('focus', () => renderSearchSuggestions('explore-query', 'explore-suggestions'));
   bindSuggestionKeyboard('explore-query', 'explore-suggestions');
   $('topic-filter').addEventListener('change', () => { selectedTopic = $('topic-filter').value; visibleCount = 12; renderLibrary(); });
@@ -532,7 +628,7 @@
   });
   $('load-more').addEventListener('click', () => { visibleCount += 12; renderLibrary(); });
   $('clear-filters').addEventListener('click', () => {
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+    selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
     sortOrder = $('sort-order').value = 'relevance';
     $('explore-query').value = ''; closeAllSearchSuggestions();
     $('saved-filter').setAttribute('aria-pressed', 'false'); renderFilters(); renderLibrary();
@@ -705,6 +801,7 @@
     if (!term) return;
     const alreadyOpen = !$('term-modal').hidden;
     activeTerm = term;
+    $('note-art').innerHTML = artwork(term.field);
     document.querySelector('.term-modal').scrollTop = 0;
     document.querySelector('.modal-connections').open = false;
     if (!alreadyOpen) focusBeforeModal = document.activeElement;
@@ -719,7 +816,7 @@
       : '<span class="related-empty">No direct synonym recorded; try the related ideas beside it.</span>';
     $('term-synonyms').querySelectorAll('[data-alias]').forEach(button => button.addEventListener('click', () => {
       const alias = button.dataset.alias;
-      closeModal(); selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+      closeModal(); selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
       $('explore-query').value = alias; $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms'); $('explore-query').focus();
     }));
     const treeNames = new Set([term.parent, ...(term.children || [])].filter(Boolean).map(name => name.toLowerCase()));
@@ -811,7 +908,8 @@
     $('paths-grid').innerHTML = paths.map(path => {
       const steps = path.roots.map(root => resolvePathTerm(root, path.field)).filter(Boolean);
       const done = Math.min(Number(pathProgress[path.id] || 0), steps.length);
-      return `<article class="path-card" style="--path-accent:${path.color}">
+      return `<article class="path-card">
+        ${artwork(path.field)}
         <div class="path-card-head"><span class="path-field"><i></i>${esc(path.field)}</span><span class="path-step-count">${String(steps.length).padStart(2, '0')} FIELD NOTES</span></div>
         <h2>${esc(path.title)}</h2><p>${esc(path.desc)}</p>
         <div class="path-steps">${steps.map((term, index) => `<button type="button" class="path-step ${index < done ? 'complete' : ''}" data-path-id="${esc(path.id)}" data-path-index="${index}" data-term-index="${terms.indexOf(term)}"><span class="step-number">${index < done ? '✓' : String(index + 1).padStart(2, '0')}</span><span>${esc(term.name)}</span></button>`).join('')}</div>

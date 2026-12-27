@@ -25,12 +25,15 @@ and a prompt that actually gets the result.
 ## What's inside
 
 - **15,879 terms** across 19 fields. Search from Home or open a field to
-  see its vocabulary. Press `/` to focus search.
-- **Terms** — ranked alias/fuzzy search; results load progressively (12 at a
+  see its vocabulary. Press `/` to focus search or select the die to open a random term.
+- **Terms** — browse by initial, search names and aliases, and filter by field
+  or saved status. Results load progressively (12 at a
   time) instead of dumping the whole catalogue. Each term note follows one
   plain-language layout: meaning, everyday example, field example, and three
   copyable prompts.
-- **Fields** — filter the directory by discipline and preview example terms.
+- **Fields** — swipe through featured guides or open the full directory. Switch
+  between illustrated covers and a list with example terms. Your layout choice
+  is saved in this browser.
 - **Prompts** — ready-to-copy prompt ideas for terms and fields (writing,
   design, photography, video, SEO, development).
 - **Map & Paths** — topic links and curated learning paths.
@@ -66,6 +69,7 @@ public/
                           saved notes, local progress
     vocvia-terms*.js      ordered static catalogue chunks (loaded on demand)
     subject-no-bg.webp    original speaker artwork
+    editions-*.webp       two cover sheets for all 19 fields and study tools
     vocvia.svg            brand icon
     dm-sans.woff          local font (see dm-sans-LICENSE.txt)
 src/worker.js             Cloudflare Worker: assets + /api signup endpoint

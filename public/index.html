@@ -20,7 +20,7 @@
   <link rel="icon" href="/assets/vocvia.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=2">
+  <link rel="stylesheet" href="/assets/guide.css?v=3">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -30,30 +30,46 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="4" stroke-linecap="butt"/></symbol>
+    <symbol id="i-burst" viewBox="0 0 40 40">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="butt">
+        <path d="M0 20H40M20 0V40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/>
+        <path transform="rotate(22.5 20 20)" d="M0 20H40M20 0V40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/>
+      </g>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(-16 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/></g></symbol>
   </svg>
   <header class="topbar">
     <div class="header-inner">
+      <a class="brand" href="#home" data-view="home" aria-label="Vocvia home"><svg aria-hidden="true"><use href="#i-burst"/></svg>Vocvia</a>
       <nav id="main-nav" aria-label="Main navigation">
-        <button class="nav-tab active" aria-current="page" type="button" data-view="home"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19.5z"/><path d="M9 21v-6.5h6V21"/></svg></span> Home</button>
-        <button class="nav-tab" type="button" data-view="terms"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span> Terms</button>
-        <button class="nav-tab" type="button" data-view="fields"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span> Fields</button>
-        <button class="nav-tab" type="button" data-view="prompts"><span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.8 1.9 6.6 6.4 2.1-6.4 1.9-1.9 6.8-2-6.8-6.4-1.9 6.4-2.1z"/><path d="m19.3 3.2.7 2.1 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span> Prompts</button>
-        <div class="nav-more-group" id="nav-more-group">
-          <button class="nav-tab" type="button" id="nav-more-trigger" aria-controls="nav-more-menu" aria-expanded="false" aria-label="More pages" title="More pages"><span class="nav-glyph" aria-hidden="true">⋯</span><span>More</span></button>
-          <div id="nav-more-menu" hidden>
-            <button class="nav-tab bookmark" data-view="saved" aria-label="Saved terms"><svg><use href="#i-bookmark"/></svg><span>Saved</span><b id="saved-nav-count" hidden>0</b></button>
-            <button class="nav-tab" data-view="map">Concept map</button>
-            <button class="nav-tab" data-view="paths">Learning paths</button>
-            <button class="nav-tab" data-view="practice">Practice</button>
-            <small><b id="mastery-count">0</b> learned</small>
-          </div>
-        </div>
+        <button class="nav-tab" data-view="terms">Terms</button>
+        <button class="nav-tab" data-view="fields">Fields</button>
+        <button class="nav-tab" data-view="prompts">Prompts</button>
+        <button class="nav-tab" data-view="practice">Practice</button>
       </nav>
       <div class="tools">
+        <button class="nav-tab bookmark" data-view="saved" aria-label="Saved terms" title="Saved terms"><svg><use href="#i-bookmark"/></svg><b id="saved-nav-count" hidden>0</b></button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
           <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8a8.7 8.7 0 1 0 11.4 11.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m16.5 4.5.6 1.8 1.9.6-1.9.6-.6 1.9-.6-1.9-1.8-.6 1.8-.6.6-1.8Z" fill="currentColor"/></svg>
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
+        <div id="nav-more-group">
+          <button id="nav-more-trigger" aria-label="More pages" aria-controls="nav-more-menu" aria-expanded="false">
+            Menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+          </button>
+          <nav id="nav-more-menu" aria-label="More pages" hidden>
+            <button class="nav-tab mobile-link" data-view="home">Home</button>
+            <button class="nav-tab mobile-link" data-view="terms">Terms</button>
+            <button class="nav-tab mobile-link" data-view="fields">Fields</button>
+            <button class="nav-tab mobile-link" data-view="prompts">Prompt studio</button>
+            <button class="nav-tab mobile-link" data-view="practice">Practice</button>
+            <button class="nav-tab" data-view="map">Concept map</button>
+            <button class="nav-tab" data-view="paths">Learning paths</button>
+            <small><b id="mastery-count">0</b> learned</small>
+          </nav>
+        </div>
       </div>
     </div>
   </header>
@@ -77,76 +93,75 @@
         </div>
         <div class="search-holder">
           <form class="hero-search" id="home-search-form" role="search">
-            <input id="home-search" type="search" placeholder="Search a word, skill, or idea…" autocomplete="off" aria-label="Search Vocvia" aria-controls="home-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox">
-            <button type="submit" aria-label="Explore vocabulary">Explore <svg aria-hidden="true"><use href="#i-next"/></svg></button>
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="home-search" type="search" placeholder="Search a term or field…" autocomplete="off" aria-label="Search Vocvia" aria-controls="home-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox">
+            <kbd aria-hidden="true">/</kbd>
+            <button id="surprise" type="button" title="Open a random term" aria-label="Open a random term" disabled><svg aria-hidden="true"><use href="#i-dice"/></svg></button>
+            <button class="search-go" type="submit" aria-label="Explore vocabulary"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>
           <div class="search-suggestions" id="home-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
         </div>
         <p class="sr-only" id="data-progress" role="status"><span id="data-progress-text">Loading terms…</span></p>
       </div>
-      <section class="home-ways" aria-labelledby="home-ways-title">
-        <div class="home-section-heading ways-heading">
-          <div><span class="eyebrow"><span class="eyebrow-number">02</span><span aria-hidden="true">/</span> Start here</span><h2 id="home-ways-title">Explore your way.</h2></div>
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="section-line">
+          <h2 id="shelf-title">Field guides<sup id="shelf-count"></sup></h2>
+          <button class="all-fields" data-view="fields">View all <svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <div class="shelf-controls">
+            <button id="previous-guide" aria-label="Previous fields" disabled><svg><use href="#i-arrow"/></svg></button>
+            <button id="next-guide" aria-label="Next fields"><svg><use href="#i-arrow"/></svg></button>
+          </div>
         </div>
-        <div class="ways-grid">
-          <button class="way-card" type="button" data-view="terms" style="--way-accent:#9aa991">
-            <span class="way-card-top"><span class="way-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m15.7 15.7 4.8 4.8"/></svg></span></span>
-            <span class="way-card-copy"><span class="tiny-label">BEGIN WITH A WORD</span><strong>Find a term.</strong><span>Start with a phrase and follow its meaning into real examples.</span></span>
-            <span class="way-card-action">Explore Terms <span aria-hidden="true">↗</span></span>
-          </button>
-          <button class="way-card" type="button" data-view="fields" style="--way-accent:#c4a77d">
-            <span class="way-card-top"><span class="way-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="12.6" y="4.6" width="6.8" height="6.8" rx="2" fill="currentColor" stroke="none" opacity=".28"/><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M4 12h16M12 4v16"/></svg></span></span>
-            <span class="way-card-copy"><span class="tiny-label">TAKE THE WIDE VIEW</span><strong>Choose a field.</strong><span>See which ideas belong together, then pick your own way in.</span></span>
-            <span class="way-card-action">Browse Fields <span aria-hidden="true">↗</span></span>
-          </button>
-          <button class="way-card" type="button" data-view="prompts" style="--way-accent:#aa9cbd">
-            <span class="way-card-top"><span class="way-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5c.6 3.4 2.1 4.9 5.5 5.5-3.4.6-4.9 2.1-5.5 5.5-.6-3.4-2.1-4.9-5.5-5.5 3.4-.6 4.9-2.1 5.5-5.5z"/><path d="M18 3.5c.25 1.4.85 2 2.25 2.25-1.4.25-2 1-2.25 2.25-.25-1.4-1-2-2.25-2.25 1.4-.25 2-.85 2.25-2.25z"/></svg></span></span>
-            <span class="way-card-copy"><span class="tiny-label">MAKE SOMETHING</span><strong>Try a prompt.</strong><span>Turn a fresh concept into a useful first draft or experiment.</span></span>
-            <span class="way-card-action">Open Prompts <span aria-hidden="true">↗</span></span>
-          </button>
-        </div>
+        <div class="rail" id="rail" role="group" aria-label="Featured field guides"></div>
       </section>
       <section class="daily" aria-label="Daily vocabulary" hidden>
-        <div><span class="eyebrow"><svg><use href="#i-star"/></svg> Term of the day</span><h2 id="home-day-name"></h2><span id="home-day-field"></span></div>
-        <div><p id="home-day-definition"></p><div class="note-actions">
+        <div class="daily-word">
+          <span class="label"><svg aria-hidden="true"><use href="#i-burst"/></svg>Term of the day</span>
+          <h2 id="home-day-name"></h2><span id="home-day-field"></span>
+        </div>
+        <div class="daily-copy"><p id="home-day-definition"></p><div class="note-actions">
           <button class="solid" id="home-day-open">Read note <svg><use href="#i-next"/></svg></button>
           <button id="home-day-save">Save note</button>
         </div></div>
       </section>
-      <div class="study-strip"><span><b id="home-progress-count">0</b> terms learned</span>
-        <button data-view="practice">Practice <svg><use href="#i-next"/></svg></button>
-        <button data-view="paths">Learning paths <svg><use href="#i-next"/></svg></button>
-      </div>
+      <section class="learn" aria-labelledby="learn-title">
+        <div class="section-line"><h2 id="learn-title">Keep learning</h2><span class="learned"><b id="home-progress-count">0</b> learned</span></div>
+        <button data-view="practice"><span>01</span> Quick quiz <small>Match a word to its meaning</small><svg><use href="#i-next"/></svg></button>
+        <button data-view="paths"><span>02</span> Learning paths <small>Work through a field in order</small><svg><use href="#i-next"/></svg></button>
+        <button data-view="map"><span>03</span> Concept map <small>Follow connections between terms</small><svg><use href="#i-next"/></svg></button>
+        <button data-view="prompts"><span>04</span> Prompt studio <small>Use a new word in a prompt</small><svg><use href="#i-next"/></svg></button>
+      </section>
     </section>
     <section class="view" id="view-terms" aria-labelledby="terms-title" hidden>
-      <div class="view-heading"><div><h1 id="terms-title">Terms</h1><p>Search the library or choose a field to narrow the list.</p></div><div class="heading-stamp"><span>TERM NOTES</span><b id="terms-page-count">15,879</b><small>connected terms</small></div></div>
+      <div class="view-heading"><div><h1 id="terms-title">Terms</h1><p>Search by name, meaning or example.</p></div><div class="heading-stamp"><span>TERM NOTES</span><b id="terms-page-count">15,879</b><small>connected terms</small></div></div>
       <div class="library-toolbar panel-surface">
         <div class="search-holder"><label class="explore-search"><svg><use href="#i-search"/></svg><input id="explore-query" type="search" placeholder="Search terms…" autocomplete="off" aria-label="Search vocabulary terms" aria-controls="explore-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox"></label><div class="search-suggestions" id="explore-suggestions" role="listbox" aria-label="Term suggestions" hidden></div></div>
+        <button type="button" id="filter-toggle" aria-controls="filter-group" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Filters</button>
+        <div class="filter-group" id="filter-group" hidden>
         <select id="field-filter" aria-label="Filter terms by field"><option value="All">All fields</option></select>
         <label class="sort-control"><span>ORDER</span><select id="sort-order" aria-label="Sort entries"><option value="relevance">Best match</option><option value="alpha">A to Z</option><option value="field">By field</option></select></label>
         <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false"><svg><use href="#i-bookmark"/></svg> Saved only</button>
+        </div>
       </div>
-
-
       <div class="topic-filter-row" id="topic-filter-row" hidden><label class="topic-control"><span id="topic-filter-label">SKILL AREA</span><select id="topic-filter" aria-label="Filter by practical skill area"><option value="All">All areas</option></select></label><span>Choose one area to keep the list focused.</span></div>
+      <div id="alphabet" role="group" aria-label="Filter by initial"></div>
       <div class="library-caption"><div><span class="live-dot"></span><span id="library-status" aria-live="polite">Search for a term, or browse Fields to choose an area.</span></div><button type="button" id="clear-filters">Reset filters</button></div>
       <div class="term-grid" id="term-grid" aria-live="polite"></div>
       <div class="load-more-wrap"><button type="button" class="load-more" id="load-more">Bring in more <span>↓</span></button></div>
-
-
     </section>
-
     <section class="view" id="view-fields" aria-labelledby="fields-title" hidden>
-      <div class="view-heading"><div><h1 id="fields-title">Fields</h1><p>Browse by subject or search the index below.</p></div><div class="heading-stamp"><span>FIELD GUIDE</span><b id="fields-page-count">19</b><small>fields</small></div></div>
-      <label class="explore-search field-search"><svg><use href="#i-search"/></svg><input type="search" id="field-query" placeholder="Search fields…" aria-label="Search fields"></label>
-      <div class="directory" id="fields-grid" aria-live="polite"></div>
-
+      <div class="view-heading"><div><h1 id="fields-title">Fields</h1><p>Choose a guide to open its vocabulary.</p></div><div class="heading-stamp"><span>FIELD GUIDE</span><b id="fields-page-count">19</b><small>fields</small></div></div>
+      <div class="field-tools"><label class="explore-search field-search"><svg><use href="#i-search"/></svg><input type="search" id="field-query" placeholder="Search fields…" aria-label="Search fields"></label>
+        <div class="switch-layout" role="group" aria-label="Field layout">
+          <button id="covers" aria-label="Cover view" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+          <button id="list" aria-label="List view" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+        </div>
+      </div>
+      <div class="directory covers" id="fields-grid" aria-live="polite"></div>
     </section>
-
     <section class="view" id="view-prompts" aria-labelledby="prompts-title" hidden>
       <div class="view-heading"><div><h1 id="prompts-title">Prompt studio</h1><p>Choose a term or a field to get three prompts you can adapt.</p></div><div class="heading-stamp"><span>READY-TO-USE</span><b>03</b><small>ideas at a time</small></div></div>
       <div class="prompt-context panel-surface">
-
         <div class="prompt-controls-row">
           <div class="search-holder">
             <label class="explore-search"><svg><use href="#i-search"/></svg><input id="prompt-query" type="search" placeholder="Search terms or fields…" autocomplete="off" aria-label="Find a prompt term or field" aria-controls="prompt-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox"></label>
@@ -154,48 +169,37 @@
           </div>
           <label class="prompt-field-select"><span>FIELD</span><select id="prompt-field" aria-label="Choose a prompt field"><option value="All">All fields</option></select></label>
         </div>
-
       </div>
       <section class="prompt-studio panel-surface" id="prompt-studio" aria-labelledby="prompt-studio-title"><div class="prompt-studio-heading"><div><span class="tiny-label">PROMPT IDEAS</span><h2 id="prompt-studio-title">Choose a field or term to begin.</h2><p id="prompt-studio-copy">Three practical starting points, ready to copy.</p></div><span class="prompt-studio-mark">✳</span></div><div class="prompt-ideas" id="prompt-ideas" aria-live="polite"></div></section>
-
     </section>
-
     <section class="view" id="view-map" aria-labelledby="map-title" hidden>
       <div class="view-heading map-heading"><div><h1 id="map-title">Concept map</h1><p>Select a term to see how it connects to other ideas.</p></div><div class="map-tools"><div class="map-search-wrap"><label class="map-search"><svg><use href="#i-search"/></svg><input id="map-query" type="search" autocomplete="off" placeholder="Find a term…" aria-label="Find a map starting term" aria-controls="map-search-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox"></label><div class="search-suggestions" id="map-search-suggestions" role="listbox" aria-label="Map term suggestions" hidden></div></div><button class="round-action" type="button" id="map-random" aria-label="Choose a random term" title="Surprise me">⤨</button></div></div>
-      <div class="map-layout"><div class="graph-panel panel-surface"><div class="graph-head"><div><span class="tiny-label">A SMALL PART OF THE BIG PICTURE</span><h2 id="graph-title">One idea, many paths.</h2></div><span class="graph-legend"><i></i> related ideas</span></div><div class="graph-stage" id="graph-stage"><svg class="graph-lines" id="graph-lines" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"></svg><div id="graph-nodes"></div></div><div class="graph-foot"><span>CHOOSE A TERM TO EXPLORE</span><span id="graph-field">EIGHT FIELDS CONNECTED</span></div></div>
-        <aside class="map-side panel-ink"><span class="tiny-label">A THREAD TO FOLLOW</span><div class="map-side-glyph">◎</div><h2 id="map-side-title">Pick a starting word.</h2><p id="map-side-copy">Ideas become more useful when you can see what they touch. Choose a nearby node and keep moving.</p><button class="light-action" type="button" id="map-open-term">Open field note <span>↗</span></button><div class="map-side-bottom"><span>CONNECTIONS ARE A BEGINNING, NOT A RULE.</span></div></aside></div>
-
+      <div class="map-layout"><div class="graph-panel panel-surface"><div class="graph-head"><div><span class="tiny-label">CONNECTIONS</span><h2 id="graph-title">One idea, many paths.</h2></div><span class="graph-legend"><i></i> related ideas</span></div><div class="graph-stage" id="graph-stage"><svg class="graph-lines" id="graph-lines" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"></svg><div id="graph-nodes"></div></div><div class="graph-foot"><span>CHOOSE A TERM TO EXPLORE</span><span id="graph-field">EIGHT FIELDS CONNECTED</span></div></div>
+        <aside class="map-side panel-ink"><span class="tiny-label">SELECTED TERM</span><div class="map-side-glyph">◎</div><h2 id="map-side-title">Pick a starting word.</h2><p id="map-side-copy">Ideas become more useful when you can see what they touch. Choose a nearby node and keep moving.</p><button class="light-action" type="button" id="map-open-term">Open field note <span>↗</span></button><div class="map-side-bottom"><span>CONNECTIONS ARE A BEGINNING, NOT A RULE.</span></div></aside></div>
     </section>
-
     <section class="view" id="view-paths" aria-labelledby="paths-title" hidden>
       <div class="view-heading"><div><h1 id="paths-title">Learning paths</h1><p>Explore a field one term at a time. Mark a term as learned to track your progress.</p></div><div class="path-badge"><span class="path-badge-orbit">↗</span><span><b id="path-complete-count">0</b><small>steps completed</small></span></div></div>
       <div class="paths-grid" id="paths-grid"></div>
       <div class="path-note panel-surface"><span class="path-note-mark">✳</span><div><b>There isn't one correct route.</b><p>These paths are starting points. Open any step, follow a related idea, and make the route your own.</p></div><button type="button" data-view="terms">Browse freely <span>↗</span></button></div>
-
     </section>
-
     <section class="view" id="view-practice" aria-labelledby="practice-title" hidden>
       <div class="view-heading"><div><h1 id="practice-title">Practice</h1><p>Choose the term that matches the definition.</p></div><label class="practice-field"><span>FIELD</span><select id="quiz-field" aria-label="Practice field"></select></label></div>
-      <div class="quiz-layout"><div class="quiz-card panel-surface"><div class="quiz-progress"><span id="quiz-round-label">ROUND 01</span><div class="quiz-progress-track"><i id="quiz-progress-fill"></i></div><span><b id="quiz-score">0</b> right</span></div><div class="quiz-eyebrow"><span class="live-dot"></span> WHAT WORD FITS THIS IDEA?</div><blockquote class="quiz-clue" id="quiz-clue">Your next clue is getting ready.</blockquote><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div><div class="quiz-bottom"><span>Take your time. This is a no-pressure space.</span><button id="quiz-next" type="button" disabled>Next clue <span>→</span></button></div></div><aside class="quiz-aside panel-ink"><span class="tiny-label">LEARN BY RETRIEVING</span><div class="quiz-orbit-art" aria-hidden="true"><span>?</span><i></i><i></i><i></i></div><h2>Recall is a kind of rehearsal.</h2><p>Each round draws from the field you choose. Open the answer afterward to explore the idea more deeply.</p><button type="button" class="light-action" data-view="fields">Browse fields <span>↗</span></button></aside></div>
-
+      <div class="quiz-layout"><div class="quiz-card panel-surface"><div class="quiz-progress"><span id="quiz-round-label">ROUND 01</span><div class="quiz-progress-track"><i id="quiz-progress-fill"></i></div><span><b id="quiz-score">0</b> right</span></div><div class="quiz-eyebrow"><span class="live-dot"></span> WHAT WORD FITS THIS IDEA?</div><blockquote class="quiz-clue" id="quiz-clue">Your next clue is getting ready.</blockquote><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div><div class="quiz-bottom"><span></span><button id="quiz-next" type="button" disabled>Next clue <span>→</span></button></div></div><aside class="quiz-aside panel-ink"><span class="tiny-label">PRACTICE TIP</span><div class="quiz-orbit-art" aria-hidden="true"><span>?</span><i></i><i></i><i></i></div><h2>Check your answer.</h2><p>Open the note after each question to see how the word is used.</p><button type="button" class="light-action" data-view="fields">Browse fields <span>↗</span></button></aside></div>
     </section>
-
     <section class="view" id="view-saved" aria-labelledby="saved-title" hidden>
       <div class="view-heading"><div><h1 id="saved-title">Saved terms</h1><p>Your bookmarks are stored in this browser. Export them to keep a copy.</p></div><button class="export-button" type="button" id="export-saved">Export notes <span>↓</span></button></div>
       <div class="saved-summary panel-ink"><div><span class="tiny-label">A COLLECTION OF YOUR OWN</span><h2><b id="saved-total">0</b> <span>saved notes</span></h2><p>Tap any note to reopen it, follow its connections, or mark it as learned.</p></div><div class="saved-summary-symbol">⌑</div></div>
       <div class="saved-filter-line"><span id="saved-status">Your collection is ready when you are.</span><button type="button" data-view="terms">Find another note <span>↗</span></button></div>
       <div class="term-grid saved-grid" id="saved-grid"></div>
       <div class="saved-empty" id="saved-empty" hidden><div>⌑</div><h2>No saved terms yet</h2><p>Open a term and select Save to add it here.</p><button class="dark-action" type="button" data-view="terms">Find your first note <span>↗</span></button></div>
-
   </section>
   </main>
-
   <section class="site-ending home-connect" id="home-connect" aria-labelledby="connect-title">
     <div class="site-ending-top">
       <div class="site-ending-message">
         <span class="eyebrow"><span class="live-dot"></span> VOCVIA</span>
-        <h2 id="connect-title">Stay in touch</h2>
-        <p>Follow Hassan Abbasi, the creator of Vocvia.</p>
+        <h2 id="connect-title">Hassan Abbasi</h2>
+        <p>Creator of Vocvia</p>
       </div>
       <div class="site-sharing">
         <span class="tiny-label">FOLLOW ALONG</span>
@@ -207,7 +211,6 @@
       </div>
     </div>
     <details class="newsletter-panel"><summary>Email preferences · Preview</summary>
-
       <form class="newsletter-form" id="newsletter-form" novalidate>
         <fieldset class="newsletter-fields" id="newsletter-fields">
           <label class="newsletter-trap" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -223,15 +226,14 @@
   </section>
   <footer class="site-ending" id="site-ending">
     <div class="site-ending-bottom">
-      <a class="footer-brand" href="#home" data-view="home">Vocvia</a>
+      <a class="footer-brand" href="#home" data-view="home"><svg aria-hidden="true"><use href="#i-burst"/></svg>Vocvia</a>
       <nav class="footer-nav" aria-label="Footer navigation"><button type="button" data-view="terms">Terms</button><button type="button" data-view="fields">Fields</button><button type="button" data-view="prompts">Prompts</button></nav>
       <span class="footer-copyright">VOCVIA © 2026</span>
     </div>
   </footer>
-
   <div class="modal-backdrop" id="term-modal" hidden>
       <article class="term-modal panel-surface" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="depth-content">
-      <header class="modal-header"><div><div class="eyebrow"><span class="live-dot"></span><span id="modal-field">FIELD NOTE</span></div><h2 id="modal-title">Term</h2><span id="modal-kind" class="modal-kind"></span></div><button class="modal-close" id="modal-close" type="button" aria-label="Close field note">×</button></header>
+      <header class="modal-header"><div id="note-art"></div><div class="note-title"><div class="eyebrow"><span class="live-dot"></span><span id="modal-field">FIELD NOTE</span></div><h2 id="modal-title">Term</h2><span id="modal-kind" class="modal-kind"></span></div><button class="modal-close" id="modal-close" type="button" aria-label="Close field note">×</button></header>
       <div class="modal-meta"><span id="modal-index">FIELDNOTE / 001</span><button type="button" id="modal-save" class="modal-save"><svg><use href="#i-bookmark"/></svg><span id="modal-save-label">Save this note</span></button></div>
       <div class="depth-content term-learning-content" id="depth-content"></div>
       <details class="modal-connections"><summary>More connections</summary><section class="term-hierarchy-wrap" aria-label="Concept hierarchy"><div class="related-heading"><span>FOLLOW THIS THREAD</span><span>↗</span></div><nav class="term-hierarchy" id="term-hierarchy" aria-label="Parent terms"></nav><div class="term-children-label" id="term-children-label">NEXT IN THIS THREAD</div><div class="term-children" id="term-children"></div></section>
@@ -241,6 +243,6 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toast-message">Done</span></div>
   <!-- Term data now streams after first paint (see streamTermData in app.js). -->
-  <script defer src="/assets/app.js?v=guide2"></script>
+  <script defer src="/assets/app.js?v=guide3"></script>
 </body>
 </html>
