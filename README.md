@@ -16,14 +16,16 @@ and a prompt that actually gets the result.
 ![Vocvia homepage with a speaker, microphones and vocabulary search](docs/Vocvia-home.jpg)
 
 <details>
-<summary>Mobile home, field directory and vocabulary index</summary>
+<summary>Mobile homepage in both themes</summary>
 
-![The featured card deck, Fields and Terms on mobile](docs/Vocvia-mobile.jpg)
+![The speaker, daily flashcard, study tools and footer on mobile](docs/Vocvia-mobile.jpg)
 
 </details>
 
 ## What's inside
 
+- **Word of the day** — flip between a definition and an example. Save the word or open the full note.
+- **Study tools** — take a quiz, follow a learning path, explore a concept map or try a prompt.
 - **15,879 terms** across 19 fields. Search from Home or open a field to
   see its vocabulary. Press `/` to focus search or select the die to open a random term.
 - **Terms** — browse by initial, search names and aliases, and filter by field
@@ -47,7 +49,8 @@ light and dark themes, keyboard navigation and reduced motion. The dark theme
 uses a separate pearl-suit portrait. Each Practical skills term has its own
 diagram. Other words without a dedicated diagram use a short letter mark.
 
-As you scroll, the wordmark and speaker zoom out at different speeds. Browsers
+As you scroll, the wordmark and speaker zoom out at different speeds. The footer
+letters rise in sequence as they come into view. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
 uses a two-sided page turn where View Transitions are available, with a
 single-page entrance on older browsers. Enable reduced motion on your device

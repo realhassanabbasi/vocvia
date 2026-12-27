@@ -594,8 +594,12 @@
       const dayName = $('home-day-name');
       if (dayName) {
         dayName.textContent = daily.name;
-        $('home-day-field').textContent = daily.field;
+        dayName.toggleAttribute('data-long', daily.name.length > 12);
+        $('home-day-field').querySelector('span').textContent = daily.field;
         $('home-day-definition').textContent = daily.definition;
+        const example = daily.dailyExample || daily.example || daily.usage;
+        $('home-day-example').textContent = example || '';
+        $('home-day-flip').hidden = !example;
         $('home-day-open').onclick = () => openTerm(daily);
         $('home-day-save').onclick = () => toggleSaved(daily);
         syncDailySave(daily);
@@ -603,10 +607,17 @@
       }
     }
   }
+  $('home-day-flip').addEventListener('click', event => {
+    const button = event.currentTarget;
+    const example = button.classList.toggle('showing');
+    $('home-day-definition').setAttribute('aria-hidden',String(example));
+    $('home-day-example').setAttribute('aria-hidden',String(!example));
+    button.querySelector('span').textContent = example ? 'Show meaning' : 'Show example';
+  });
   function syncDailySave(term) {
     const isSaved = saved.has(term.name);
     $('home-day-save').setAttribute('aria-pressed',String(isSaved));
-    $('home-day-save').innerHTML = isSaved ? 'Saved <span>✓</span>' : 'Save note <span>＋</span>';
+    $('home-day-save').title = isSaved ? 'Remove from saved terms' : 'Save word';
   }
   $('home-search-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -1095,6 +1106,7 @@
     $('saved-nav-count').hidden = !saved.size;
     $('saved-nav-count').textContent = saved.size > 99 ? '99+' : String(saved.size);
     $('mastery-count').textContent = mastered.size.toLocaleString();
+    $('home-progress-count').parentElement.hidden = !mastered.size;
     $('home-progress-count').textContent = mastered.size.toLocaleString();
     $('path-complete-count').textContent = Object.values(pathProgress).reduce((sum, count) => sum + Number(count || 0), 0).toLocaleString();
   }
@@ -1363,12 +1375,17 @@
     if (reducedMotion.matches) pendingTurn?.skipTransition();
     updateHero();
   });
-  // Reveal the footer in reading order. No observer or no motion means fully visible.
+  $('back-top').addEventListener('click', () => {
+    document.querySelector('.brand').focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  });
+  // Trigger the stagger when the lettering itself reaches the viewport.
   if ('IntersectionObserver' in window) {
-    const steps = new IntersectionObserver(changes => {
-      for (const {target, isIntersecting} of changes) target.classList.toggle('stepping', isIntersecting);
-    });
-    document.querySelectorAll('.site-ending').forEach(block => steps.observe(block));
+    const steps = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) $('site-ending').classList.remove('stepping');
+      else if (entry.intersectionRatio >= .12) $('site-ending').classList.add('stepping');
+    }, {threshold:[0,.12]});
+    steps.observe(document.querySelector('.footer-mark'));
   }
   updateHero();
 
