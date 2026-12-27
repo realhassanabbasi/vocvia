@@ -1,0 +1,214 @@
+[
+  {
+    "name": "Graphic design",
+    "summary": "Using type, color, images, and layout to make a visual message clear and memorable.",
+    "synonyms": ["graphic designing", "graphics designing", "graphics design", "graphic designer"],
+    "dailyExample": "A café menu uses a bold heading and clear spacing so people can find the daily special quickly.",
+    "fieldExample": "A designer combines typography, contrast, and composition so a campaign poster reads at a glance.",
+    "facets": [
+      {"name":"Typography","meaning":"Choosing and arranging type so the words are easy to read and have the right tone.","synonyms":["type design","font styling","sans serif typography"]},
+      {"name":"Visual hierarchy","meaning":"Arranging visual elements so the most important information is noticed first."},
+      {"name":"Color palette","meaning":"A small, planned group of colors used together in a design.","synonyms":["colour palette","color scheme"]},
+      {"name":"Composition","meaning":"The placement of text, images, and shapes within a design."},
+      {"name":"Layout","meaning":"The way text and visual elements are organized on a page or screen."},
+      {"name":"Whitespace","meaning":"Open space around design elements that helps a layout feel clear."}
+    ]
+  },
+  {
+    "name": "Content writing",
+    "summary": "Writing useful, easy-to-follow text for a specific reader and purpose.",
+    "synonyms": ["content writing", "content writer", "web content writing", "copywriting"],
+    "dailyExample": "A clear message tells a friend what is happening, when to arrive, and what to bring.",
+    "fieldExample": "A writer shapes a landing page around a reader's question and the next useful action.",
+    "facets": [
+      {"name":"Audience","meaning":"The people a piece of writing is meant to help or reach."},
+      {"name":"Headline writing","meaning":"Writing a short title that tells readers what matters and invites them to continue.","synonyms":["writing headlines","headline"]},
+      {"name":"Tone of voice","meaning":"The personality a brand or writer conveys through word choice and style."},
+      {"name":"Content outline","meaning":"A simple plan that puts ideas in a useful order before drafting.","synonyms":["writing outline"]},
+      {"name":"Editing for clarity","meaning":"Revising text so readers can understand the point without extra effort."},
+      {"name":"Call to action","meaning":"A clear invitation telling the reader what to do next.","synonyms":["CTA"]}
+    ]
+  },
+  {
+    "name": "Prompt engineering",
+    "summary": "Writing clear instructions and context so an AI tool can produce a useful result.",
+    "synonyms": ["prompting", "AI prompting", "prompt design", "prompt writing"],
+    "dailyExample": "Asking for 'three short dinner ideas using rice and eggs' is easier to answer than 'help with food'.",
+    "fieldExample": "A prompt gives an AI the goal, relevant background, limits, and the format for its answer.",
+    "facets": [
+      {"name":"Prompt structure","meaning":"Organizing an instruction into a goal, context, requirements, and output format."},
+      {"name":"Role and task","meaning":"Telling an AI what perspective to use and what job to complete."},
+      {"name":"Context and constraints","meaning":"Adding useful background and clear limits so an answer fits the situation."},
+      {"name":"Output format","meaning":"Specifying how the answer should be organized, such as a checklist or table."},
+      {"name":"Example-based prompting","meaning":"Showing a model one or more examples of the kind of answer you want.","synonyms":["few-shot prompting","few shot prompting"]},
+      {"name":"Prompt iteration","meaning":"Improving an instruction in small steps after reviewing the first result."}
+    ]
+  },
+  {
+    "name": "AI image creation",
+    "summary": "Guiding an image tool with a subject, scene, composition, and visual style.",
+    "synonyms": ["image generation", "AI image generation", "AI art", "image creation"],
+    "dailyExample": "A picture request becomes clearer when it describes who or what is shown and where the scene takes place.",
+    "fieldExample": "An image brief names the subject, framing, lighting, palette, and details that must stay consistent.",
+    "facets": [
+      {"name":"Image prompt","meaning":"A written description that guides an image model toward a particular picture.","synonyms":["AI art prompt","image generation prompt"]},
+      {"name":"Aspect ratio","meaning":"The relationship between an image's width and height, such as square or widescreen.","synonyms":["image ratio"]},
+      {"name":"Reference image","meaning":"An existing image used to guide the look, subject, or layout of a new image."},
+      {"name":"Art direction","meaning":"The visual choices that make an image feel like it belongs to a particular style or project."},
+      {"name":"Image refinement","meaning":"Making focused changes to an image while keeping the parts that already work."}
+    ]
+  },
+  {
+    "name": "Video production",
+    "summary": "Planning and capturing moving images so viewers can follow a scene or story.",
+    "synonyms": ["video creation", "video making", "filmmaking", "cinematography"],
+    "dailyExample": "Before recording a phone clip, someone chooses what to show first and where to hold the camera.",
+    "fieldExample": "A short video plan specifies each shot, camera position, movement, and what the viewer should notice.",
+    "facets": [
+      {"name":"Shot size","meaning":"How much of the subject appears in the frame, from a wide view to a close-up.","synonyms":["shot types","camera shot types"]},
+      {"name":"Wide shot","meaning":"A view that shows the subject and much of the surrounding location.","synonyms":["long shot","wide angle shot"]},
+      {"name":"Medium shot","meaning":"A view that shows a person or subject with enough surroundings to read the action."},
+      {"name":"Close-up","meaning":"A tight view that makes a face, object, or small detail fill much of the frame.","synonyms":["close up","closeup","CU"]},
+      {"name":"Camera angle","meaning":"The direction or height from which the camera looks at a subject.","synonyms":["camera angles"]},
+      {"name":"High-angle shot","meaning":"A shot filmed from above the subject, looking down."},
+      {"name":"Low-angle shot","meaning":"A shot filmed from below the subject, looking up."},
+      {"name":"Over-the-shoulder shot","meaning":"A view framed past one person's shoulder toward another person or subject."},
+      {"name":"Dutch angle","meaning":"A tilted camera frame used to create visual tension or an unsettled feeling.","synonyms":["dutch tilt","canted angle"]},
+      {"name":"Camera movement","meaning":"A planned movement of the camera during a shot.","synonyms":["camera move"]},
+      {"name":"Pan","meaning":"Turning a stationary camera horizontally to follow or reveal something."},
+      {"name":"Tilt","meaning":"Turning a stationary camera up or down to reveal or follow a subject."},
+      {"name":"Dolly shot","meaning":"Moving the camera itself toward, away from, or alongside the subject."},
+      {"name":"Storyboard","meaning":"A sequence of simple panels showing how a video will unfold shot by shot."},
+      {"name":"Shot list","meaning":"A checklist of the shots needed to complete a video."}
+    ]
+  },
+  {
+    "name": "Photography",
+    "summary": "Using a camera and light to make still images with a chosen look and purpose.",
+    "synonyms": ["photography styles", "photo styles", "camera photography"],
+    "dailyExample": "Moving a camera closer or farther changes how much of a birthday moment fits in the picture.",
+    "fieldExample": "A photographer chooses lens, exposure, focus, and framing to make the subject stand out.",
+    "facets": [
+      {"name":"Focal length (mm)","meaning":"A lens measurement in millimeters that affects framing and how near or far a subject appears.","synonyms":["focal length","lens mm","50mm lens","35mm lens","camera lens mm"]},
+      {"name":"Aperture","meaning":"The lens opening that controls how much light enters and how much of the scene looks in focus.","synonyms":["f stop","f-stop"]},
+      {"name":"Shutter speed","meaning":"How long the camera sensor is exposed to light; it affects brightness and motion blur."},
+      {"name":"ISO","meaning":"A camera setting that controls how strongly the sensor responds to light; higher values can add grain.","synonyms":["camera ISO"]},
+      {"name":"Depth of field","meaning":"How much of a photo, from front to back, appears acceptably sharp."},
+      {"name":"White balance","meaning":"A camera adjustment that keeps whites and other colors looking natural under different lights."},
+      {"name":"Autofocus","meaning":"A camera system that automatically adjusts focus on a selected subject.","synonyms":["AF"]},
+      {"name":"Shutter release","meaning":"The camera control that takes a photograph when pressed.","synonyms":["camera shutter button","clicking the camera"]},
+      {"name":"Portrait photography","meaning":"Photographing a person with attention to expression, light, and background."},
+      {"name":"Landscape photography","meaning":"Photographing outdoor scenery, often emphasizing space, light, and natural features."},
+      {"name":"Product photography","meaning":"Photographing an item so its shape, material, and important details are easy to see."},
+      {"name":"Documentary photography","meaning":"Photographing real events or everyday life to record a subject honestly."}
+    ]
+  },
+  {
+    "name": "Lighting",
+    "summary": "Shaping light to make a subject visible and create a chosen mood.",
+    "synonyms": ["lighting effects", "photo lighting", "video lighting", "lighting setup"],
+    "dailyExample": "Moving a desk lamp to the side can make a face or object look more dimensional.",
+    "fieldExample": "A lighting plan balances the main light, softer fill, and background so a subject reads clearly.",
+    "facets": [
+      {"name":"Key light","meaning":"The main light that establishes the subject's shape and overall brightness."},
+      {"name":"Fill light","meaning":"A softer light that reduces dark shadows made by the key light."},
+      {"name":"Backlight","meaning":"Light placed behind a subject to separate it from the background or outline its shape.","synonyms":["rim light"]},
+      {"name":"Three-point lighting","meaning":"A common setup using key, fill, and back lights to shape a subject."},
+      {"name":"Soft light","meaning":"Light with gradual shadows and gentle transitions across a subject."},
+      {"name":"Hard light","meaning":"Light that creates sharp shadows and strong edges."},
+      {"name":"Practical light","meaning":"A visible light source in the scene, such as a lamp, candle, or sign."},
+      {"name":"Color temperature","meaning":"A way to describe whether light appears warm, neutral, or cool."}
+    ]
+  },
+  {
+    "name": "Search engine optimization",
+    "summary": "Improving a website so people and search engines can find and understand its pages.",
+    "synonyms": ["SEO", "search engine optimization", "search engine optimisation", "website SEO"],
+    "dailyExample": "A useful page title helps someone recognize the right answer in a list of search results.",
+    "fieldExample": "An SEO plan aligns page content with a searcher's need and makes the page easy to crawl.",
+    "facets": [
+      {"name":"Search intent","meaning":"The reason behind a search, such as learning, comparing, or buying."},
+      {"name":"Keyword research","meaning":"Finding the words people use when looking for a topic, product, or answer."},
+      {"name":"On-page SEO","meaning":"Improving the content and page elements that can be edited on a specific page."},
+      {"name":"Title tag","meaning":"The page title that search engines may show as the clickable result heading.","synonyms":["SEO title","page title"]},
+      {"name":"Meta description","meaning":"A short page summary that may appear beneath a result title in search."},
+      {"name":"Internal linking","meaning":"Links between pages on the same website that help visitors and search engines navigate."},
+      {"name":"Technical SEO","meaning":"Site improvements that help search engines access, understand, and index pages."},
+      {"name":"Search snippet","meaning":"The preview of a page shown in a search result, often including a title and description."}
+    ]
+  },
+  {
+    "name": "Full-stack development",
+    "summary": "Building both the user-facing parts of an app and the server-side pieces behind them.",
+    "synonyms": ["full stack development", "fullstack development", "full stack developer", "full-stack developer"],
+    "dailyExample": "A sign-up page collects information, sends it to a service, and saves the account for later.",
+    "fieldExample": "A full-stack feature connects a browser interface, a backend endpoint, and a database safely.",
+    "facets": [
+      {"name":"Frontend development","meaning":"Building the parts of a website or app that people see and use.","synonyms":["front end development","front-end development"]},
+      {"name":"Backend development","meaning":"Building the server-side logic and services that support an app.","synonyms":["back end development","back-end development"]},
+      {"name":"API integration","meaning":"Connecting software through a defined interface so systems can exchange information."},
+      {"name":"Database schema","meaning":"The planned structure of stored data, including tables, fields, and relationships."},
+      {"name":"Authentication","meaning":"Checking that a user or system is who it claims to be."},
+      {"name":"Responsive implementation","meaning":"Building a page so its layout works across different screen sizes."},
+      {"name":"Deployment","meaning":"Releasing an application to an environment where people can use it."},
+      {"name":"Full-stack workflow","meaning":"Connecting interface, server, and data changes into one working feature."}
+    ]
+  },
+  {
+    "name": "Video editing",
+    "summary": "Selecting and arranging clips, sound, and effects to make a finished video.",
+    "synonyms": ["video editor", "editing video", "post-production"],
+    "dailyExample": "Trimming the pauses from a phone clip makes the important moment easier to follow.",
+    "fieldExample": "An editor selects footage, sets a clear pace, balances sound, and checks the final export.",
+    "facets": [
+      {"name":"Cut","meaning":"A direct change from one shot or scene to another."},
+      {"name":"B-roll","meaning":"Supporting footage used alongside the main shot to add context or visual variety."},
+      {"name":"Continuity editing","meaning":"Editing shots so action, time, and space feel consistent to the viewer."},
+      {"name":"Frame rate","meaning":"The number of video frames shown each second, which affects how motion looks."},
+      {"name":"Color grading","meaning":"Adjusting video color and tone to create a consistent look or mood."},
+      {"name":"Sound design","meaning":"Choosing and shaping audio to support the action, setting, and feeling of a video."}
+    ]
+  },
+  {
+    "name": "Brand design",
+    "summary": "Creating a recognizable visual and verbal identity for a business, product, or project.",
+    "synonyms": ["branding", "brand identity", "visual branding"],
+    "dailyExample": "A familiar shop sign, color, and tone help people recognize the business before reading its name.",
+    "fieldExample": "A brand system defines the logo, colors, typography, and voice used across customer touchpoints.",
+    "facets": [
+      {"name":"Visual identity","meaning":"The visual elements that make a brand recognizable across places and materials."},
+      {"name":"Logo system","meaning":"A set of logo versions designed to work at different sizes and in different layouts."},
+      {"name":"Moodboard","meaning":"A collection of visual references used to agree on a project's direction and feeling."},
+      {"name":"Brand voice","meaning":"The consistent personality a brand expresses through its words."},
+      {"name":"Brand guidelines","meaning":"Clear instructions for using a brand's visual and verbal elements consistently."}
+    ]
+  },
+  {
+    "name": "Social media content",
+    "summary": "Planning posts that fit a platform, interest an audience, and support a clear goal.",
+    "synonyms": ["social media content creation", "social media marketing", "content creation"],
+    "dailyExample": "A short post with one useful tip is easier to remember than a long list of unrelated points.",
+    "fieldExample": "A content plan connects each post format and message to an audience need and a next action.",
+    "facets": [
+      {"name":"Content pillars","meaning":"A small set of recurring topics that guide what an account publishes."},
+      {"name":"Social media hook","meaning":"The opening line or visual that gives someone a reason to keep watching or reading.","synonyms":["hook","opening hook"]},
+      {"name":"Carousel post","meaning":"A social post made of multiple swipeable panels that share one connected idea."},
+      {"name":"Social media call to action","meaning":"A prompt that invites the audience to take a specific next step."},
+      {"name":"Content calendar","meaning":"A schedule that organizes upcoming posts, formats, and publishing dates."}
+    ]
+  },
+  {
+    "name": "Web design",
+    "summary": "Planning the structure and appearance of websites so people can use them easily.",
+    "synonyms": ["website design", "web designer", "web designing"],
+    "dailyExample": "A clearly labeled menu helps someone find a page without guessing where it is.",
+    "fieldExample": "A web designer plans page structure, responsive layout, readable type, and accessible controls.",
+    "facets": [
+      {"name":"Responsive design","meaning":"Designing a page to adapt to different screen sizes and input methods."},
+      {"name":"Wireframe","meaning":"A simple sketch of a page that shows its structure before visual styling."},
+      {"name":"Accessibility","meaning":"Designing and building so people with different abilities can use the site."},
+      {"name":"Navigation design","meaning":"Organizing links and menus so people can find their way around a site."},
+      {"name":"User interface","meaning":"The visible controls and content people use to interact with a product.","synonyms":["UI"]}
+    ]
+  }
+]
