@@ -40,13 +40,13 @@
     if (!mapTerm) mapTerm = baseTerms[0] || terms[0] || null;
   }
   const fieldMeta = {
-    'Web design': { mark: '↗', color: '#4ca78a', tint: '#e1f1e7', desc: 'Shape clear, accessible experiences for the web.' },
+    'Web design': { color: '#4ca78a', tint: '#e1f1e7', desc: 'Shape clear, accessible experiences for the web.' },
     'AI agents': { mark: '✳', color: '#8b77b7', tint: '#eee9f6', desc: 'Understand systems that plan, use tools, and act.' },
     'Automotive': { mark: '⌁', color: '#628d79', tint: '#e5eee4', desc: 'Understand how vehicles drive, work, and stay road-ready.' },
     'Graphic design': { mark: '◈', color: '#d47f5b', tint: '#f9e8de', desc: 'Use type, color, and form to guide attention.' },
     'Marketing': { mark: '⌁', color: '#ba9646', tint: '#f6efd9', desc: 'Connect the right people with a message that moves.' },
-    'Digital Marketing': { mark: '↗', color: '#a7824d', tint: '#f4eddf', desc: 'Reach audiences, shape campaigns, and measure growth online.' },
-    'Sales': { mark: '↗', color: '#547d72', tint: '#e2eee8', desc: 'Build trusted conversations, solve buyer needs, and grow lasting customer relationships.' },
+    'Digital Marketing': { color: '#a7824d', tint: '#f4eddf', desc: 'Reach audiences, shape campaigns, and measure growth online.' },
+    'Sales': { color: '#547d72', tint: '#e2eee8', desc: 'Build trusted conversations, solve buyer needs, and grow lasting customer relationships.' },
     'Video Editing': { mark: '✂', color: '#956e58', tint: '#f1e9e3', desc: 'Shape picture, sound, color, and story in post-production.' },
     'Human Resources': { mark: '◌', color: '#7b8d69', tint: '#e8efe2', desc: 'Build workplaces where people can contribute, grow, and thrive.' },
     'Product & UX': { mark: '◌', color: '#4c9f80', tint: '#e1f1e7', desc: 'Make products easier to understand, use, and trust.' },
@@ -383,7 +383,6 @@
       <strong>${esc(field)}</strong>
       <span class="examples">${examples.map(n => esc(n)).join(' · ')}</span>
       <span class="entry-count">${items.length ? items.length.toLocaleString() + ' terms' : 'Open guide'}</span>
-      <svg class="go" aria-hidden="true"><use href="#i-next"/></svg>
     </a>`;
   }
   function setLayout(layout) {
@@ -492,7 +491,7 @@
     }
     panel.innerHTML = matches.map(item => item.type === 'field'
       ? `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-field="${esc(item.field)}"><span class="suggestion-mark" aria-hidden="true">✦</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">FIELD</span></button>`
-      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-term="${item.index}"><span class="suggestion-mark" aria-hidden="true">↗</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
+      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
     panel.querySelectorAll('[data-suggestion-field]').forEach(button => button.addEventListener('click', () => {
       initial = 'All'; selectedField = button.dataset.suggestionField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
       $('explore-query').value = ''; closeAllSearchSuggestions();
@@ -575,7 +574,7 @@
     const index = terms.indexOf(term);
     const mark = saved.has(term.name)
       ? '<svg aria-hidden="true"><use href="#i-bookmark"/></svg><span class="sr-only">Saved</span>'
-      : '<span aria-hidden="true">↗</span>';
+      : '<svg class="open-note" aria-hidden="true"><use href="#i-plus"/></svg>';
     return `<button class="term-card" type="button" data-term-index="${index}">
       ${artwork(term.field)}
       <span class="term-card-top term-field">${esc(term.family || term.field)}</span>
@@ -668,10 +667,19 @@
   }
   let activePromptIdeas = [];
   function bindPromptCopies(container, prompts) {
-    container.querySelectorAll('[data-copy-prompt]').forEach(button => button.addEventListener('click', () => copyText(prompts[Number(button.dataset.copyPrompt)])));
+    container.querySelectorAll('[data-copy-prompt]').forEach(button => {
+      let reset;
+      button.addEventListener('click', async () => {
+        if (!await copyText(prompts[Number(button.dataset.copyPrompt)])) return;
+        const icon = button.querySelector('use');
+        clearTimeout(reset);
+        icon.setAttribute('href', '#i-done');
+        reset = setTimeout(() => icon.setAttribute('href', '#i-copy'), 1600);
+      });
+    });
   }
   function promptCards(prompts) {
-    return prompts.map((prompt, index) => `<article class="prompt-idea"><span class="prompt-idea-number">PROMPT ${String(index + 1).padStart(2, '0')}</span><p>${esc(prompt)}</p><button type="button" class="copy-prompt" data-copy-prompt="${index}">Copy prompt <span>↗</span></button></article>`).join('');
+    return prompts.map((prompt, index) => `<article class="prompt-idea"><span class="prompt-idea-number">PROMPT ${String(index + 1).padStart(2, '0')}</span><p>${esc(prompt)}</p><button type="button" class="copy-prompt" data-copy-prompt="${index}">Copy prompt <svg aria-hidden="true"><use href="#i-copy"/></svg></button></article>`).join('');
   }
   function fieldPrompts(field) {
     const name = field.toLowerCase();
@@ -689,7 +697,7 @@
     input.setAttribute('aria-expanded', String(matches.length > 0));
     panel.innerHTML = matches.map(item => item.type === 'field'
       ? `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-field="${esc(item.field)}"><span class="suggestion-mark" aria-hidden="true">✦</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">FIELD</span></button>`
-      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-term="${item.index}"><span class="suggestion-mark" aria-hidden="true">↗</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
+      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
     panel.querySelectorAll('[data-prompt-field]').forEach(button => button.addEventListener('click', () => {
       $('prompt-field').value = button.dataset.promptField;
       $('prompt-query').value = '';
@@ -793,7 +801,7 @@
     const children = (Array.isArray(term.children) ? term.children : []).map(name => findTerm(name, term.field)).filter(item => item && item !== term);
     $('term-children-label').textContent = children.length ? (term.topic === term.name ? 'FOLLOW THIS SKILL CHAIN' : 'GO ONE LAYER DEEPER') : 'NO CHILD TERM IN THIS BRANCH';
     $('term-children').innerHTML = children.length
-      ? children.map(item => `<button type="button" class="child-term" data-term-index="${terms.indexOf(item)}"><span>${esc(item.name)}</span><b>↗</b></button>`).join('')
+      ? children.map(item => `<button type="button" class="child-term" data-term-index="${terms.indexOf(item)}"><span>${esc(item.name)}</span></button>`).join('')
       : '<span class="related-empty">The next useful connection is in the related ideas below.</span>';
     bindModalTermButtons($('term-hierarchy')); bindModalTermButtons($('term-children'));
   }
@@ -812,7 +820,7 @@
     renderTermHierarchy(term);
     const aliases = [...new Set(Array.isArray(term.synonyms) ? term.synonyms : [])].filter(alias => alias && alias.toLowerCase() !== term.name.toLowerCase());
     $('term-synonyms').innerHTML = aliases.length
-      ? aliases.map(alias => `<button type="button" class="related-term synonym-term" data-alias="${esc(alias)}">${esc(alias)} <span>↗</span></button>`).join('')
+      ? aliases.map(alias => `<button type="button" class="related-term synonym-term" data-alias="${esc(alias)}">${esc(alias)}</button>`).join('')
       : '<span class="related-empty">No direct synonym recorded; try the related ideas beside it.</span>';
     $('term-synonyms').querySelectorAll('[data-alias]').forEach(button => button.addEventListener('click', () => {
       const alias = button.dataset.alias;
@@ -824,7 +832,7 @@
     if (term.topic) linkedNames.push(...terms.filter(item => item !== term && item.topic === term.topic).map(item => item.name));
     const related = [...new Map(linkedNames.map(name => findTerm(name, term.field)).filter(item => item && item !== term && !treeNames.has(item.name.toLowerCase())).map(item => [item.name, item])).values()].slice(0, 6);
     $('related-list').innerHTML = related.length
-      ? related.map(item => `<button type="button" class="related-term" data-term-index="${terms.indexOf(item)}">${esc(item.name)} <span>↗</span></button>`).join('')
+      ? related.map(item => `<button type="button" class="related-term" data-term-index="${terms.indexOf(item)}">${esc(item.name)}</button>`).join('')
       : '<span class="related-empty">Search another phrase or use the concept map to wander further.</span>';
     bindModalTermButtons($('related-list'));
     renderDepth(); syncModalActions();
@@ -868,12 +876,23 @@
     }
   });
   async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); notify('Prompt copied'); }
-    catch {
-      const area = document.createElement('textarea'); area.value = text; area.style.position = 'fixed'; area.style.opacity = '0'; document.body.appendChild(area); area.select();
-      try { document.execCommand('copy'); notify('Prompt copied'); } catch { notify('Select the text to copy it'); }
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      const previous = document.activeElement;
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(area);
+      area.select();
+      try { copied = document.execCommand('copy'); } catch {}
       area.remove();
+      previous?.focus({preventScroll:true});
     }
+    notify(copied ? 'Prompt copied' : 'Select the text to copy it');
+    return copied;
   }
   function updateCounts() {
     $('saved-nav-count').hidden = !saved.size;
@@ -913,7 +932,7 @@
         <div class="path-card-head"><span class="path-field"><i></i>${esc(path.field)}</span><span class="path-step-count">${String(steps.length).padStart(2, '0')} FIELD NOTES</span></div>
         <h2>${esc(path.title)}</h2><p>${esc(path.desc)}</p>
         <div class="path-steps">${steps.map((term, index) => `<button type="button" class="path-step ${index < done ? 'complete' : ''}" data-path-id="${esc(path.id)}" data-path-index="${index}" data-term-index="${terms.indexOf(term)}"><span class="step-number">${index < done ? '✓' : String(index + 1).padStart(2, '0')}</span><span>${esc(term.name)}</span></button>`).join('')}</div>
-        <div class="path-card-footer"><div class="path-progress-track"><i style="width:${steps.length ? Math.round(done / steps.length * 100) : 0}%"></i></div><button type="button" data-start-path="${esc(path.id)}">${done === steps.length ? 'Revisit trail' : done ? 'Continue trail' : 'Start the trail'} ↗</button></div>
+        <div class="path-card-footer"><div class="path-progress-track"><i style="width:${steps.length ? Math.round(done / steps.length * 100) : 0}%"></i></div><button type="button" data-start-path="${esc(path.id)}">${done === steps.length ? 'Revisit trail' : done ? 'Continue trail' : 'Start the trail'}</button></div>
       </article>`;
     }).join('');
     $('paths-grid').querySelectorAll('[data-path-index]').forEach(button => button.addEventListener('click', () => {
@@ -1018,7 +1037,7 @@
     });
     if (!correct) button.classList.add('wrong');
     $('quiz-feedback').classList.toggle('wrong', !correct);
-    $('quiz-feedback').innerHTML = `${correct ? 'Exactly right.' : `Close — the answer is ${esc(quizAnswer.name)}.`} <button type="button" id="quiz-review">Open the field note ↗</button>`;
+    $('quiz-feedback').innerHTML = `${correct ? 'Exactly right.' : `Close — the answer is ${esc(quizAnswer.name)}.`} <button type="button" id="quiz-review">Open the field note</button>`;
     $('quiz-review').addEventListener('click', () => openTerm(quizAnswer));
     $('quiz-next').disabled = false;
   }
