@@ -70,7 +70,8 @@ p{color:var(--muted);text-wrap:pretty}
 .masthead{display:block;width:100%;height:auto}
 .speaker-stage{position:relative;display:flex;align-items:center;justify-content:space-between;width:min(100%,796px);margin:8px auto 0;height:calc(var(--title-width) * .475)}
 .speaker{position:absolute;width:calc(var(--title-width) * .503);height:auto;left:50%;transform:translateX(-50%);top:-30%;pointer-events:none;user-select:none}
-[data-theme=dark] .speaker{filter:invert(1)}
+.speaker.pearl,[data-theme=dark] .speaker:not(.pearl){display:none}
+[data-theme=dark] .speaker.pearl{display:block}
 .side-link{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;bottom:6%;font-size:17px;letter-spacing:-.035em;font-weight:560}
 .side-link svg{color:var(--accent);width:20px;height:20px}
 .side-link .field-icon{stroke:none;fill:currentColor;transition:transform .42s cubic-bezier(.2,.72,.25,1)}
@@ -315,7 +316,7 @@ select{cursor:pointer;max-width:208px}
 body:not([data-current-view="home"]) .home-connect{display:none}
 @keyframes slide{from{transform:translateX(12%);opacity:0}}
 @keyframes enter{from{transform:translateY(9px);opacity:0}}
-.view.active,.search-suggestions,#nav-more-menu{animation:enter .28s ease-out}
+.search-suggestions,#nav-more-menu{animation:enter .28s ease-out}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Studio, paths and practice */
 .prompt-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
@@ -512,4 +513,68 @@ body:not([data-current-view="home"]) .home-connect{display:none}
   .field-row:active .art,.term-card:active .art{transform:scale(.94)}
   .field-row .art,.term-card .art{transition:transform .14s ease-out}
   .side-link:active,.field-row:active,button:enabled:active{transition-duration:.07s}
+}
+
+/* Vocabulary marks have their own palette, independent of field photographs. */
+.art.word-art{display:grid;place-items:center;background:var(--stock);color:#161616;
+  font:italic 600 23px/1 Georgia,serif;letter-spacing:-.06em;text-transform:capitalize}
+.word-art:before{content:none}
+.word-art svg{width:67%;height:auto;stroke-width:2.1}
+#note-art .word-art{font-size:27px}
+@media(max-width:760px){
+  .art.word-art,#note-art .word-art{font-size:20px}
+}
+/* The outgoing face rotates left as the next one approaches from the right. */
+:root{--turn:1}
+:root[data-turn=previous]{--turn:-1}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition{background:#191917;pointer-events:none}
+  ::view-transition-image-pair(root){isolation:isolate}
+  ::view-transition-old(root),::view-transition-new(root){
+    animation-duration:.52s;animation-timing-function:cubic-bezier(.32,.01,.16,1);
+    animation-fill-mode:both;mix-blend-mode:normal;backface-visibility:hidden
+  }
+  ::view-transition-old(root){animation-name:turn-away}
+  ::view-transition-new(root){animation-name:turn-in}
+  @keyframes turn-away{
+    from{transform:none}
+    55%{opacity:.88}
+    to{transform:perspective(125vw) translateX(calc(-88% * var(--turn))) scale(.78) rotateY(calc(-57deg * var(--turn)));opacity:.3}
+  }
+  @keyframes turn-in{
+    from{transform:perspective(125vw) translateX(calc(100% * var(--turn))) scale(.78) rotateY(calc(57deg * var(--turn)));opacity:.55}
+    45%{opacity:1}
+    to{transform:none}
+  }
+  .site-ending.stepping :is(.site-ending-message,.share-links a,.newsletter-panel,.footer-brand,.footer-nav button,.footer-copyright){
+    animation:step-in .42s cubic-bezier(.16,.8,.25,1) backwards;animation-delay:var(--beat,0ms)
+  }
+  .share-links a:first-child,.footer-nav button:first-child{--beat:65ms}
+  .share-links a:nth-child(2),.footer-nav button:nth-child(2){--beat:130ms}
+  .share-links a:nth-child(3),.footer-nav button:nth-child(3){--beat:195ms}
+  .newsletter-panel,.footer-copyright{--beat:260ms}
+  @keyframes step-in{from{opacity:0;translate:0 20px;clip-path:inset(0 0 100% 0)}to{opacity:1;translate:0;clip-path:inset(0)}}
+}
+/* Native scroll timelines only move artwork and short sections. The rail
+   stays swipeable, and text never has to wait for a reveal to be readable. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .shelf,.directory.covers .field-row{view-timeline:--guide block}
+    :is(.rail,.directory.covers) .art:before{
+      animation:travel linear both;animation-timeline:--guide;animation-range:cover 0% cover 100%
+    }
+    @keyframes travel{
+      from{scale:1.23;translate:0 -8%}
+      50%{scale:1.035;translate:0}
+      to{scale:1.18;translate:0 7%}
+    }
+    .daily-word,.learn button,.view-heading>div:first-child,.term-card .word-art,
+    .prompt-ideas .prompt-idea,.path-card>.art,.quiz-aside:before,.map-side:before,.saved-empty:before,
+    .note-section .depth-label,.path-step .step-number{
+      animation:drift linear both;animation-timeline:view(block);animation-range:cover 0% cover 100%
+    }
+    @keyframes drift{from{translate:0 10px}to{translate:0 -10px}}
+    .daily-word,.view-heading>div:first-child{animation-name:drift-wide}
+    @keyframes drift-wide{from{translate:0 20px}to{translate:0 -16px}}
+  }
 }

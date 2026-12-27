@@ -16,9 +16,9 @@ and a prompt that actually gets the result.
 ![Vocvia homepage with a speaker, microphones and vocabulary search](docs/Vocvia-home.jpg)
 
 <details>
-<summary>Mobile views of Home, a term note and Fields</summary>
+<summary>Mobile views in both themes and the vocabulary index</summary>
 
-![Home, a term note and Fields at narrow screen widths](docs/Vocvia-mobile.jpg)
+![Light and dark versions of Home with the vocabulary index between them](docs/Vocvia-mobile.jpg)
 
 </details>
 
@@ -42,7 +42,15 @@ and a prompt that actually gets the result.
 
 The catalogue loads in chunks as you browse. The interface uses locally
 hosted DM Sans, a custom Vocvia wordmark and the original seated speaker artwork. It supports
-light and dark themes, keyboard navigation and reduced motion.
+light and dark themes, keyboard navigation and reduced motion. The dark theme
+uses a separate pearl-suit portrait. Each Practical skills term has its own
+diagram. Other words without a dedicated diagram use a short letter mark.
+
+As you scroll, the wordmark and speaker zoom out at different speeds. Browsers
+with scroll timelines also move the photos inside field covers. Navigation
+uses a two-sided page turn where View Transitions are available, with a
+single-page entrance on older browsers. Enable reduced motion on your device
+to skip the animations.
 
 ## Tech
 
@@ -69,6 +77,8 @@ public/
                           saved notes, local progress
     vocvia-terms*.js      ordered static catalogue chunks (loaded on demand)
     subject-no-bg.webp    original speaker artwork
+    speaker-pearl.webp    speaker artwork for dark mode
+    term-icons.js         word-specific SVG diagrams
     editions-*.webp       two cover sheets for all 19 fields and study tools
     vocvia.svg            brand icon
     dm-sans.woff          local font (see dm-sans-LICENSE.txt)

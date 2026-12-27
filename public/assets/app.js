@@ -264,7 +264,45 @@
     lastRanking = {terms, count:terms.length, key, results};
     return results;
   }
+  // The two snapshots turn together, so an outgoing page can retain its scroll
+  // position without duplicating the DOM or leaving offscreen links focusable.
+  const pages = Array.from(document.querySelectorAll('.view'), page => page.id.slice(5));
+  let pendingTurn, navigationId = 0;
   function setView(name, options = {}) {
+    if (!pages.includes(name)) return;
+    const current = document.body.dataset.currentView;
+    const id = ++navigationId;
+    pendingTurn?.skipTransition();
+    const draw = () => {
+      if (id !== navigationId) return;
+      renderView(name, options);
+      updateHero();
+      if (options.focusSearch) $('explore-query').focus();
+    };
+    if (options.initial || name === current || reducedMotion.matches) return draw();
+    document.documentElement.dataset.turn = pages.indexOf(name) > pages.indexOf(current) ? 'next' : 'previous';
+    if (!document.startViewTransition) {
+      draw();
+      const direction = document.documentElement.dataset.turn === 'next' ? 1 : -1;
+      $('view-' + name).animate?.([
+        {transform: `perspective(1100px) translateX(${direction * 10}%) rotateY(${direction * -14}deg)`, opacity:0.32},
+        {transform:'none', opacity:1}
+      ], {duration:350, easing:'cubic-bezier(.2,.8,.22,1)'});
+      return;
+    }
+    closeMoreMenu();
+    closeAllSearchSuggestions();
+    const turn = document.startViewTransition(draw);
+    // A new tap can cancel a pending snapshot before the old one is ready.
+    turn.ready.catch(error => {
+      if (error.name !== 'AbortError') console.warn('Page turn unavailable', error);
+    });
+    pendingTurn = turn;
+    turn.finished.then(() => {
+      if (pendingTurn === turn) pendingTurn = null;
+    });
+  }
+  function renderView(name, options) {
     const target = $(`view-${name}`);
     if (!target) return;
     document.body.dataset.currentView = name;
@@ -338,7 +376,7 @@
         !$('term-modal').hidden || event.target.matches('input,textarea,select,[contenteditable]')) return;
     event.preventDefault();
     if (document.body.dataset.currentView === 'home') $('home-search').focus();
-    else { setView('terms'); $('explore-query').focus(); }
+    else { setView('terms', {focusSearch:true}); }
   });
   document.addEventListener('pointerdown', event => {
     if (!navMoreGroup.contains(event.target)) closeMoreMenu();
@@ -606,13 +644,25 @@
     initial = 'All'; selectedField = $('field-filter').value;
     selectedTopic = 'All'; visibleCount = 12; renderFilters(); renderLibrary();
   });
+  // Use the same word identity in the list, saved entries and the open note.
+  const inks = ['#ffbb99','#fad960','#93caff','#cbb6ff','#a0e4c3','#ffabcb','#f8a780','#a6dee5'];
+  function wordArt(term) {
+    const key = term.name.toLowerCase();
+    const symbol = window.vocviaSymbols?.get(key);
+    const index = Array.from(key).reduce((n, c) => (n * 31 + c.codePointAt(0)) % inks.length, 0);
+    const color = inks[index];
+    const words = term.name.match(/[\p{L}\p{N}]+/gu) || [];
+    const letters = words.length > 1 ? words[0][0] + words[1][0] : term.name.slice(0,2);
+    const art = symbol ? `<svg viewBox="0 0 32 32">${symbol}</svg>` : esc(letters);
+    return `<span aria-hidden="true" class="art word-art" style="--stock:${color}">${art}</span>`;
+  }
   function cardMarkup(term) {
     const index = terms.indexOf(term);
     const mark = saved.has(term.name)
       ? '<svg aria-hidden="true"><use href="#i-bookmark"/></svg><span class="sr-only">Saved</span>'
       : '<svg class="open-note" aria-hidden="true"><use href="#i-plus"/></svg>';
     return `<button class="term-card" type="button" data-term-index="${index}">
-      ${artwork(term.field)}
+      ${wordArt(term)}
       <span class="term-card-top term-field">${esc(term.family || term.field)}</span>
       <h3>${esc(term.name)}</h3><p>${esc(term.definition)}</p>
       <span class="term-card-bottom">${mark}</span>
@@ -847,7 +897,7 @@
     resetSheetMotion();
     const alreadyOpen = !$('term-modal').hidden;
     activeTerm = term;
-    $('note-art').innerHTML = artwork(term.field);
+    $('note-art').innerHTML = wordArt(term);
     document.querySelector('.term-modal').scrollTop = 0;
     document.querySelector('.modal-connections').open = false;
     if (!alreadyOpen) focusBeforeModal = document.activeElement;
@@ -863,7 +913,7 @@
     $('term-synonyms').querySelectorAll('[data-alias]').forEach(button => button.addEventListener('click', () => {
       const alias = button.dataset.alias;
       closeModal(); selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
-      $('explore-query').value = alias; $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms'); $('explore-query').focus();
+      $('explore-query').value = alias; $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms', {focusSearch:true});
     }));
     const treeNames = new Set([term.parent, ...(term.children || [])].filter(Boolean).map(name => name.toLowerCase()));
     const linkedNames = [...(Array.isArray(term.related) ? term.related : [])];
@@ -957,7 +1007,7 @@
     }
     if (event.key === 'Escape' && !$('term-modal').hidden) dismissNote();
     if ($('term-modal').hidden && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault(); setView('terms'); $('explore-query').focus();
+      event.preventDefault(); setView('terms', {focusSearch:true});
     }
   });
   async function copyText(text) {
@@ -1250,15 +1300,49 @@
     if (document.body.dataset.currentView === 'practice' && !quizAnswer) nextQuiz();
   }
 
+  // Only the hero needs JS scroll positioning. The masthead and the speaker
+  // recede at different speeds, leaving the search controls in normal flow.
+  const hero = document.querySelector('.hero');
+  const masthead = $('home-title');
+  const stage = hero.querySelector('.speaker-stage');
+  let scrollFrame = 0;
+  function updateHero() {
+    scrollFrame = 0;
+    if (document.body.dataset.currentView !== 'home') return;
+    const distance = Math.max(1, hero.clientHeight);
+    const t = reducedMotion.matches ? 0 : Math.max(0, Math.min(scrollY / distance, 1));
+    masthead.style.transform = t ? `translateY(${distance * .19 * t}px) scale(${1 - .48 * t})` : '';
+    stage.style.transform = t ? `translateY(${distance * .09 * t}px) scale(${1 - .26 * t})` : '';
+  }
+  function requestHero() {
+    if (!scrollFrame && !reducedMotion.matches && document.body.dataset.currentView === 'home') {
+      scrollFrame = requestAnimationFrame(updateHero);
+    }
+  }
+  window.addEventListener('scroll', requestHero, {passive:true});
+  window.addEventListener('resize', requestHero);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) pendingTurn?.skipTransition();
+    updateHero();
+  });
+  // Reveal the footer in reading order. No observer or no motion means fully visible.
+  if ('IntersectionObserver' in window) {
+    const steps = new IntersectionObserver(changes => {
+      for (const {target, isIntersecting} of changes) target.classList.toggle('stepping', isIntersecting);
+    });
+    document.querySelectorAll('.site-ending').forEach(block => steps.observe(block));
+  }
+  updateHero();
+
   // Keyboard shortcut and initial render.
   renderDirectoryAndDailyTerm(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter();
-  function followAddress() {
+  function followAddress(initial = false) {
     if (!$('term-modal').hidden) closeModal();
     const name = location.hash.slice(1);
-    setView($('view-' + name) ? name : 'home', {fromHistory:true});
+    setView($('view-' + name) ? name : 'home', {fromHistory:true, initial});
   }
-  window.addEventListener('hashchange', followAddress);
-  if (location.hash && location.hash !== '#home') followAddress();
+  window.addEventListener('hashchange', () => followAddress());
+  if (location.hash && location.hash !== '#home') followAddress(true);
   // Stream the term library after first paint — it must never block the render.
   if ('requestIdleCallback' in window) requestIdleCallback(() => { streamTermData(); }, { timeout: 3000 });
   else setTimeout(() => { streamTermData(); }, 60);
