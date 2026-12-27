@@ -60,30 +60,6 @@
     'Game Development': { mark: '◈', color: '#b28b50', tint: '#f2ecdf', desc: 'Turn game ideas into playable, tested, and polished experiences.' },
     'Prompt Engineering': { mark: '✳', color: '#648f9d', tint: '#e3ecee', desc: 'Design, test, and refine instructions for AI systems.' }
   };
-  const fieldIconPaths = {
-    'Web design': '<rect x="3.2" y="4" width="17.6" height="16" rx="2.2"/><path d="M3.5 8h17M7 6h.01M10 6h.01M8 12l-2 2 2 2m4-4-2 4m5-4 2 2-2 2"/>',
-    'AI agents': '<path d="M12 3.2 14.1 9l5.7 2.2-5.7 2.1-2.1 5.7-2.2-5.7-5.7-2.1L9.8 9z"/><path d="m19 3 .6 1.6 1.5.5-1.5.6L19 7.2l-.6-1.5-1.5-.6 1.5-.5z"/>',
-    'Automotive': '<path d="m4 14 1.2-4.2A2.5 2.5 0 0 1 7.6 8h8.8a2.5 2.5 0 0 1 2.4 1.8L20 14v4h-2v-2H6v2H4z"/><path d="M5 13h14M7 11h.01M17 11h.01"/><circle cx="7.5" cy="14" r=".7"/><circle cx="16.5" cy="14" r=".7"/>',
-    'Graphic design': '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><path d="M12 7v10m-5-5h10"/>',
-    'Marketing': '<path d="M4 13V9a2 2 0 0 1 2-2h2l8-3v14l-8-3H6a2 2 0 0 1-2-2Z"/><path d="m8 15 1.3 4h3L11 15m7-7 2-2m-2 10 2 2"/>',
-    'Digital Marketing': '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 15.5 10.5 12l2.5 2.5 4.5-5"/><path d="M14.8 9.5h2.7v2.7M7.5 8.5h3"/>',
-    'Sales': '<path d="M4 7.5h16v12H4z"/><path d="M8 7.5V5h8v2.5M8 12h8m-8 3h5"/>',
-    'Video Editing': '<circle cx="6.2" cy="6.2" r="2.4"/><circle cx="6.2" cy="17.8" r="2.4"/><path d="m8.4 7.5 12 11m-12-2 12-11"/>',
-    'Human Resources': '<circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19z"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14h1.3a3.8 3.8 0 0 1 3.7 3.8V19h-3"/>',
-    'Product & UX': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11m3-7h4m-4 3h2"/>',
-    'Software engineering': '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
-    'Data & analytics': '<path d="M4 19.5h16M5.5 17V11h3v6m3 0V6h3v11m3 0v-4h3v4"/><path d="m5.5 8 5-3 3.5 2 4.5-3"/>',
-    'Practical skills': '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.3 4.7-4.7 2.3 2.3-4.7z"/><path d="M12 3.5v2m8.5 6.5h-2m-6.5 8.5v-2M3.5 12h2"/>',
-    'Animation': '<rect x="3.5" y="5" width="6" height="6" rx="1.2"/><rect x="14.5" y="13" width="6" height="6" rx="1.2"/><path d="M10 8h2.2a2 2 0 0 1 2 2v3M12 5l2.5 3-2.5 3"/>',
-    '3D Modeling': '<path d="m12 3 8.5 4.7v8.6L12 21l-8.5-4.7V7.7z"/><path d="m3.8 7.8 8.2 4.6 8.2-4.6M12 12.4V21"/>',
-    'Robotics': '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4m-3 5h.01M15 13h.01M9 16h6M3 11v5m18-5v5"/>',
-    'Computer Engineering': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M10 10h4v4h-4z"/>',
-    'Game Development': '<path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3.5a2 2 0 0 1-3.3.9L14 15h-4l-2.5 2.4a2 2 0 0 1-3.3-.9l-1-3.5A4 4 0 0 1 7 8Z"/><path d="M8 10v4m-2-2h4m7-1h.01m2 2h.01"/>',
-    'Prompt Engineering': '<path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h5m-5 3h7M18 3v3m3-1.5h-6"/>'
-  };
-  function fieldIcon(field) {
-    return `<svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fieldIconPaths[field] || fieldIconPaths['Practical skills']}</svg>`;
-  }
   let baseTerms = [];
   let lookup = new Map();
   let byName = new Map();
@@ -102,7 +78,7 @@
     return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); };
   }
   let toastTimer, focusBeforeModal = null, activeTerm = null, activePathId = null;
-  let selectedField = 'All', selectedTopic = 'All', savedOnly = false, visibleCount = 12, sortOrder = 'alpha';
+  let selectedField = 'All', selectedTopic = 'All', savedOnly = false, visibleCount = 12, sortOrder = 'relevance';
   let quizAnswer = null, quizLocked = false, quizRound = 0, quizScore = 0;
   let mastered = new Set(readStore('vocvia-mastered', []));
   let saved = new Set(readStore('vocvia-saved', []));
@@ -163,10 +139,18 @@
       if (best > limit) return limit + 1;
       prior = row;
     }
-      return prior[b.length];
+    return prior[b.length];
   }
-  function phraseScore(value, query) {
-    const text = normalizeSearch(value), q = normalizeSearch(query);
+  // A full search compares many repeated words. Discard their distances after each query.
+  function phraseScore(text, q, distances) {
+    function near(word, candidate, limit) {
+      if (Math.abs(candidate.length - word.length) > limit) return false;
+      if (!distances) return editDistance(word, candidate, limit) <= limit;
+      if (!distances.has(word)) distances.set(word, new Map());
+      const cache = distances.get(word);
+      if (!cache.has(candidate)) cache.set(candidate, editDistance(word, candidate, 2));
+      return cache.get(candidate) <= limit;
+    }
     if (!text || !q) return 0;
     if (text === q) return 1200;
     if (text.startsWith(q)) return 1020;
@@ -178,38 +162,41 @@
       const matched = qWords.filter(word => words.some(candidate => {
         if (candidate.startsWith(word)) return true;
         const distanceLimit = word.length >= 6 ? 2 : word.length >= 4 ? 1 : 0;
-        return distanceLimit > 0 && Math.abs(candidate.length - word.length) <= distanceLimit
-          && editDistance(word, candidate, distanceLimit) <= distanceLimit;
+        return distanceLimit > 0 && near(word, candidate, distanceLimit);
       })).length;
       if (matched === qWords.length) return 520;
       if (qWords.length > 1 && matched >= Math.ceil(qWords.length * 0.67)) return 360;
     }
-    if (q.length >= 5 && words.some(word => editDistance(q, word, 2) <= 2)) return 430;
+    if (q.length >= 5 && words.some(word => near(q, word, 2))) return 430;
     return 0;
   }
-  function aliasPhraseScore(value, query) {
-    const text = normalizeSearch(value), q = normalizeSearch(query);
+  function aliasPhraseScore(text, q, distances) {
     if (!text || !q) return 0;
     if (q.includes(text)) return text === q ? 1200 : Math.max(660, 940 - (q.length - text.length) * 4);
-    return phraseScore(value, query);
+    return phraseScore(text, q, distances);
   }
-  function termSearchScore(term, query) {
-    const direct = [term.name, ...(term.synonyms || [])].reduce((score, value) => Math.max(score, aliasPhraseScore(value, query)), 0);
+  const searchIndex = new WeakMap();
+  function termIndex(term) {
+    if (!searchIndex.has(term)) {
+      searchIndex.set(term, {name:normalizeSearch(term.name), aliases:(term.synonyms || []).map(normalizeSearch)});
+    }
+    return searchIndex.get(term);
+  }
+  function termSearchScore(term, query, field, distances) {
+    const row = termIndex(term);
+    let direct = aliasPhraseScore(row.name, query, distances);
+    for (const alias of row.aliases) direct = Math.max(direct, aliasPhraseScore(alias, query, distances));
     if (direct) return direct;
-    const topic = phraseScore(term.topic, query), field = fieldSearchScore(term.field, query);
-    const tags = phraseScore(term.tags, query);
-    const body = phraseScore([term.definition, term.example, term.dailyExample, term.fieldExample].join(' '), query);
-    return Math.max(topic ? topic - 90 : 0, field ? field - 180 : 0, tags ? tags - 250 : 0, body ? Math.max(0, Math.min(430, body - 150)) : 0);
+    const topic = phraseScore(row.topic ??= normalizeSearch(term.topic), query, distances);
+    const tags = phraseScore(row.tags ??= normalizeSearch(term.tags), query, distances);
+    const metadata = Math.max(0, topic - 90, field - 180, tags - 250);
+    if (metadata >= 430) return metadata;
+    row.body ??= normalizeSearch([term.definition, term.example, term.dailyExample, term.fieldExample].join(' '));
+    return Math.max(metadata, Math.min(430, phraseScore(row.body, query, distances) - 150));
   }
   function fieldSearchScore(field, query) {
-    return [field, ...(fieldAliases[field] || [])].reduce((score, value) => Math.max(score, aliasPhraseScore(value, query)), 0);
-  }
-  function termSuggestionScore(term, query) {
-    const direct = [term.name, ...(term.synonyms || [])].reduce((score, value) => Math.max(score, aliasPhraseScore(value, query)), 0);
-    if (direct) return direct;
-    const topic = phraseScore(term.topic, query), tags = phraseScore(term.tags, query);
-    const body = phraseScore([term.definition, term.example, term.dailyExample, term.fieldExample].join(' '), query);
-    return Math.max(topic ? topic - 90 : 0, tags ? tags - 250 : 0, body ? Math.max(0, Math.min(430, body - 150)) : 0);
+    const key = normalizeSearch(query);
+    return [field, ...(fieldAliases[field] || [])].reduce((score, value) => Math.max(score, aliasPhraseScore(normalizeSearch(value), key)), 0);
   }
   function searchSuggestions(query, limit = 6) {
     if (normalizeSearch(query).length < 2) return [];
@@ -218,10 +205,19 @@
       const score = fieldSearchScore(field, query);
       if (score >= 400) candidates.push({ type: 'field', field, score, label: field, sub: 'FIELD · choose a category' });
     });
-    terms.forEach((term, index) => {
-      const score = termSuggestionScore(term, query);
-      if (score >= 300) candidates.push({ type: 'term', term, index, score, label: term.name, sub: `TERM · ${term.field}${score < 700 ? ' · similar wording' : ''}` });
-    });
+    // Prefer fast exact and prefix suggestions. Full ranking handles fuzzy matches.
+    const key = normalizeSearch(query);
+    for (const [index, term] of terms.entries()) {
+      const {name, aliases} = termIndex(term);
+      const score = name === key ? 1200 : name.startsWith(key) ? 1020 : name.includes(key) ? 850 :
+        aliases.some(s => s.includes(key)) ? 760 : 0;
+      if (score) candidates.push({type:'term', term, index, score, label:term.name, sub:term.field});
+    }
+    if (!candidates.length) {
+      for (const {term,index,score} of rankedTerms(query).slice(0,limit)) {
+        candidates.push({type:'term',term,index,score,label:term.name,sub:term.field});
+      }
+    }
     const strongestField = candidates.filter(item => item.type === 'field').sort((a, b) => b.score - a.score)[0];
     if (strongestField && strongestField.score >= 700) {
       const relatedTerms = candidates.filter(item => item.type === 'term' && item.term.field === strongestField.field && item.score >= 700);
@@ -247,19 +243,26 @@
   function setMoreMenuOpen(open) {
     const group = $('nav-more-group'), trigger = $('nav-more-trigger');
     if (!group || !trigger) return;
-    if (open) group.classList.remove('is-dismissed');
-    group.classList.toggle('is-open', open);
+    $('nav-more-menu').hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
   }
   function closeMoreMenu() {
-    const group = $('nav-more-group');
-    if (group) group.classList.add('is-dismissed');
     setMoreMenuOpen(false);
   }
+  let lastRanking;
   function rankedTerms(query) {
-    return terms.map((term, index) => ({ term, index, score: termSearchScore(term, query) }))
-      .filter(item => item.score >= 300)
+    const key = normalizeSearch(query);
+    if (lastRanking?.terms === terms && lastRanking.count === terms.length && lastRanking.key === key) {
+      return lastRanking.results;
+    }
+    const distances = new Map();
+    const scores = new Map(fields.map(field => [field, fieldSearchScore(field, key)]));
+    const results = terms.map((term, index) => ({
+      term, index, score: termSearchScore(term, key, scores.get(term.field), distances)
+    })).filter(item => item.score >= 300)
       .sort((a, b) => b.score - a.score || a.term.name.localeCompare(b.term.name));
+    lastRanking = {terms, count:terms.length, key, results};
+    return results;
   }
   function setView(name, options = {}) {
     const target = $(`view-${name}`);
@@ -273,8 +276,8 @@
       tab.classList.toggle('active', active);
       if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
-    $('nav-more-trigger').classList.toggle('active', ['map', 'paths', 'practice', 'saved'].includes(name));
-    if (!options.keepScroll) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('nav-more-trigger').classList.toggle('active', ['map', 'paths', 'practice'].includes(name));
+    if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     if (name === 'saved') renderSaved();
     if (name === 'paths') renderPaths();
     if (name === 'terms') { $('terms-page-count').textContent = terms.length.toLocaleString(); renderFilters(); renderLibrary(); }
@@ -282,16 +285,18 @@
     if (name === 'prompts') { renderPromptStudio(); }
     if (name === 'map') renderMap(mapTerm);
     if (name === 'practice' && !quizAnswer) nextQuiz();
-    if (location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
+    if (location.hash !== `#${name}` && !options.fromHistory) history.pushState(null, '', `#${name}`);
+    if (!options.keepScroll) $('workspace').focus({preventScroll:true});
   }
 
   // Theme control
-  const storedTheme = localStorage.getItem('vocvia-concept-theme');
+  let storedTheme;
+  try { storedTheme = localStorage.getItem('vocvia-concept-theme'); } catch {}
   function applyTheme(theme, persist = true) {
     document.documentElement.dataset.theme = theme;
     $('theme-toggle').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     $('theme-toggle').title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#091b19' : '#f2f4ee';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141615' : '#faf9f5';
     if (persist) { try { localStorage.setItem('vocvia-concept-theme', theme); } catch {} }
   }
   applyTheme(storedTheme || document.documentElement.dataset.theme || 'light', false);
@@ -303,16 +308,18 @@
     setView(button.dataset.view);
   }));
   const navMoreGroup = $('nav-more-group'), navMoreTrigger = $('nav-more-trigger');
-  navMoreTrigger.addEventListener('click', () => setMoreMenuOpen(true));
-  navMoreGroup.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { navMoreGroup.classList.remove('is-dismissed'); navMoreTrigger.setAttribute('aria-expanded', 'true'); }
-  });
-  navMoreGroup.addEventListener('pointerleave', () => {
-    if (!navMoreGroup.classList.contains('is-open') && !navMoreGroup.matches(':focus-within')) { navMoreTrigger.setAttribute('aria-expanded', 'false'); navMoreGroup.classList.remove('is-dismissed'); }
-  });
-  navMoreGroup.addEventListener('focusin', () => { navMoreGroup.classList.remove('is-dismissed'); navMoreTrigger.setAttribute('aria-expanded', 'true'); });
+  navMoreTrigger.setAttribute('aria-label', 'More pages');
+  navMoreTrigger.addEventListener('click', () => setMoreMenuOpen($('nav-more-menu').hidden));
   navMoreGroup.addEventListener('focusout', event => {
-    if (!navMoreGroup.contains(event.relatedTarget) && !navMoreGroup.classList.contains('is-open')) navMoreTrigger.setAttribute('aria-expanded', 'false');
+    if (event.relatedTarget && !navMoreGroup.contains(event.relatedTarget)) closeMoreMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('nav-more-menu').hidden) navMoreTrigger.focus();
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+        !$('term-modal').hidden || event.target.matches('input,textarea,select,[contenteditable]')) return;
+    event.preventDefault();
+    if (document.body.dataset.currentView === 'home') $('home-search').focus();
+    else { setView('terms'); $('explore-query').focus(); }
   });
   document.addEventListener('pointerdown', event => {
     if (!navMoreGroup.contains(event.target)) closeMoreMenu();
@@ -327,103 +334,83 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') { closeMoreMenu(); closeAllSearchSuggestions(); }
   });
-  const initialView = location.hash.replace('#', '');
-  if (['home', 'terms', 'fields', 'prompts', 'map', 'paths', 'practice', 'saved'].includes(initialView)) setView(initialView, { keepScroll: true });
-
-  // Landing desk and field cards
-  const fieldDescriptions = fieldMeta;
-  function initHomeFieldCarousel() {
-    const track = $('home-fields');
-    if (!track) return;
-    const previous = $('home-fields-prev');
-    const next = $('home-fields-next');
-    const position = $('home-fields-position');
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let wheelLocked = false;
-    let wheelTimer;
-    let updateFrame = 0;
-    const stepSize = () => {
-      const card = track.querySelector('.field-card');
-      if (!card) return track.clientWidth;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return card.getBoundingClientRect().width + gap;
-    };
-    const updateControls = () => {
-      const step = stepSize();
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const current = step ? Math.min(fields.length, Math.max(1, Math.round(track.scrollLeft / step) + 1)) : 1;
-      position.textContent = `${String(current).padStart(2, '0')} / ${String(fields.length).padStart(2, '0')}`;
-      previous.disabled = track.scrollLeft <= 1;
-      next.disabled = fields.length < 2 || (track.clientWidth > 0 && track.scrollLeft >= maxScroll - 1);
-    };
-    const scheduleUpdate = () => {
-      if (updateFrame) return;
-      updateFrame = requestAnimationFrame(() => { updateFrame = 0; updateControls(); });
-    };
-    const move = direction => track.scrollBy({ left: direction * stepSize(), behavior: motionQuery.matches ? 'auto' : 'smooth' });
-
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', scheduleUpdate, { passive: true });
-    track.addEventListener('wheel', event => {
-      if (event.ctrlKey || (!event.deltaX && !event.deltaY)) return;
-      const delta = Math.abs(event.deltaX) >= Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  // Field rows use real examples and counts from the catalogue.
+  const highlights = ['Web design', 'AI agents', 'Graphic design', 'Video Editing', 'Marketing'];
+  const samples = {
+    'Web design': ['Responsive design', 'Wireframe', 'Accessibility'],
+    'AI agents': ['System prompt', 'Tool use', 'Context window'],
+    'Graphic design': ['Typography', 'Kerning', 'Color harmony'],
+    'Video Editing': ['Timeline', 'Cutaway', 'Sequence'],
+    'Marketing': ['Target audience', 'Buyer persona', 'Positioning']
+  };
+  const motifs = {
+    'Web design': '<circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="7" ry="14"/><path d="M2 16h28M5 8h22M5 24h22"/>',
+    'AI agents': Array.from({length:6}, (_,i) => `<ellipse cx="16" cy="16" rx="5.5" ry="14" transform="rotate(${i*30} 16 16)"/>`).join(''),
+    'Graphic design': '<path fill="currentColor" stroke="none" d="M2 2h14v14A14 14 0 0 1 2 2Zm28 0a14 14 0 0 1-14 14V2ZM2 30a14 14 0 0 1 14-14v14Zm28 0H16V16a14 14 0 0 1 14 14Z"/>',
+    'Video Editing': '<path d="m3 4 16 12L3 28Zm9 0 16 12-16 12Z"/>',
+    'Marketing': '<path d="M2 29V19h5v10zm10 0V12h5v17zm10 0V3h5v26Z" fill="currentColor"/>',
+    'Digital Marketing': '<circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4" fill="currentColor"/>',
+    'Sales': '<path d="M2 25 13 14l5 5L30 5M16 5h14v14" stroke-width="3"/>',
+    'Human Resources': '<circle cx="16" cy="10" r="7"/><path d="M3 30a13 12 0 0 1 26 0Z" fill="currentColor"/>',
+    'Product & UX': '<rect x="2" y="3" width="28" height="26" rx="3"/><path d="M2 11h28M12 11v18M6 7h3"/>',
+    'Software engineering': '<path stroke-width="2.4" d="m9 9-7 7 7 7m14-14 7 7-7 7M19 3l-6 26"/>',
+    'Data & analytics': '<path d="M14 2a14 14 0 1 0 16 16H14Z"/><path fill="currentColor" d="M18 2a14 14 0 0 1 12 12H18Z"/>',
+    'Practical skills': '<path d="m16 2 14 8-14 8-14-8Zm-14 14 14 8 14-8M2 22l14 8 14-8"/>',
+    'Animation': '<circle cx="10" cy="16" r="8"/><circle cx="16" cy="16" r="8"/><circle cx="22" cy="16" r="8" fill="currentColor"/>',
+    '3D Modeling': '<path d="m16 1 13 7v16l-13 7-13-7V8Zm0 30V15l13-7M3 8l13 7"/>',
+    'Robotics': '<rect x="2" y="9" width="28" height="19" rx="5"/><path d="M16 4v5M10 16v4m12-4v4" stroke-width="3"/><circle cx="16" cy="3" r="2"/>',
+    'Computer Engineering': '<rect x="6" y="6" width="20" height="20" rx="3"/><path d="M11 11h10v10H11Z" fill="currentColor"/><path d="M11 2v4m10-4v4M11 26v4m10-4v4M2 11h4m-4 10h4m20-10h4m-4 10h4"/>',
+    'Game Development': '<path d="M10 6h12q5 0 6 6l2 12q-2 6-8-2H10q-6 8-8 2l2-12q1-6 6-6Zm0 5v7m-3.5-3.5h7M20 16h1m2-4h1" stroke-width="2"/>',
+    'Prompt Engineering': '<path d="M3 3h26v20H14l-9 7v-7H3ZM8 9l4 4-4 4m8 0h7"/>',
+    'Automotive': '<circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="5"/><path d="M2 14h9m10 0h9M16 21v9" stroke-width="3"/>'
+  };
+  let entries = new Map();
+  function fieldRow(field) {
+    const items = entries.get(field);
+    const examples = (samples[field] || []).filter(n => lookup.has(`${field}::${n}`.toLowerCase()));
+    for (const {name} of items) {
+      if (examples.length === 3) break;
+      if (name.length < 26 && !examples.includes(name)) examples.push(name);
+    }
+    const motif = motifs[field] || motifs['Practical skills'];
+    return `<a href="#terms" class="field-row" data-home-field="${esc(field)}">
+      <svg class="motif" viewBox="0 0 32 32" aria-hidden="true">${motif}</svg>
+      <strong>${esc(field)}</strong>
+      <span class="examples">${examples.map(n => `<span>${esc(n)}</span>`).join('')}</span>
+      <span class="entry-count">${items.length.toLocaleString()} terms</span>
+      <svg class="go" aria-hidden="true"><use href="#i-next"/></svg>
+    </a>`;
+  }
+  function filterFields() {
+    const q = normalizeSearch($('field-query').value);
+    const matching = fields.filter(f => [f, ...(fieldAliases[f] || [])].some(name => normalizeSearch(name).includes(q)));
+    $('fields-grid').innerHTML = matching.map(fieldRow).join('') ||
+      `<p class="empty-state">${q ? 'No matching fields. Try a shorter search.' : 'Loading fields…'}</p>`;
+  }
+  $('field-query').addEventListener('input', filterFields);
+  for (const grid of [$('fields-grid'), $('featured-fields')]) {
+    grid.addEventListener('click', event => {
+      const link = event.target.closest('[data-home-field]');
+      if (!link) return;
       event.preventDefault();
-      if (wheelLocked) return;
-      wheelLocked = true;
-      move(Math.sign(delta));
-      clearTimeout(wheelTimer);
-      wheelTimer = setTimeout(() => { wheelLocked = false; }, 440);
-    }, { passive: false });
-    track.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        move(event.key === 'ArrowRight' ? 1 : -1);
-      } else if (event.key === 'Home' || event.key === 'End') {
-        event.preventDefault();
-        track.scrollTo({ left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: motionQuery.matches ? 'auto' : 'smooth' });
-      }
+      selectedField = link.dataset.homeField;
+      selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+      $('explore-query').value = '';
+      setView('terms');
     });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
-    updateControls();
   }
   function renderHomeFields() {
-    const fieldCards = fields.map((field, index) => {
-      const meta = fieldMeta[field] || { mark: '✳', color: '#589d83', tint: '#e1f1e7', desc: 'A field of useful ideas worth exploring.' };
-      const count = terms.filter(t => t.field === field).length;
-      const topicCount = new Set(terms.filter(t => t.field === field && t.topic).map(t => t.topic)).size;
-      const cardMetric = field === 'Practical skills' ? `${topicCount} practical areas` : `${count.toLocaleString()} entries`;
-      return `<button class="field-card" type="button" data-home-field="${esc(field)}" style="--field-accent:${meta.color};--field-bg:${meta.tint};--card-delay:${index * 42}ms">
-        <span class="field-card-top"><span class="field-symbol">${fieldIcon(field)}</span><span class="field-number">FIELD / ${String(index + 1).padStart(2, '0')}</span></span>
-        <h3>${esc(field)}</h3><p>${esc(meta.desc)}</p>
-        <span class="field-card-bottom"><span class="field-count">${cardMetric}</span><span class="field-open-label">OPEN FIELD</span></span>
-      </button>`;
-    });
-    $('fields-grid').innerHTML = fieldCards.join('');
-    const fieldGrids = [$('fields-grid')];
-    fieldGrids.forEach(grid => grid.classList.remove('is-visible'));
-    if ('IntersectionObserver' in window) {
-      const fieldReveal = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          fieldReveal.unobserve(entry.target);
-        });
-      }, { threshold: .08, rootMargin: '0px 0px -8% 0px' });
-      fieldGrids.forEach(grid => fieldReveal.observe(grid));
-    } else {
-      fieldGrids.forEach(grid => grid.classList.add('is-visible'));
-    }
-    document.querySelectorAll('[data-home-field]').forEach(card => card.addEventListener('click', () => {
-      selectedField = card.dataset.homeField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; $('explore-query').value = '';
-      setView('terms'); renderFilters(); renderLibrary();
-    }));
-      $('terms-page-count').textContent = terms.length.toLocaleString();
-      $('fields-page-count').textContent = String(fields.length).padStart(2, '0');
+    entries = new Map(fields.map(field => [field, []]));
+    for (const term of terms) entries.get(term.field).push(term);
+    $('featured-fields').innerHTML = highlights.filter(f => entries.has(f)).map(fieldRow).join('');
+    filterFields();
+    $('field-total').textContent = fields.length || '';
+    $('terms-page-count').textContent = terms.length.toLocaleString();
+    $('fields-page-count').textContent = String(fields.length);
     const dayNumber = Math.floor(Date.now() / 86400000);
     const daily = baseTerms[(dayNumber % Math.max(1, baseTerms.length))] || terms[0];
     if (daily) {
-      mapTerm ||= daily;
+      document.querySelector('.daily').hidden = false;
       const dayName = $('home-day-name');
       if (dayName) {
         dayName.textContent = daily.name;
@@ -444,11 +431,11 @@
     event.preventDefault();
     closeAllSearchSuggestions();
     $('explore-query').value = $('home-search').value.trim();
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms'); renderFilters(); renderLibrary();
-    $('explore-query').focus();
+    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
   });
   function renderSearchSuggestions(inputId, panelId) {
     const input = $(inputId), panel = $(panelId), query = input.value.trim();
+    if (document.activeElement !== input) return;
     const matches = searchSuggestions(query).filter(item => (inputId !== 'explore-query' && inputId !== 'map-query') || item.type === 'term');
     const canSearch = normalizeSearch(query).length >= 2;
     panel.hidden = !canSearch;
@@ -463,20 +450,20 @@
     panel.querySelectorAll('[data-suggestion-field]').forEach(button => button.addEventListener('click', () => {
       selectedField = button.dataset.suggestionField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
       $('explore-query').value = ''; closeAllSearchSuggestions();
-      $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms'); renderFilters(); renderLibrary();
+      $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms');
     }));
     panel.querySelectorAll('[data-suggestion-term]').forEach(button => button.addEventListener('click', () => {
       const term = terms[Number(button.dataset.suggestionTerm)];
       closeAllSearchSuggestions();
       if (inputId === 'map-query') { input.value = ''; renderMap(term); return; }
-      if (inputId === 'home-search') setView('terms');
+      input.focus({preventScroll:true}); closeAllSearchSuggestions();
       openTerm(term);
     }));
   }
   function bindSuggestionKeyboard(inputId, panelId) {
     const input = $(inputId), panel = $(panelId);
     input.addEventListener('keydown', event => {
-      const options = [...panel.querySelectorAll('.search-suggestion')];
+      const options = panel.hidden ? [] : [...panel.querySelectorAll('.search-suggestion')];
       if (event.key === 'ArrowDown' && options.length) { event.preventDefault(); options[0].focus(); }
       if (event.key === 'Escape') { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
     });
@@ -493,34 +480,34 @@
   document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {
     $('home-search').value = button.dataset.query;
     $('explore-query').value = button.dataset.query;
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms'); renderFilters(); renderLibrary();
+    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
   }));
 
   // Explorer
   function renderFilters() {
-    const filters = ['All', ...fields];
-    $('field-filters').innerHTML = filters.map(field => `<button type="button" class="filter-chip ${selectedField === field && !savedOnly ? 'active' : ''}" data-filter="${esc(field)}" aria-pressed="${selectedField === field && !savedOnly}">${esc(field)}</button>`).join('');
-    $('field-filters').querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-      selectedField = button.dataset.filter; selectedTopic = 'All'; savedOnly = false; $('saved-filter').setAttribute('aria-pressed', 'false'); visibleCount = 12; renderFilters(); renderLibrary();
-    }));
+    $('saved-filter').setAttribute('aria-pressed', String(savedOnly));
+    $('field-filter').innerHTML = '<option value="All">All fields</option>' + fields.map(f => `<option>${esc(f)}</option>`).join('');
+    $('field-filter').value = selectedField;
     const topics = [...new Set(terms.filter(term => term.field === selectedField && term.topic).map(term => term.topic))].sort((a, b) => a.localeCompare(b));
     if (!topics.includes(selectedTopic)) selectedTopic = 'All';
     $('topic-filter-row').hidden = selectedField !== 'Practical skills' || !topics.length;
     $('topic-filter-label').textContent = selectedField === 'Practical skills' ? 'SKILL AREA' : 'TOPIC';
     $('topic-filter').innerHTML = `<option value="All">All ${topics.length} areas</option>` + topics.map(topic => `<option value="${esc(topic)}">${esc(topic)}</option>`).join('');
     $('topic-filter').value = selectedTopic;
-    $('term-scope-note').hidden = selectedField === 'All';
-    if (selectedField !== 'All') $('term-scope-label').textContent = `TERMS IN FIELD · ${selectedField}`;
   }
+  $('field-filter').addEventListener('change', () => {
+    selectedField = $('field-filter').value;
+    selectedTopic = 'All'; visibleCount = 12; renderFilters(); renderLibrary();
+  });
   function cardMarkup(term) {
     const index = terms.indexOf(term);
-    const meta = fieldMeta[term.field] || {};
-    const scope = term.family || term.field;
-    const kindLabel = term.kind === 'skill area' ? 'PRACTICAL SKILL AREA' : term.kind === 'practical term' ? 'PRACTICAL TERM' : term.kind === 'topic root' ? 'TOPIC' : term.kind ? 'SUBTOPIC' : 'TERM';
-    return `<button class="term-card" type="button" data-term-index="${index}" style="--card-accent:${meta.color || '#177e70'};--card-delay:${Math.min(index % 12, 9) * 45}ms">
-      <span class="term-card-top"><span class="term-field">${esc(scope)}</span><span class="term-open-mark">TERM</span></span>
+    const mark = saved.has(term.name)
+      ? '<svg aria-hidden="true"><use href="#i-bookmark"/></svg><span class="sr-only">Saved</span>'
+      : '<span aria-hidden="true">↗</span>';
+    return `<button class="term-card" type="button" data-term-index="${index}">
+      <span class="term-card-top term-field">${esc(term.family || term.field)}</span>
       <h3>${esc(term.name)}</h3><p>${esc(term.definition)}</p>
-      <span class="term-card-bottom"><span>${kindLabel}</span><span>${saved.has(term.name) ? 'SAVED ⌑' : 'OPEN NOTE'}</span></span>
+      <span class="term-card-bottom">${mark}</span>
     </button>`;
   }
   function bindTermCards(container) {
@@ -529,19 +516,16 @@
   function renderLibrary() {
     if (!$('term-grid')) return;
     const query = $('explore-query').value.trim().toLowerCase();
-    const hasIntent = Boolean(query || selectedField !== 'All' || savedOnly);
-    let ranked = hasIntent ? (query ? rankedTerms(query) : terms.map((term, index) => ({ term, index, score: 0 }))) : [];
+    let ranked = query ? rankedTerms(query) : terms.map(term => ({term, score:0}));
     ranked = ranked.filter(({ term }) => (selectedField === 'All' || term.field === selectedField)
       && (selectedTopic === 'All' || term.topic === selectedTopic)
       && (!savedOnly || saved.has(term.name)));
     if (sortOrder === 'field') ranked.sort((a, b) => a.term.field.localeCompare(b.term.field) || b.score - a.score || a.term.name.localeCompare(b.term.name));
-    else if (sortOrder === 'new') ranked.sort((a, b) => Number(Boolean(b.term.kind)) - Number(Boolean(a.term.kind)) || b.score - a.score || a.term.name.localeCompare(b.term.name));
-    else ranked.sort((a, b) => b.score - a.score || a.term.name.localeCompare(b.term.name));
+    else if (!query || sortOrder === 'alpha') ranked.sort((a, b) => a.term.name.localeCompare(b.term.name));
     const found = ranked.map(item => item.term);
     const page = found.slice(0, visibleCount);
-    $('library-status').textContent = !hasIntent ? 'Search for a term, or browse Fields to choose an area.' : `Showing ${page.length.toLocaleString()} of ${found.length.toLocaleString()} matches${selectedField !== 'All' ? ` in ${selectedField}` : ''}${selectedTopic !== 'All' ? ` · ${selectedTopic}` : ''}${savedOnly ? ' in your saved notes' : ''}${query ? ` for “${query}”` : ''}`;
-    $('term-grid').innerHTML = page.length ? page.map(cardMarkup).join('') : !hasIntent
-      ? '<div class="empty-state empty-start"><b>Search for a term, or browse Fields.</b><span>Try “typography”, “50mm lens”, “SEO”, or “full stack development”.</span></div>'
+    $('library-status').textContent = `Showing ${page.length.toLocaleString()} of ${found.length.toLocaleString()} terms`;
+    $('term-grid').innerHTML = page.length ? page.map(cardMarkup).join('')
       : `<div class="empty-state"><b>${savedOnly ? 'No saved notes here yet.' : 'No close matches found.'}</b>${savedOnly ? 'Open any field note and save it to start your collection.' : 'Try a broader phrase, another field, or reset the filters.'}</div>`;
     bindTermCards($('term-grid'));
     $('load-more').hidden = found.length <= visibleCount;
@@ -554,17 +538,15 @@
   $('sort-order').addEventListener('change', () => { sortOrder = $('sort-order').value; renderLibrary(); });
   $('saved-filter').addEventListener('click', () => {
     savedOnly = !savedOnly; $('saved-filter').setAttribute('aria-pressed', String(savedOnly));
-    if (savedOnly) { selectedField = 'All'; selectedTopic = 'All'; } renderFilters(); renderLibrary();
+    visibleCount = 12; renderFilters(); renderLibrary();
   });
   $('load-more').addEventListener('click', () => { visibleCount += 12; renderLibrary(); });
   $('clear-filters').addEventListener('click', () => {
-    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; $('explore-query').value = ''; $('explore-suggestions').hidden = true;
+    selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
+    sortOrder = $('sort-order').value = 'relevance';
+    $('explore-query').value = ''; closeAllSearchSuggestions();
     $('saved-filter').setAttribute('aria-pressed', 'false'); renderFilters(); renderLibrary();
   });
-  $('clear-field-scope').addEventListener('click', () => {
-    selectedField = 'All'; selectedTopic = 'All'; visibleCount = 12; renderFilters(); renderLibrary();
-  });
-
   // Keep the explanation in one plain-language sequence; prompts are ready to copy.
   function fallbackPrompts(term) {
     const name = term.name, field = term.field.toLowerCase();
@@ -615,6 +597,7 @@
   }
   function renderPromptSuggestions() {
     const input = $('prompt-query'), panel = $('prompt-suggestions');
+    if (document.activeElement !== input) return;
     const matches = searchSuggestions(input.value.trim(), 7);
     panel.hidden = !matches.length;
     input.setAttribute('aria-expanded', String(matches.length > 0));
@@ -638,7 +621,7 @@
   function renderPromptStudio(query = $('prompt-query').value.trim()) {
     const field = $('prompt-field').value || 'All';
     const fieldSuggestion = query ? searchSuggestions(query, 10).find(item => item.type === 'field' && item.score >= 850 && (field === 'All' || item.field === field)) : null;
-    const best = query ? rankedTerms(query).find(item => field === 'All' || item.term.field === field)?.term : null;
+    const best = query && !fieldSuggestion ? rankedTerms(query).find(item => field === 'All' || item.term.field === field)?.term : null;
     let title, copy, prompts;
     if (fieldSuggestion) {
       title = `Prompts for ${fieldSuggestion.field}`; copy = `Use these as a starting point, then add your audience, goal, and details.`;
@@ -650,8 +633,8 @@
       title = `Prompts for ${field}`; copy = `Use these as a starting point, then add your audience, goal, and details.`;
       prompts = fieldPrompts(field);
     } else if (!query) {
-      title = 'Choose a field or term to begin.'; copy = 'Three practical starting points, ready to copy.';
-      prompts = [];
+      title = 'Try web design'; copy = 'Choose another field or search for a term to change these examples.';
+      prompts = fieldPrompts('Web design');
     } else {
       const subject = query;
       title = `Start with “${subject}”`; copy = field === 'All' ? 'Add a little context to make these prompts more specific.' : `Ideas for “${subject}” in ${field}.`;
@@ -664,12 +647,14 @@
     $('prompt-studio-title').textContent = title;
     $('prompt-studio-copy').textContent = copy;
     activePromptIdeas = prompts;
-    $('prompt-ideas').innerHTML = prompts.length ? promptCards(prompts)
-      : '<div class="empty-state empty-start"><b>Start with a term or field.</b><span>Try “color contrast”, “SEO”, or select one of the fields above.</span></div>';
+    $('prompt-studio').hidden = false;
+    $('prompt-ideas').innerHTML = promptCards(prompts);
     bindPromptCopies($('prompt-ideas'), activePromptIdeas);
   }
   function initPromptFields() {
+    const selected = $('prompt-field').value;
     $('prompt-field').innerHTML = `<option value="All">All fields</option>` + fields.map(field => `<option value="${esc(field)}">${esc(field)}</option>`).join('');
+    if (fields.includes(selected)) $('prompt-field').value = selected;
   }
   $('prompt-query').addEventListener('input', debounce(() => { renderPromptSuggestions(); renderPromptStudio(); }, 180));
   $('prompt-query').addEventListener('focus', renderPromptSuggestions);
@@ -695,7 +680,8 @@
   function syncModalActions() {
     if (!activeTerm) return;
     const isSaved = saved.has(activeTerm.name), isMastered = mastered.has(activeTerm.name);
-    $('modal-save-label').textContent = isSaved ? 'Saved to your pocket guide' : 'Save this note';
+    $('modal-save-label').textContent = isSaved ? 'Saved' : 'Save';
+    $('modal-save').setAttribute('aria-pressed',String(isSaved));
     $('modal-save').classList.toggle('active', isSaved);
     $('mastered-toggle').classList.toggle('mastered', isMastered);
     $('mastered-toggle').innerHTML = isMastered ? 'Learned <span>✓</span>' : 'Mark as learned <span>✓</span>';
@@ -729,6 +715,8 @@
     if (!term) return;
     const alreadyOpen = !$('term-modal').hidden;
     activeTerm = term;
+    document.querySelector('.term-modal').scrollTop = 0;
+    document.querySelector('.modal-connections').open = false;
     if (!alreadyOpen) focusBeforeModal = document.activeElement;
     $('modal-title').textContent = term.name;
     $('modal-field').textContent = term.field.toUpperCase();
@@ -742,7 +730,7 @@
     $('term-synonyms').querySelectorAll('[data-alias]').forEach(button => button.addEventListener('click', () => {
       const alias = button.dataset.alias;
       closeModal(); selectedField = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
-      $('explore-query').value = alias; $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms'); renderFilters(); renderLibrary(); $('explore-query').focus();
+      $('explore-query').value = alias; $('saved-filter').setAttribute('aria-pressed', 'false'); setView('terms'); $('explore-query').focus();
     }));
     const treeNames = new Set([term.parent, ...(term.children || [])].filter(Boolean).map(name => name.toLowerCase()));
     const linkedNames = [...(Array.isArray(term.related) ? term.related : [])];
@@ -755,10 +743,15 @@
     renderDepth(); syncModalActions();
     if (!alreadyOpen) { $('term-modal').hidden = false; document.body.style.overflow = 'hidden'; $('modal-close').focus(); }
   }
-  function closeModal() { $('term-modal').hidden = true; document.body.style.overflow = ''; activeTerm = null; activePathId = null; if (focusBeforeModal?.focus) focusBeforeModal.focus(); }
+  function closeModal() {
+    $('term-modal').hidden = true; document.body.style.overflow = ''; activeTerm = null; activePathId = null;
+    const trigger = focusBeforeModal?.isConnected ? focusBeforeModal :
+      document.querySelector(`.view.active [data-term-index="${focusBeforeModal?.dataset.termIndex}"]`);
+    (trigger || $('workspace')).focus({preventScroll:true});
+  }
   function toggleSaved(term) {
     if (saved.has(term.name)) { saved.delete(term.name); notify('Removed from your saved notes'); }
-    else { saved.add(term.name); notify('Tucked into your pocket guide'); }
+    else { saved.add(term.name); notify('Term saved'); }
     writeStore('vocvia-saved', [...saved]); updateCounts(); syncModalActions(); renderFilters(); renderLibrary(); renderSaved();
     const daily = $('home-day-save')?.dataset.termKey;
     if (daily === `${term.field}::${term.name}`) syncDailySave(term);
@@ -783,19 +776,20 @@
       }
     }
     if (event.key === 'Escape' && !$('term-modal').hidden) closeModal();
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    if ($('term-modal').hidden && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault(); setView('terms'); $('explore-query').focus();
     }
   });
   async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); notify('Copied — ready for your next thought'); }
+    try { await navigator.clipboard.writeText(text); notify('Prompt copied'); }
     catch {
       const area = document.createElement('textarea'); area.value = text; area.style.position = 'fixed'; area.style.opacity = '0'; document.body.appendChild(area); area.select();
-      try { document.execCommand('copy'); notify('Copied — ready for your next thought'); } catch { notify('Select the text to copy it'); }
+      try { document.execCommand('copy'); notify('Prompt copied'); } catch { notify('Select the text to copy it'); }
       area.remove();
     }
   }
   function updateCounts() {
+    $('saved-nav-count').hidden = !saved.size;
     $('saved-nav-count').textContent = saved.size > 99 ? '99+' : String(saved.size);
     $('mastery-count').textContent = mastered.size.toLocaleString();
     $('home-progress-count').textContent = mastered.size.toLocaleString();
@@ -863,7 +857,12 @@
     const related = (Array.isArray(term.related) ? term.related : []).map(name => findTerm(name, term.field)).filter(Boolean);
     const sameTopic = term.topic ? terms.filter(item => item.topic === term.topic && item.name !== term.name) : [];
     const nearby = terms.filter(item => item.field === term.field && item.name !== term.name && item.kind === term.kind);
-    const candidates = [...hierarchy, ...related, ...sameTopic, ...nearby].filter((item, i, list) => item && item.name !== term.name && list.findIndex(other => other?.name === item.name) === i).slice(0, 7);
+    const candidates = [], seen = new Set([term.name]);
+    for (const item of [...hierarchy, ...related, ...sameTopic, ...nearby]) {
+      if (!item || seen.has(item.name)) continue;
+      candidates.push(item); seen.add(item.name);
+      if (candidates.length === 7) break;
+    }
     if (!candidates.length) candidates.push(...baseTerms.filter(item => item.name !== term.name).slice(0, 4));
     const nodes = [term, ...candidates];
     $('graph-title').textContent = term.name;
@@ -955,22 +954,6 @@
     const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'vocvia-field-notes.json'; link.click(); URL.revokeObjectURL(url); notify('Your field notes are on their way');
   });
 
-  function initCardSpotlight() {
-    // a soft light follows the cursor across the start-here cards and the newsletter box (desktop only)
-    if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
-    document.querySelectorAll('#view-home .way-card, #view-home .continue-card, #view-home .practice-peek, #home-connect .newsletter-panel').forEach(function (card) {
-      card.addEventListener('mousemove', function (event) {
-        var box = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (event.clientX - box.left) + 'px');
-        card.style.setProperty('--my', (event.clientY - box.top) + 'px');
-      });
-      card.addEventListener('mouseleave', function () {
-        card.style.setProperty('--mx', '-500px');
-        card.style.setProperty('--my', '-500px');
-      });
-    });
-  }
-
   function initNewsletter() {
     const form = $('newsletter-form');
     if (!form) return;
@@ -1034,7 +1017,7 @@
       input.setAttribute('aria-busy', String(!ready));
       if (!ready && input.dataset.warmPh === undefined) {
         input.dataset.warmPh = input.placeholder || '';
-        input.placeholder = 'Warming up the library…';
+        input.placeholder = input.dataset.warmPh;
       } else if (ready && input.dataset.warmPh !== undefined) {
         input.placeholder = input.dataset.warmPh;
         delete input.dataset.warmPh;
@@ -1067,8 +1050,7 @@
     initPromptFields();
     initQuizFields();
     updateCounts();
-    renderFilters();
-    renderLibrary();
+    if (document.body.dataset.currentView === 'terms') { renderFilters(); renderLibrary(); }
     renderPromptStudio();
     renderPaths();
     renderSaved();
@@ -1077,9 +1059,16 @@
   }
 
   // Keyboard shortcut and initial render.
-  renderHomeFields(); initPromptFields(); initQuizFields(); updateCounts(); renderFilters(); renderLibrary(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter(); initCardSpotlight();
+  renderHomeFields(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter();
+  function followAddress() {
+    if (!$('term-modal').hidden) closeModal();
+    const name = location.hash.slice(1);
+    setView($('view-' + name) ? name : 'home', {fromHistory:true});
+  }
+  window.addEventListener('hashchange', followAddress);
+  if (location.hash && location.hash !== '#home') followAddress();
   // Stream the term library after first paint — it must never block the render.
   if ('requestIdleCallback' in window) requestIdleCallback(() => { streamTermData(); }, { timeout: 3000 });
   else setTimeout(() => { streamTermData(); }, 60);
-  document.querySelectorAll('button[data-view="terms"]').forEach(button => button.addEventListener('keydown', event => { if (event.key === 'Enter') setView('terms'); }));
+
 })();

@@ -11,32 +11,43 @@ and a prompt that actually gets the result.
 
 **Live site:** https://vocvia-showcase-2026.tabtest131.workers.dev
 
+## Interface preview
+
+![Vocvia homepage with search and field directory](docs/Vocvia-home.jpg)
+
+<details>
+<summary>Mobile views of Home, Terms and Fields</summary>
+
+![Home, Terms and Fields at narrow screen widths](docs/Vocvia-mobile.jpg)
+
+</details>
+
 ## What's inside
 
-- **10,337 terms** across the original fields, six expanded fields (1,000+
-  terms each), and 13 practical-skill areas.
+- **15,879 terms** across 19 fields. Search from Home or open a field to
+  see its vocabulary. Press `/` to focus search.
 - **Terms** — ranked alias/fuzzy search; results load progressively (12 at a
   time) instead of dumping the whole catalogue. Each term note follows one
   plain-language layout: meaning, everyday example, field example, and three
   copyable prompts.
-- **Fields** — browse vocabulary by discipline.
+- **Fields** — filter the directory by discipline and preview example terms.
 - **Prompts** — ready-to-copy prompt ideas for terms and fields (writing,
   design, photography, video, SEO, development).
 - **Map & Paths** — topic links and curated learning paths.
 - **Practice** — short quizzes; progress and saved notes stay in your browser.
 - **Saved** — bookmark term notes and export them.
 
-The catalogue (~12 MB of term data) loads on demand, so first paint stays
-fast. The design uses two type families (Fraunces + Inter), a navy/teal/white
-token system with light and dark themes, and reduced-motion support.
+The catalogue loads in chunks as you browse. The interface uses locally
+hosted DM Sans, a custom Vocvia wordmark and a reading figure. It supports
+light and dark themes, keyboard navigation and reduced motion.
 
 ## Tech
 
 - **Frontend:** vanilla HTML/CSS/JS, no framework, no build step
-  (`public/index.html`, `public/assets/app.css`, `public/assets/app.js`).
-  Three.js powers the hero visual.
+  (`public/index.html`, `public/assets/guide.css`, `public/assets/app.js`).
 - **Backend:** a single Cloudflare Worker (`src/worker.js`) serving the
   static assets plus a same-origin, consent-aware email-signup endpoint.
+  The current email preferences form only previews your choices locally.
 - **Database:** Cloudflare D1 (`vocvia-signups`), schema in `migrations/`.
   The Worker exposes no public signup-read endpoint and does not log email
   addresses. No analytics service is used.
@@ -47,15 +58,16 @@ token system with light and dark themes, and reduced-motion support.
 
 ```
 public/
-  index.html              app shell (Desk, Terms, Fields, Prompts, Map,
+  index.html              app shell (Home, Terms, Fields, Prompts, Map,
                           Paths, Practice, Saved)
   assets/
-    app.css               design system, light/dark themes
+    guide.css             responsive layout and themes
     app.js                search, term notes, prompts, paths, practice,
                           saved notes, local progress
     vocvia-terms*.js      ordered static catalogue chunks (loaded on demand)
-    three.min.js          hero visual
-    vocvia-*.png          wordmark and icon variants
+    reader.webp           home illustration
+    vocvia.svg            brand icon
+    dm-sans.woff          local font (see dm-sans-LICENSE.txt)
 src/worker.js             Cloudflare Worker: assets + /api signup endpoint
 migrations/               D1 schema
 data/
