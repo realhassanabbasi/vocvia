@@ -18,21 +18,20 @@ and a prompt that actually gets the result.
 <details>
 <summary>Mobile homepage in both themes</summary>
 
-![The speaker, daily flashcard, study tools and footer on mobile](docs/Vocvia-mobile.jpg)
+![The speaker, dark vocabulary browser and quick study question on mobile](docs/Vocvia-mobile.jpg)
 
 </details>
 
 ## What's inside
 
 - **Word of the day** — flip between a definition and an example. Save the word or open the full note.
-- **Study tools** — take a quiz, follow a learning path, explore a concept map or try a prompt.
+- **Study tools** — answer a question on Home, resume a path, explore a concept map or try a prompt.
 - **15,879 terms** across 19 fields. Search from Home or open a field to
   see its vocabulary. Press `/` to focus search or select the die to open a random term.
 - **Terms** — browse by initial, search names and aliases, and filter by field
-  or saved status. Results load progressively (12 at a
-  time) instead of dumping the whole catalogue. Each term note follows one
-  plain-language layout: meaning, everyday example, field example, and three
-  copyable prompts.
+  topic or saved status. Each results page shows 12 more words. Use the bookmark
+  to save a word directly. Notes show meaning, examples and connections before
+  an expandable set of prompts.
 - **Fields** — swipe through the featured cards or use the left and right arrow keys.
   Open the center card to see its terms. In the full directory, switch
   between illustrated covers and a list with example terms. Your layout choice
@@ -40,10 +39,18 @@ and a prompt that actually gets the result.
 - **Prompts** — ready-to-copy prompt ideas for terms and fields (writing,
   design, photography, video, SEO, development).
 - **Map & Paths** — topic links and curated learning paths.
-- **Practice** — short quizzes; progress and saved notes stay in your browser.
+- **Quick quiz** — answer up to five questions across fields or from your saved
+  words. Review the examples and retry only the questions you missed.
 - **Saved** — bookmark term notes and export them.
 
-The catalogue loads in chunks as you browse. The interface uses locally
+Saved and learned terms are keyed by field and name. Older bookmarks that
+only contain a name move to the first matching entry in catalogue order.
+Learning paths use the first unlearned step, including when you study out of order.
+
+Home uses a small daily selection and field counts. Search and study load
+the full catalogue in parallel, check each packed part and offer a retry after a
+failed request. Older browsers without gzip streams use the source chunks.
+ The interface uses locally
 hosted DM Sans, a custom Vocvia wordmark and the original seated speaker artwork. It supports
 monochrome light and dark themes, keyboard navigation and reduced motion. The dark theme
 uses a separate pearl-suit portrait. Each Practical skills term has its own
@@ -54,8 +61,7 @@ As you scroll, the wordmark and speaker zoom out at different speeds. The center
 header slides away on downward scroll and returns on upward scroll. The footer
 keeps the social links and a shortcut back to the top. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
-uses a two-sided page turn where View Transitions are available, with a
-single-page entrance on older browsers. Enable reduced motion on your device
+uses a short crossfade and keeps the header in place. Enable reduced motion on your device
 to skip the animations.
 
 ## Tech
@@ -63,7 +69,7 @@ to skip the animations.
 - **Frontend:** vanilla HTML/CSS/JS, no framework, no build step
   (`public/index.html`, `public/assets/guide.css`, `public/assets/app.js`).
 - **Backend:** a single Cloudflare Worker (`src/worker.js`) serving the
-  static assets plus a same-origin, consent-aware email-signup endpoint.
+  static assets plus optional verified email signup.
   The interface does not collect email addresses.
 - **Database:** Cloudflare D1 (`vocvia-signups`), schema in `migrations/`.
   The Worker exposes no public signup-read endpoint and does not log email
@@ -81,7 +87,9 @@ public/
     guide.css             responsive layout and themes
     app.js                search, term notes, prompts, paths, practice,
                           saved notes, local progress
-    vocvia-terms*.js      ordered static catalogue chunks (loaded on demand)
+    shelf.json            daily words, field counts and part hashes
+    catalogue-*.bin       gzip-compressed JSON
+    vocvia-terms*.js      source chunks and compatibility fallback
     subject-no-bg.webp    original speaker artwork
     speaker-pearl.webp    speaker artwork for dark mode
     term-icons.js         word-specific SVG diagrams
@@ -99,7 +107,26 @@ wrangler.jsonc            Worker + D1 configuration (fill in your own ids)
 
 ## Run and deploy
 
-You need a free Cloudflare account and Node.js.
+For a static preview, serve the public directory over HTTP. The core learning
+tools run entirely in the browser.
+
+```sh
+python3 -m http.server 8000 --directory public
+```
+
+### Optional email signup
+
+The static preview has no signup backend. In the Worker, configure D1, an
+EMAIL sending binding, a SIGNUP_LIMIT rate limiter, SIGNUP_FROM and the exact
+HTTPS SIGNUP_ORIGIN before enabling signup. Missing bindings keep it off.
+Run the database migrations before serving requests. The Worker accepts a
+same-origin JSON request at `/api/subscribe` with email, updates set to true
+and an optional promotions flag. Only a confirmation submitted from the email
+link activates or changes a subscription. The link expires after 15 minutes.
+Expired pending records are cleared on subsequent signup requests.
+The site has no email form. No messages are sent by the tests.
+
+For a Worker deployment, supply your account and database IDs in wrangler.jsonc.
 
 ```sh
 # 1. Create the D1 database and paste the printed id into wrangler.jsonc
@@ -122,6 +149,24 @@ To rebuild the term catalogue chunks after editing seed data:
 
 ```sh
 python3 scripts/build_terms.py
+node scripts/pack-catalogue.cjs
+```
+
+## Regression checks
+
+Use Node 24 for the catalogue and in-memory SQLite checks.
+
+```sh
+node --test tests/vocvia.test.mjs
+```
+
+To run the interaction checks, copy the public directory into a temporary folder,
+add the test page, then open `/browser.html` on the local server. The fixture
+uses isolated progress and simulates one interrupted download.
+
+```sh
+preview=$(python3 tests/prepare-preview.py)
+python3 -m http.server 8001 --directory "$preview"
 ```
 
 ## Roadmap

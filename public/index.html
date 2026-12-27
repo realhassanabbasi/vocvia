@@ -25,7 +25,7 @@
   <link rel="icon" href="/assets/vocvia.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=11">
+  <link rel="stylesheet" href="/assets/guide.css?v=12">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -65,7 +65,7 @@
         <button class="nav-tab" data-view="terms">Terms</button>
         <button class="nav-tab" data-view="fields">Fields</button>
         <button class="nav-tab" data-view="prompts">Prompts</button>
-        <button class="nav-tab" data-view="practice">Practice</button>
+        <button class="nav-tab" data-view="practice">Quick quiz</button>
       </nav>
       <div class="tools">
         <button class="nav-tab bookmark" data-view="saved" aria-label="Saved terms" title="Saved terms"><svg><use href="#i-bookmark"/></svg><b id="saved-nav-count" hidden>0</b></button>
@@ -81,8 +81,8 @@
             <button class="nav-tab mobile-link active" aria-current="page" data-view="home">Home</button>
             <button class="nav-tab mobile-link" data-view="terms">Terms</button>
             <button class="nav-tab mobile-link" data-view="fields">Fields</button>
-            <button class="nav-tab mobile-link" data-view="prompts">Prompt studio</button>
-            <button class="nav-tab mobile-link" data-view="practice">Practice</button>
+            <button class="nav-tab mobile-link" data-view="prompts">Prompts</button>
+            <button class="nav-tab mobile-link" data-view="practice">Quick quiz</button>
             <button class="nav-tab" data-view="map">Concept map</button>
             <button class="nav-tab" data-view="paths">Learning paths</button>
             <small><b id="mastery-count">0</b> learned</small>
@@ -91,6 +91,7 @@
       </div>
     </div>
   </header>
+  <div id="data-progress" role="status" hidden><span id="data-progress-text"></span><button id="retry-data" hidden>Retry</button></div>
   <main class="workspace" id="workspace" tabindex="-1">
     <section class="view active" id="view-home" aria-labelledby="home-title">
       <div class="hero">
@@ -110,7 +111,7 @@
         </div>
         <div class="search-holder">
           <form class="hero-search" id="home-search-form" role="search">
-            <input id="home-search" type="search" placeholder="Search a term or field…" autocomplete="off" aria-label="Search Vocvia" aria-controls="home-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox">
+            <input id="home-search" type="search" placeholder="Find a word’s meaning…" autocomplete="off" aria-label="Search Vocvia" aria-controls="home-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox">
             <kbd aria-hidden="true">/</kbd>
             <button id="surprise" type="button" title="Open a random term" aria-label="Open a random term" disabled><svg aria-hidden="true"><use href="#i-dice"/></svg></button>
             <button class="search-go" type="submit" aria-label="Explore vocabulary"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -128,7 +129,7 @@
               <use href="#i-type"/>
             </svg>Explore terms</a>
         </nav>
-        <p class="sr-only" id="data-progress" role="status"><span id="data-progress-text">Loading terms…</span></p>
+
       </div>
       <section class="shelf" aria-labelledby="shelf-title" aria-roledescription="carousel">
         <div class="section-line">
@@ -164,23 +165,15 @@
         </section>
         <section class="learn" aria-labelledby="learn-title">
           <div class="section-line"><h2 id="learn-title">Study tools</h2><span class="learned" hidden><b id="home-progress-count"></b> learned</span></div>
-          <div class="tool-grid">
-            <button data-view="practice">
-              <span class="object" aria-hidden="true"></span>
-              <span>Quick quiz<small>Match a term to its meaning</small></span>
-            </button>
-            <button data-view="paths">
-              <span class="object" aria-hidden="true"></span>
-              <span>Learning paths<small>Study a field step by step</small></span>
-            </button>
-            <button data-view="map">
-              <span class="object" aria-hidden="true"></span>
-              <span>Concept map<small>See how terms connect</small></span>
-            </button>
-            <button data-view="prompts">
-              <span class="object" aria-hidden="true"></span>
-              <span>Prompt studio<small>Use a term in a prompt</small></span>
-            </button>
+          <div class="tool-box">
+            <div class="tool-grid" role="group" aria-label="Choose a study tool">
+              <button data-tool="practice" aria-pressed="true"><span class="object" aria-hidden="true"></span>Quiz</button>
+              <button data-tool="paths" aria-pressed="false"><span class="object" aria-hidden="true"></span>Paths</button>
+              <button data-tool="map" aria-pressed="false"><span class="object" aria-hidden="true"></span>Map</button>
+              <button data-tool="prompts" aria-pressed="false"><span class="object" aria-hidden="true"></span>Prompts</button>
+            </div>
+            <div id="tool-preview"></div>
+            <div class="card-controls"><button id="tool-extra" hidden></button><button id="tool-launch">Start quiz</button></div>
           </div>
         </section>
       </div>
@@ -188,7 +181,7 @@
     <section class="view" id="view-terms" aria-labelledby="terms-title" hidden>
       <div class="view-heading"><div><h1 id="terms-title">Terms</h1></div></div>
       <div class="library-toolbar panel-surface">
-        <div class="search-holder"><label class="explore-search"><svg><use href="#i-search"/></svg><input id="explore-query" type="search" placeholder="Search terms…" autocomplete="off" aria-label="Search vocabulary terms" aria-controls="explore-suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox"></label><div class="search-suggestions" id="explore-suggestions" role="listbox" aria-label="Term suggestions" hidden></div></div>
+        <div class="search-holder"><label class="explore-search"><svg><use href="#i-search"/></svg><input id="explore-query" type="search" placeholder="Search terms…" autocomplete="off" aria-label="Search vocabulary terms"></label></div>
         <button type="button" id="filter-toggle" aria-controls="filter-group" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Filters</button>
         <div class="filter-group" id="filter-group" hidden>
         <select id="field-filter" aria-label="Filter terms by field"><option value="All">All fields</option></select>
@@ -196,7 +189,8 @@
         <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false"><svg><use href="#i-bookmark"/></svg> Saved only</button>
         </div>
       </div>
-      <div class="topic-filter-row" id="topic-filter-row" hidden><label class="topic-control"><span id="topic-filter-label">SKILL AREA</span><select id="topic-filter" aria-label="Filter by practical skill area"><option value="All">All areas</option></select></label><span>Choose one area to keep the list focused.</span></div>
+      <div class="topic-filter-row" id="topic-filter-row" hidden><label class="topic-control"><span id="topic-filter-label">SKILL AREA</span><select id="topic-filter" aria-label="Filter by topic or skill area"><option value="All">All areas</option></select></label></div>
+      <label class="letter-picker">Starts with<select id="initial-select" aria-label="Starts with"><option value="All">All letters</option><option>#</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select></label>
       <div id="alphabet" role="group" aria-label="Filter by initial"></div>
       <div class="library-caption"><div><span class="live-dot"></span><span id="library-status" aria-live="polite">Search for a term, or browse Fields to choose an area.</span></div><button type="button" id="clear-filters">Reset filters</button></div>
       <div class="term-grid" id="term-grid" aria-live="polite"></div>
@@ -213,7 +207,7 @@
       <div class="directory covers" id="fields-grid" aria-live="polite"></div>
     </section>
     <section class="view" id="view-prompts" aria-labelledby="prompts-title" hidden>
-      <div class="view-heading"><div><h1 id="prompts-title">Prompt studio</h1></div></div>
+      <div class="view-heading"><div><h1 id="prompts-title">Prompts</h1></div></div>
       <div class="prompt-context panel-surface">
         <div class="prompt-controls-row">
           <div class="search-holder">
@@ -235,8 +229,8 @@
       <div class="paths-grid" id="paths-grid"></div>
     </section>
     <section class="view" id="view-practice" aria-labelledby="practice-title" hidden>
-      <div class="view-heading"><div><h1 id="practice-title">Practice</h1><p>Choose the term that matches the definition.</p></div><label class="practice-field"><span>FIELD</span><select id="quiz-field" aria-label="Practice field"></select></label></div>
-      <div class="quiz-layout"><div class="quiz-card panel-surface"><div class="quiz-progress"><span id="quiz-round-label">ROUND 01</span><div class="quiz-progress-track"><i id="quiz-progress-fill"></i></div><span><b id="quiz-score">0</b> right</span></div><blockquote class="quiz-clue" id="quiz-clue">Your next clue is getting ready.</blockquote><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div><div class="quiz-bottom"><span></span><button id="quiz-next" type="button" disabled>Next clue</button></div></div><aside class="quiz-aside panel-ink"><div class="quiz-orbit-art" aria-hidden="true"><span>?</span><i></i><i></i><i></i></div><h2>Check your answer.</h2><p>Review the example after you answer.</p><button type="button" class="light-action" data-view="fields">Browse fields</button></aside></div>
+      <div class="view-heading"><div><h1 id="practice-title">Quick quiz</h1><p>Choose the term that matches the definition.</p></div><label class="practice-field"><span>FIELD</span><select id="quiz-field" aria-label="Practice field"></select></label></div>
+      <div class="quiz-layout"><div class="quiz-card panel-surface"><div class="quiz-progress"><span id="quiz-round-label">ROUND 01</span><div class="quiz-progress-track"><i id="quiz-progress-fill"></i></div><span><b id="quiz-score">0</b> right</span></div><blockquote class="quiz-clue" id="quiz-clue">Your next clue is getting ready.</blockquote><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div><div class="quiz-bottom"><span></span><button id="quiz-next" type="button" disabled>Next clue</button></div></div><aside class="quiz-aside panel-ink"><div class="quiz-orbit-art" aria-hidden="true"><span>?</span><i></i><i></i><i></i></div><h2>Review your words</h2><p>Bookmark a term, then choose Saved words in the quiz menu to practise it.</p><button type="button" class="light-action" data-view="saved">Saved words</button></aside></div>
     </section>
     <section class="view" id="view-saved" aria-labelledby="saved-title" hidden>
       <div class="view-heading"><div><h1 id="saved-title">Saved terms</h1><p>Saved on this device.</p></div><button class="export-button" type="button" id="export-saved">Export notes <span>↓</span></button></div>
@@ -264,14 +258,15 @@
       <header class="modal-header"><div id="note-art"></div><div class="note-title"><div class="eyebrow"><span class="live-dot"></span><span id="modal-field">FIELD NOTE</span></div><h2 id="modal-title">Term</h2><span id="modal-kind" class="modal-kind"></span></div><button class="modal-close" id="modal-close" type="button" aria-label="Close field note">×</button></header>
       <div class="modal-meta"><span id="modal-index">FIELDNOTE / 001</span><button type="button" id="modal-save" class="modal-save"><svg><use href="#i-bookmark"/></svg><span id="modal-save-label">Save this note</span></button></div>
       <div class="depth-content term-learning-content" id="depth-content"></div>
-      <details class="modal-connections"><summary>More connections</summary><section class="term-hierarchy-wrap" aria-label="Concept hierarchy"><div class="related-heading"><span>FOLLOW THIS THREAD</span></div><nav class="term-hierarchy" id="term-hierarchy" aria-label="Parent terms"></nav><div class="term-children-label" id="term-children-label">NEXT IN THIS THREAD</div><div class="term-children" id="term-children"></div></section>
-      <section class="related-wrap" aria-label="Similar wording and related ideas"><div class="related-heading"><span>RELATED WORDS</span><span>✳</span></div><p class="related-note">Nearby words may be related without meaning exactly the same thing.</p><div class="suggestion-group"><div class="suggestion-label">SIMILAR WORDING</div><div class="related-list" id="term-synonyms"></div></div><div class="suggestion-group"><div class="suggestion-label">RELATED IDEAS</div><div class="related-list" id="related-list"></div></div></section></details>
+      <div class="modal-connections"><section class="term-hierarchy-wrap" aria-label="Concept hierarchy"><div class="related-heading"><span>FOLLOW THIS THREAD</span></div><nav class="term-hierarchy" id="term-hierarchy" aria-label="Parent terms"></nav><div class="term-children-label" id="term-children-label">NEXT IN THIS THREAD</div><div class="term-children" id="term-children"></div></section>
+      <section class="related-wrap" aria-label="Similar wording and related ideas"><div class="suggestion-group"><div class="suggestion-label">SIMILAR WORDING</div><div class="related-list" id="term-synonyms"></div></div><div class="suggestion-group"><div class="suggestion-label">RELATED IDEAS</div><div class="related-list" id="related-list"></div></div></section></div>
+      <details id="note-prompts" class="note-section"></details>
       <footer class="modal-footer"><span>Learning progress saves on this device.</span><button type="button" id="mastered-toggle" class="mastered-button">Mark as learned <span>✓</span></button></footer>
     </article>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toast-message">Done</span></div>
   <!-- Term data now streams after first paint (see streamTermData in app.js). -->
   <script defer src="/assets/term-icons.js?v=1"></script>
-  <script defer src="/assets/app.js?v=guide11"></script>
+  <script defer src="/assets/app.js?v=guide12"></script>
 </body>
 </html>

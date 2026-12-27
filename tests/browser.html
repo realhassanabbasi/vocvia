@@ -1,0 +1,61 @@
+<!DOCTYPE html><style>body{display:flex;gap:16px}iframe{border:0;flex:none}pre{white-space:pre-wrap}</style>
+<iframe width="390" height="820"></iframe><pre id="out">Running
+</pre>
+<script>
+const frame=document.querySelector('iframe'), log=x=>document.getElementById('out').textContent+=x+'\n', ck=(v,k)=>{if(!v)throw Error(k);log('✓ '+k)}, pause=ms=>new Promise(r=>setTimeout(r,ms));
+frame.onload=async()=>{try{
+const d=frame.contentDocument,w=frame.contentWindow,q=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s)),fire=(s,v,e='input')=>{q(s).value=v;q(s).dispatchEvent(new w.Event(e,{bubbles:true}))},tap=s=>q(s).click(),ready=async(p)=>{for(let i=0;i<240&&!p();i++)await pause(45);ck(p(),p.toString().slice(4,90))};
+w.addEventListener('error',e=>log('ERR '+e.message));
+const go=async view=>{tap('[data-view="'+view+'"]');await ready(()=>d.body.dataset.currentView===view)};
+await ready(()=>q('#mini-result'));
+ck(!w.performance.getEntriesByType('resource').some(x=>x.name.includes('catalogue-')),'homepage deferred catalogue')
+tap('[data-choice]');ck(q('#mini-result').textContent,'answered inline');tap('#tool-extra');ck(!q('#mini-result').textContent,'new clue')
+for(const b of all('[data-tool]')){b.click();ck(q('#tool-preview h3')&&b.getAttribute('aria-pressed')==='true','mode '+b.dataset.tool)}
+q('#home-search').focus();fire('#home-search','design');
+await ready(()=>q('#retry-data').hidden===false)
+ck(q('#home-suggestions').hidden,'failed part never exposes partial result');
+tap('#retry-data');await ready(()=>q('#data-progress').hidden);
+q('#home-search').focus();fire('#home-search','design');
+await ready(()=>q('.all-results'));
+log('Results '+all('#home-suggestions small').map(x=>x.textContent));
+ck(new Set(all('#home-suggestions [data-suggestion-term] small').map(x=>x.textContent)).size>=2,'mixed fields')
+fire('#home-search','wireframe');await ready(()=>all('#home-suggestions b').filter(x=>x.textContent==='Wireframe').length===3)
+tap('.all-results');await ready(()=>d.body.dataset.currentView==='terms')
+let cards=()=>all('#term-grid [data-save]');
+ck(cards().slice(0,3).map(e=>e.getAttribute('aria-pressed')).join()==='true,false,false','legacy bookmark migrated once')
+cards()[1].click();ck(q('#term-modal').hidden&&cards()[1].getAttribute('aria-pressed')==='true','direct save')
+all('#term-grid [data-term-index]')[1].click();ck(!q('#term-modal').hidden&&q('#modal-title').textContent==='Wireframe','open scoped term')
+ck(q('#note-prompts').open===false&&q('#note-prompts summary'),'prompts collapsed')
+tap('#mastered-toggle');tap('#modal-close');await ready(()=>q('#term-modal').hidden)
+ck(all('#term-grid .term-card-top').slice(0,3).filter(e=>e.textContent.includes('Learned')).length===1,'separate progress')
+tap('#clear-filters');ck(q('#library-status').textContent.replace(/\D/g,'').endsWith('15879'),'all 15879');
+fire('#initial-select','Z','change');ck(all('#term-grid h3').every(h=>h.textContent.toUpperCase().startsWith('Z'))&&cards().length,'Z');
+q('#explore-query').focus();fire('#explore-query','wirefrme');await ready(()=>q('#term-grid h3')?.textContent==='Wireframe');
+await go('saved');ck(all('#saved-grid .term-card').length===2,'two saves');
+await go('paths');ck(all('.path-step').length===39,'all 39 steps');tap('.path-card [data-path-index="2"]');tap('#mastered-toggle');tap('#modal-close');await ready(()=>q('#term-modal').hidden);tap('[data-start-path]');ck(q('#modal-title').textContent==='Information architecture','first incomplete');tap('#modal-close');await ready(()=>q('#term-modal').hidden)
+await go('practice');fire('#quiz-field','Saved','change');ck(q('#quiz-round-label').textContent==='Question 1 of 2','saved quiz')
+for(let i=0;i<2;i++){all('.quiz-option').find(b=>!b.textContent.includes('Wireframe')).click();ck(q('.quiz-option.wrong')&&q('#quiz-feedback p'),'example after feedback');if(!i)tap('#quiz-next')}
+tap('#retry-misses');ck(q('#quiz-round-label').textContent==='Question 1 of 2','retry mistakes')
+await go('map');tap('.graph-node.central');ck(!q('#term-modal').hidden,'map center opens note');tap('#modal-close');await ready(()=>q('#term-modal').hidden)
+await go('prompts');ck(q('.copy-prompt'),'prompt ready')
+await go('home');await pause(450)
+for(const [x,y] of [[320,640],[390,840],[768,850],[1024,600],[1366,768],[1920,1080]]){
+frame.width=x;frame.height=y;await pause(250);await ready(()=>d.documentElement.scrollWidth<=d.documentElement.clientWidth)
+ck(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'width '+x);if(x>760)ck(q('.hero-search').getBoundingClientRect().bottom<=y,'search visible at '+x)}
+for (const view of ['terms','fields','paths','practice','map','prompts','saved']) {
+frame.width=320;frame.height=740;await go(view);await pause(350);
+if(view==='terms'){tap('#filter-toggle');fire('#field-filter','Digital Marketing','change');ck(!q('#topic-filter-row').hidden,'extended topics');tap('#clear-filters')}
+await ready(()=>d.documentElement.scrollWidth<=d.documentElement.clientWidth)
+ck(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'mobile '+view)
+}
+await go('home');await pause(400)
+q('#home-search').blur();w.scrollTo(0,280);await ready(()=>q('.header-inner').getBoundingClientRect().bottom<=0);
+w.scrollTo(0,180);await ready(()=>q('.header-inner').getBoundingClientRect().top>=7);
+tap('#nav-more-trigger');ck(!q('#nav-more-menu').hidden,'mobile menu');
+d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+ck(q('#nav-more-menu').hidden&&d.activeElement===q('#nav-more-trigger'),'escape focus');
+tap('#back-top');await ready(()=>w.scrollY===0);ck(d.activeElement===q('.brand'),'back to top');
+log('Complete')
+}catch(e){log('FAIL '+e.stack)}};
+frame.src='/fixture12.html';
+</script>
