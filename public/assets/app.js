@@ -320,7 +320,6 @@
     if (name === 'saved') renderSaved();
     if (name === 'paths') renderPaths();
     if (name === 'terms') { renderFilters(); renderLibrary(); }
-    if (name === 'fields') { $('fields-page-count').textContent = String(availableFields().length).padStart(2, '0'); }
     if (name === 'prompts') { renderPromptStudio(); }
     if (name === 'map') renderMap(mapTerm);
     if (name === 'practice' && !quizAnswer) nextQuiz();
@@ -428,7 +427,7 @@
       ${artwork(field)}
       <strong>${esc(field)}</strong>
       <span class="examples">${examples.map(n => esc(n)).join(' · ')}</span>
-      <span class="entry-count">${items.length ? items.length.toLocaleString() + ' terms' : 'Open guide'}</span>
+      <span class="entry-count">${items.length ? items.length.toLocaleString() + ' terms' : ''}</span>
     </a>`;
   }
   function setLayout(layout) {
@@ -459,24 +458,90 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const rail = $('rail');
-  const railThumb = $('rail-thumb');
+  const stops = $('guide-stops');
+  let selectedGuide = 0;
   function syncRail() {
-    const width = rail.clientWidth, total = rail.scrollWidth;
-    if (!width || !total) return;
-    const left = Math.min(Math.max(rail.scrollLeft, 0), total - width);
-    $('previous-guide').disabled = left <= 2;
-    $('next-guide').disabled = left >= total - width - 2;
-    railThumb.style.transform = `translateX(${left / total * 100}%) scaleX(${width / total})`;
+    const count = rail.childElementCount;
+    if (!count) return;
+    selectedGuide = (selectedGuide + count) % count;
+    if (stops.childElementCount !== count) {
+      stops.replaceChildren(...Array.from(rail.children, (link, i) => {
+        const stop = document.createElement('button');
+        stop.type = 'button';
+        stop.setAttribute('aria-label', 'Show ' + link.dataset.homeField);
+        stop.addEventListener('click', () => selectGuide(i));
+        return stop;
+      }));
+    }
+    for (let i = 0; i < count; i++) {
+      const link = rail.children[i];
+      let distance = (i - selectedGuide + count) % count;
+      if (distance > count / 2) distance -= count;
+      link.dataset.slot = String(distance);
+      link.tabIndex = distance ? -1 : 0;
+      link.setAttribute('aria-hidden', String(distance !== 0));
+      link.draggable = false;
+      stops.children[i].setAttribute('aria-pressed', String(!distance));
+    }
+    const label = rail.children[selectedGuide].dataset.homeField;
+    $('guide-status').textContent = label + ', ' + (selectedGuide + 1) + ' of ' + count;
   }
-  function moveRail(direction) {
-    const step = rail.children[1]?.offsetLeft - rail.children[0]?.offsetLeft;
-    if (step) rail.scrollBy({left:direction * step, behavior:'auto'});
+  function selectGuide(index) {
+    const refocus = rail.contains(document.activeElement);
+    selectedGuide = index;
     syncRail();
+    if (refocus) rail.children[selectedGuide].focus({preventScroll:true});
   }
-  $('previous-guide').addEventListener('click', () => moveRail(-1));
-  $('next-guide').addEventListener('click', () => moveRail(1));
-  rail.addEventListener('scroll', syncRail, {passive:true});
-  new ResizeObserver(syncRail).observe(rail);
+  $('previous-guide').addEventListener('click', () => selectGuide(selectedGuide - 1));
+  $('next-guide').addEventListener('click', () => selectGuide(selectedGuide + 1));
+  document.querySelector('.shelf').addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('.all-fields')) return;
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    selectGuide(selectedGuide + (event.key === 'ArrowRight' ? 1 : -1));
+    if (stops.contains(event.target)) stops.children[selectedGuide].focus({preventScroll:true});
+  });
+
+  // Let the browser own vertical scrolling. Capture only an intentional horizontal drag.
+  let swipe, dragged = false;
+  rail.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    swipe = {id:event.pointerId, x:event.clientX, y:event.clientY, width:rail.clientWidth};
+  });
+  rail.addEventListener('pointermove', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    if (!dragged) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }
+      dragged = true;
+      rail.setPointerCapture(event.pointerId);
+      rail.classList.add('dragging');
+    }
+    if (!reducedMotion.matches) {
+      const offset = Math.min(1,Math.max(-1,dx / (swipe.width * .35)));
+      rail.style.setProperty('--pull', offset);
+    }
+  });
+  function finishSwipe(event) {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const change = dragged && event.type === 'pointerup' && Math.abs(dx) > Math.min(64,swipe.width * .1);
+    swipe = null;
+    rail.classList.remove('dragging');
+    rail.style.removeProperty('--pull');
+    if (change) selectGuide(selectedGuide - Math.sign(dx));
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) rail.addEventListener(type,finishSwipe);
+  rail.addEventListener('click', event => {
+    const link = event.target.closest('[data-slot]');
+    if (!link || (!Number(link.dataset.slot) && !(dragged && event.detail))) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!dragged || !event.detail) selectGuide(selectedGuide + Number(link.dataset.slot));
+  });
   $('surprise').addEventListener('click', () => {
     closeAllSearchSuggestions();
     const pool = baseTerms.length ? baseTerms : terms;
@@ -484,7 +549,10 @@
   });
   // Show the cover index immediately, even while the term chunks are streaming.
   function availableFields() {
-    return termsReady ? fields : covers.flat();
+    const ordered = covers.flat();
+    if (!termsReady) return ordered;
+    // Keep the covers in place as counts load, and include any new fields.
+    return ordered.filter(f => entries.has(f)).concat(fields.filter(f => !ordered.includes(f)));
   }
   function filterFields() {
     const q = normalizeSearch($('field-query').value);
@@ -519,7 +587,6 @@
     $('shelf-count').textContent = availableFields().length || '';
     $('surprise').disabled = !terms.length;
     syncRail();
-    $('fields-page-count').textContent = String(availableFields().length);
     const dayNumber = Math.floor(Date.now() / 86400000);
     const daily = baseTerms[(dayNumber % Math.max(1, baseTerms.length))] || terms[0];
     if (daily) {
@@ -623,7 +690,6 @@
     document.querySelector('#view-terms .arrival-icon').classList.toggle('scoped', field);
     $('terms-title').textContent = field ? selectedField : 'Terms';
     $('filter-toggle').classList.toggle('filtered', field || savedOnly || sortOrder !== 'relevance');
-    $('terms-page-count').textContent = (entries.get(selectedField)?.length ?? terms.length).toLocaleString();
     if (initial === 'All' && alphabet.firstElementChild.getAttribute('aria-pressed') !== 'true') alphabet.scrollLeft = 0;
     for (const button of alphabet.children) {
       button.setAttribute('aria-pressed', String(button.dataset.letter === initial));
@@ -645,16 +711,13 @@
     selectedTopic = 'All'; visibleCount = 12; renderFilters(); renderLibrary();
   });
   // Use the same word identity in the list, saved entries and the open note.
-  const inks = ['#ffbb99','#fad960','#93caff','#cbb6ff','#a0e4c3','#ffabcb','#f8a780','#a6dee5'];
   function wordArt(term) {
     const key = term.name.toLowerCase();
     const symbol = window.vocviaSymbols?.get(key);
-    const index = Array.from(key).reduce((n, c) => (n * 31 + c.codePointAt(0)) % inks.length, 0);
-    const color = inks[index];
     const words = term.name.match(/[\p{L}\p{N}]+/gu) || [];
     const letters = words.length > 1 ? words[0][0] + words[1][0] : term.name.slice(0,2);
     const art = symbol ? `<svg viewBox="0 0 32 32">${symbol}</svg>` : esc(letters);
-    return `<span aria-hidden="true" class="art word-art" style="--stock:${color}">${art}</span>`;
+    return `<span aria-hidden="true" class="art word-art">${art}</span>`;
   }
   function cardMarkup(term) {
     const index = terms.indexOf(term);
@@ -690,13 +753,13 @@
     }
     const found = ranked.map(item => item.term);
     const page = found.slice(0, visibleCount);
-    $('library-status').textContent = `Showing ${page.length.toLocaleString()} of ${found.length.toLocaleString()} terms`;
+    $('library-status').textContent = !termsReady && !terms.length ? '' : `Showing ${page.length.toLocaleString()} of ${found.length.toLocaleString()} terms`;
     $('term-grid').innerHTML = page.length ? page.map(cardMarkup).join('')
       : !termsReady ? '<div class="empty-state">Loading terms…</div>'
       : `<div class="empty-state"><b>${savedOnly ? 'No saved notes here yet.' : 'No close matches found.'}</b>${savedOnly ? 'Open any field note and save it to start your collection.' : 'Try a broader phrase, another field, or reset the filters.'}</div>`;
     bindTermCards($('term-grid'));
     $('load-more').hidden = found.length <= visibleCount;
-    $('load-more').innerHTML = `Show more matches <span aria-hidden="true">＋</span>`;
+    $('load-more').innerHTML = `Show more <span aria-hidden="true">＋</span>`;
   }
   $('explore-query').addEventListener('input', () => { initial = 'All'; visibleCount = 12; });
   $('explore-query').addEventListener('input', debounce(() => {
@@ -802,22 +865,22 @@
     const field = $('prompt-field').value || 'All';
     const fieldSuggestion = query ? searchSuggestions(query, 10).find(item => item.type === 'field' && item.score >= 850 && (field === 'All' || item.field === field)) : null;
     const best = query && !fieldSuggestion ? rankedTerms(query).find(item => field === 'All' || item.term.field === field)?.term : null;
-    let title, copy, prompts;
+    let title, prompts;
     if (fieldSuggestion) {
-      title = `Prompts for ${fieldSuggestion.field}`; copy = `Use these as a starting point, then add your audience, goal, and details.`;
+      title = `${fieldSuggestion.field}`;
       prompts = fieldPrompts(fieldSuggestion.field);
     } else if (best) {
-      title = `Try “${best.name}” in a prompt`; copy = `Three ways to put this term to work in ${best.field}.`;
+      title = `${best.name}`;
       prompts = promptsForTerm(best);
     } else if (!query && field !== 'All') {
-      title = `Prompts for ${field}`; copy = `Use these as a starting point, then add your audience, goal, and details.`;
+      title = `${field}`;
       prompts = fieldPrompts(field);
     } else if (!query) {
-      title = 'Try web design'; copy = 'Choose another field or search for a term to change these examples.';
+      title = 'Web design';
       prompts = fieldPrompts('Web design');
     } else {
       const subject = query;
-      title = `Start with “${subject}”`; copy = field === 'All' ? 'Add a little context to make these prompts more specific.' : `Ideas for “${subject}” in ${field}.`;
+      title = `Start with “${subject}”`;
       prompts = [
         `Explain ${subject} in plain language and give me a practical example from [my field or project].`,
         `Create a beginner-friendly project using ${subject}. Give me a clear goal, steps, and a quality checklist.`,
@@ -825,7 +888,6 @@
       ];
     }
     $('prompt-studio-title').textContent = title;
-    $('prompt-studio-copy').textContent = copy;
     activePromptIdeas = prompts;
     $('prompt-studio').hidden = false;
     $('prompt-ideas').innerHTML = promptCards(prompts);
@@ -1034,7 +1096,6 @@
     $('saved-nav-count').textContent = saved.size > 99 ? '99+' : String(saved.size);
     $('mastery-count').textContent = mastered.size.toLocaleString();
     $('home-progress-count').textContent = mastered.size.toLocaleString();
-    $('saved-total').textContent = saved.size.toLocaleString();
     $('path-complete-count').textContent = Object.values(pathProgress).reduce((sum, count) => sum + Number(count || 0), 0).toLocaleString();
   }
 
@@ -1182,7 +1243,8 @@
   // Saved notes and portable export.
   function renderSaved() {
     const list = terms.filter(term => saved.has(term.name));
-    $('saved-status').textContent = list.length ? `${list.length.toLocaleString()} note${list.length === 1 ? '' : 's'} tucked away` : 'Your collection is ready when you are.';
+    $('saved-status').textContent = `${list.length.toLocaleString()} term${list.length === 1 ? '' : 's'}`;
+    $('saved-status').parentElement.hidden = !list.length;
     $('saved-empty').hidden = list.length > 0;
     $('saved-grid').hidden = list.length === 0;
     $('saved-grid').innerHTML = list.length ? list.map(cardMarkup).join('') : '';
@@ -1195,30 +1257,6 @@
     const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'vocvia-field-notes.json'; link.click(); URL.revokeObjectURL(url); notify('Your field notes are on their way');
   });
-
-  function initNewsletter() {
-    const form = $('newsletter-form');
-    if (!form) return;
-    const status = $('newsletter-status');
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.elements.email.checkValidity()) {
-        status.textContent = 'Enter a valid email address. This preview will not save or send it.';
-        form.elements.email.focus();
-        return;
-      }
-      if (!form.elements.updates.checked) {
-        status.textContent = 'Choose site updates to continue; product news remains optional.';
-        form.elements.updates.focus();
-        return;
-      }
-      if (form.elements.website.value.trim()) {
-        status.textContent = 'This preview does not submit forms. No email address was saved or sent.';
-        return;
-      }
-      status.textContent = 'Your email and choices look valid. This preview does not store or send them.';
-    });
-  }
 
   // ---- Progressive term-data streaming ----
   // The 14MB term library loads chunk by chunk AFTER first paint, so the page
@@ -1335,7 +1373,7 @@
   updateHero();
 
   // Keyboard shortcut and initial render.
-  renderDirectoryAndDailyTerm(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved(); initNewsletter();
+  renderDirectoryAndDailyTerm(); initPromptFields(); initQuizFields(); updateCounts(); renderPromptStudio(); renderPaths(); renderMap(mapTerm); renderSaved();
   function followAddress(initial = false) {
     if (!$('term-modal').hidden) closeModal();
     const name = location.hash.slice(1);

@@ -16,9 +16,9 @@ and a prompt that actually gets the result.
 ![Vocvia homepage with a speaker, microphones and vocabulary search](docs/Vocvia-home.jpg)
 
 <details>
-<summary>Mobile views in both themes and the vocabulary index</summary>
+<summary>Mobile home, field directory and vocabulary index</summary>
 
-![Light and dark versions of Home with the vocabulary index between them](docs/Vocvia-mobile.jpg)
+![The featured card deck, Fields and Terms on mobile](docs/Vocvia-mobile.jpg)
 
 </details>
 
@@ -31,7 +31,8 @@ and a prompt that actually gets the result.
   time) instead of dumping the whole catalogue. Each term note follows one
   plain-language layout: meaning, everyday example, field example, and three
   copyable prompts.
-- **Fields** — swipe through featured guides or open the full directory. Switch
+- **Fields** — swipe through the featured cards or use the left and right arrow keys.
+  Open the center card to see its terms. In the full directory, switch
   between illustrated covers and a list with example terms. Your layout choice
   is saved in this browser. On phones, pull the handle at the top of a term note down to close it.
 - **Prompts** — ready-to-copy prompt ideas for terms and fields (writing,
@@ -58,7 +59,7 @@ to skip the animations.
   (`public/index.html`, `public/assets/guide.css`, `public/assets/app.js`).
 - **Backend:** a single Cloudflare Worker (`src/worker.js`) serving the
   static assets plus a same-origin, consent-aware email-signup endpoint.
-  The current email preferences form only previews your choices locally.
+  The interface does not collect email addresses.
 - **Database:** Cloudflare D1 (`vocvia-signups`), schema in `migrations/`.
   The Worker exposes no public signup-read endpoint and does not log email
   addresses. No analytics service is used.
