@@ -39,27 +39,6 @@
     }
     if (!mapTerm) mapTerm = baseTerms[0] || terms[0] || null;
   }
-  const fieldMeta = {
-    'Web design': { color: '#4ca78a', tint: '#e1f1e7', desc: 'Shape clear, accessible experiences for the web.' },
-    'AI agents': { mark: '✳', color: '#8b77b7', tint: '#eee9f6', desc: 'Understand systems that plan, use tools, and act.' },
-    'Automotive': { mark: '⌁', color: '#628d79', tint: '#e5eee4', desc: 'Understand how vehicles drive, work, and stay road-ready.' },
-    'Graphic design': { mark: '◈', color: '#d47f5b', tint: '#f9e8de', desc: 'Use type, color, and form to guide attention.' },
-    'Marketing': { mark: '⌁', color: '#ba9646', tint: '#f6efd9', desc: 'Connect the right people with a message that moves.' },
-    'Digital Marketing': { color: '#a7824d', tint: '#f4eddf', desc: 'Reach audiences, shape campaigns, and measure growth online.' },
-    'Sales': { color: '#547d72', tint: '#e2eee8', desc: 'Build trusted conversations, solve buyer needs, and grow lasting customer relationships.' },
-    'Video Editing': { mark: '✂', color: '#956e58', tint: '#f1e9e3', desc: 'Shape picture, sound, color, and story in post-production.' },
-    'Human Resources': { mark: '◌', color: '#7b8d69', tint: '#e8efe2', desc: 'Build workplaces where people can contribute, grow, and thrive.' },
-    'Product & UX': { mark: '◌', color: '#4c9f80', tint: '#e1f1e7', desc: 'Make products easier to understand, use, and trust.' },
-    'Software engineering': { mark: '⌘', color: '#7188be', tint: '#e7ecf7', desc: 'Build dependable systems, one useful decision at a time.' },
-    'Data & analytics': { mark: '⌖', color: '#b57c9b', tint: '#f3e6ed', desc: 'Turn evidence into clearer questions and decisions.' },
-    'Practical skills': { mark: '✳', color: '#4d9578', tint: '#dcefe2', desc: 'Make useful things across writing, design, media, SEO, and development.' },
-    'Animation': { mark: '◉', color: '#bd8061', tint: '#f3e8df', desc: 'Shape movement, timing, performance, and visual storytelling.' },
-    '3D Modeling': { mark: '◇', color: '#6f91b2', tint: '#e6edf3', desc: 'Build, refine, and prepare digital objects in three dimensions.' },
-    'Robotics': { mark: '⌘', color: '#718a9c', tint: '#e6ecef', desc: 'Connect sensing, motion, control, and autonomy in physical systems.' },
-    'Computer Engineering': { mark: '▦', color: '#a181ad', tint: '#eee8f1', desc: 'Understand the hardware, logic, and embedded systems inside computers.' },
-    'Game Development': { mark: '◈', color: '#b28b50', tint: '#f2ecdf', desc: 'Turn game ideas into playable, tested, and polished experiences.' },
-    'Prompt Engineering': { mark: '✳', color: '#648f9d', tint: '#e3ecee', desc: 'Design, test, and refine instructions for AI systems.' }
-  };
   let baseTerms = [];
   let lookup = new Map();
   let byName = new Map();
@@ -334,7 +313,7 @@
     document.documentElement.dataset.theme = theme;
     $('theme-toggle').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     $('theme-toggle').title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141615' : '#ffffff';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101010' : '#ffffff';
     if (persist) { try { localStorage.setItem('vocvia-concept-theme', theme); } catch {} }
   }
   applyTheme(storedTheme || document.documentElement.dataset.theme || 'light', false);
@@ -630,6 +609,12 @@
     if (document.activeElement !== input) return;
     const matches = searchSuggestions(query).filter(item => (inputId !== 'explore-query' && inputId !== 'map-query') || item.type === 'term');
     const canSearch = normalizeSearch(query).length >= 2;
+    if (canSearch && panelId === 'home-suggestions') {
+      const bar = input.form.getBoundingClientRect();
+      const below = innerHeight - bar.bottom;
+      panel.classList.toggle('above', below < 370 && bar.top > below);
+      panel.scrollTop = 0;
+    }
     panel.hidden = !canSearch;
     input.setAttribute('aria-expanded', String(canSearch));
     if (!matches.length) {
@@ -638,7 +623,7 @@
     }
     panel.innerHTML = matches.map(item => item.type === 'field'
       ? `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-field="${esc(item.field)}"><span class="suggestion-mark" aria-hidden="true">✦</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">FIELD</span></button>`
-      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
+      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-suggestion-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-type"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
     panel.querySelectorAll('[data-suggestion-field]').forEach(button => button.addEventListener('click', () => {
       initial = 'All'; selectedField = button.dataset.suggestionField; selectedTopic = 'All'; savedOnly = false; visibleCount = 12;
       $('explore-query').value = ''; closeAllSearchSuggestions();
@@ -857,7 +842,7 @@
     input.setAttribute('aria-expanded', String(matches.length > 0));
     panel.innerHTML = matches.map(item => item.type === 'field'
       ? `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-field="${esc(item.field)}"><span class="suggestion-mark" aria-hidden="true">✦</span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">FIELD</span></button>`
-      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
+      : `<button type="button" class="search-suggestion" role="option" aria-selected="false" data-prompt-term="${item.index}"><span class="suggestion-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#i-type"/></svg></span><span class="suggestion-copy"><b>${esc(item.label)}</b><small>${esc(item.sub)}</small></span><span class="suggestion-kind">TERM</span></button>`).join('');
     panel.querySelectorAll('[data-prompt-field]').forEach(button => button.addEventListener('click', () => {
       $('prompt-field').value = button.dataset.promptField;
       $('prompt-query').value = '';
@@ -1113,15 +1098,15 @@
 
   // Guided routes through each field.
   const paths = [
-    { id: 'web-foundations', field: 'Web design', title: 'Make a site that works', desc: 'From page structure to a clearer path through the screen.', roots: ['Information architecture', 'Responsive design', 'Accessibility', 'Usability testing'], color: '#4ca78a' },
-    { id: 'agent-systems', field: 'AI agents', title: 'Give an agent a useful job', desc: 'Understand the pieces behind systems that reason and use tools.', roots: ['AI agent', 'Tool use', 'Agent memory', 'Evaluation'], color: '#8b77b7' },
-    { id: 'visual-language', field: 'Graphic design', title: 'Make an idea visible', desc: 'Build a visual vocabulary for hierarchy, type, color, and form.', roots: ['Visual hierarchy', 'Typography', 'Color theory', 'Composition'], color: '#d47f5b' },
-    { id: 'market-signal', field: 'Marketing', title: 'Find the signal in the story', desc: 'Connect a real audience with an offer worth remembering.', roots: ['Positioning', 'Audience', 'Campaign', 'Conversion rate'], color: '#ba9646' },
-    { id: 'product-humane', field: 'Product & UX', title: 'Design for real people', desc: 'Turn observation into thoughtful, testable product decisions.', roots: ['User research', 'Accessibility', 'Usability testing', 'User journey'], color: '#4c9f80' },
-    { id: 'software-trust', field: 'Software engineering', title: 'Ship a dependable service', desc: 'Trace the choices that make software maintainable and resilient.', roots: ['API', 'Code review', 'Observability', 'Reliability'], color: '#7188be' },
-    { id: 'data-decisions', field: 'Data & analytics', title: 'Trust the signal', desc: 'Move from a question to evidence, and from evidence to action.', roots: ['Metric', 'Cohort analysis', 'Data quality', 'Causal inference'], color: '#b57c9b' },
-    { id: 'color-language', field: 'Graphic design', title: 'Build color with intention', desc: 'Move from color properties to harmony, contrast, and image-making.', roots: ['Color theory', 'Color attributes', 'Hue', 'Color harmony', 'Color contrast', 'Monochromatic color scheme', 'Color grading'], color: '#4f9479' },
-    { id: 'practical-creative', field: 'Practical skills', title: 'Make an idea real', desc: 'Move from a clear brief to a useful piece of writing, design, media, or software.', roots: ['Graphic design', 'Content writing', 'Photography', 'Full-stack development'], color: '#4d9578' }
+    { id: 'web-foundations', field: 'Web design', title: 'Make a site that works', desc: 'From page structure to a clearer path through the screen.', roots: ['Information architecture', 'Responsive design', 'Accessibility', 'Usability testing'] },
+    { id: 'agent-systems', field: 'AI agents', title: 'Give an agent a useful job', desc: 'Understand the pieces behind systems that reason and use tools.', roots: ['AI agent', 'Tool use', 'Agent memory', 'Evaluation'] },
+    { id: 'visual-language', field: 'Graphic design', title: 'Make an idea visible', desc: 'Build a visual vocabulary for hierarchy, type, color, and form.', roots: ['Visual hierarchy', 'Typography', 'Color theory', 'Composition'] },
+    { id: 'market-signal', field: 'Marketing', title: 'Find the signal in the story', desc: 'Connect a real audience with an offer worth remembering.', roots: ['Positioning', 'Audience', 'Campaign', 'Conversion rate'] },
+    { id: 'product-humane', field: 'Product & UX', title: 'Design for real people', desc: 'Turn observation into thoughtful, testable product decisions.', roots: ['User research', 'Accessibility', 'Usability testing', 'User journey'] },
+    { id: 'software-trust', field: 'Software engineering', title: 'Ship a dependable service', desc: 'Trace the choices that make software maintainable and resilient.', roots: ['API', 'Code review', 'Observability', 'Reliability'] },
+    { id: 'data-decisions', field: 'Data & analytics', title: 'Trust the signal', desc: 'Move from a question to evidence, and from evidence to action.', roots: ['Metric', 'Cohort analysis', 'Data quality', 'Causal inference'] },
+    { id: 'color-language', field: 'Graphic design', title: 'Build color with intention', desc: 'Move from color properties to harmony, contrast, and image-making.', roots: ['Color theory', 'Color attributes', 'Hue', 'Color harmony', 'Color contrast', 'Monochromatic color scheme', 'Color grading'] },
+    { id: 'practical-creative', field: 'Practical skills', title: 'Make an idea real', desc: 'Move from a clear brief to a useful piece of writing, design, media, or software.', roots: ['Graphic design', 'Content writing', 'Photography', 'Full-stack development'] }
   ];
   function resolvePathTerm(root, field) {
     const exact = terms.find(t => t.field === field && t.name.toLowerCase() === root.toLowerCase());
@@ -1190,8 +1175,8 @@
     }).join('');
     $('graph-lines').innerHTML = lines;
     $('graph-nodes').innerHTML = `<button class="graph-node central" style="left:50%;top:50%" data-map-index="0"><span class="node-dot"></span>${esc(term.name)}</button>` + nodes.slice(1).map((item, index) => {
-      const [x, y] = nodePositions[index]; const color = fieldMeta[item.field]?.color || '#177e70';
-      return `<button class="graph-node" style="left:${x}%;top:${y}%;--node-color:${color}" data-map-index="${index + 1}"><span class="node-dot"></span><span>${esc(item.name)}</span></button>`;
+      const [x, y] = nodePositions[index];
+      return `<button class="graph-node" style="left:${x}%;top:${y}%" data-map-index="${index + 1}"><span class="node-dot"></span><span>${esc(item.name)}</span></button>`;
     }).join('');
     $('graph-nodes').querySelectorAll('[data-map-index]').forEach(button => button.addEventListener('click', () => {
       const next = nodes[Number(button.dataset.mapIndex)]; if (next) { mapTerm = next; renderMap(next); }
@@ -1241,9 +1226,15 @@
     $('quiz-score').textContent = String(quizScore);
     $('quiz-options').querySelectorAll('.quiz-option').forEach(option => {
       option.disabled = true;
-      if (Number(option.dataset.answerIndex) === terms.indexOf(quizAnswer)) option.classList.add('correct');
+      if (Number(option.dataset.answerIndex) === terms.indexOf(quizAnswer)) {
+        option.classList.add('correct');
+        option.querySelector('.option-letter').textContent = '✓';
+      }
     });
-    if (!correct) button.classList.add('wrong');
+    if (!correct) {
+      button.classList.add('wrong');
+      button.querySelector('.option-letter').textContent = '×';
+    }
     $('quiz-feedback').classList.toggle('wrong', !correct);
     $('quiz-feedback').innerHTML = `${correct ? 'Exactly right.' : `Close — the answer is ${esc(quizAnswer.name)}.`} <button type="button" id="quiz-review">Open the field note</button>`;
     $('quiz-review').addEventListener('click', () => openTerm(quizAnswer));

@@ -22,10 +22,10 @@
   <meta name="twitter:description" content="Explore practical creative and technical skills through clear meanings, everyday examples, field examples, and ready-to-use prompts." />
   <meta name="twitter:image" content="https://vocvia-showcase-2026.tabtest131.workers.dev/assets/subject-no-bg.webp" />
   <title>Vocvia — Learn the language behind the work</title>
-  <link rel="icon" href="/assets/vocvia.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/vocvia.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=8">
+  <link rel="stylesheet" href="/assets/guide.css?v=9">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -40,7 +40,7 @@
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.6"/><path d="m16.5 16.5 5 5"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
     <symbol id="i-step" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4Q17 3 12 6v15"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="m1.5 19 5.4-14h1.2l5.3 14M4 14h7m4-4q7-3.4 7 2v7m0-6q-8-.6-7 4c.7 3 5 2.4 7-.6" stroke-width="2.1"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2"/></symbol>
     <symbol id="i-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
@@ -124,8 +124,8 @@
               <rect x="2" y="13" width="9" height="9" rx="2"/>
               <rect x="13" y="13" width="9" height="9" rx="2"/>
             </svg>Browse fields</a>
-          <a href="#terms" class="side-link" data-view="terms"><svg class="book-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <use href="#i-book"/><path class="leaf" d="M12 6q5-3 10-2v15q-5-1-10 2Z"/>
+          <a href="#terms" class="side-link" data-view="terms"><svg class="type-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#i-type"/>
             </svg>Explore terms</a>
         </nav>
         <p class="sr-only" id="data-progress" role="status"><span id="data-progress-text">Loading terms…</span></p>
@@ -148,7 +148,7 @@
           <div class="section-line"><h2 id="daily-title">Word of the day</h2></div>
           <div class="flashcard">
             <div class="card-head">
-              <span id="home-day-field"><svg aria-hidden="true"><use href="#i-burst"/></svg><span></span></span>
+              <span id="home-day-field"><span></span></span>
               <button id="home-day-save" aria-pressed="false" aria-label="Save word"><svg aria-hidden="true"><use href="#i-bookmark"/></svg></button>
             </div>
             <h3 id="home-day-name"></h3>
@@ -158,7 +158,7 @@
             </div>
             <div class="card-controls">
               <button id="home-day-flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-6v6h6M4 14a8.2 8.2 0 0 0 14 4l3-3m0 6v-6h-6"/></svg><span>Show example</span></button>
-              <button id="home-day-open">Full note<svg aria-hidden="true"><use href="#i-book"/></svg></button>
+              <button id="home-day-open">Open note</button>
             </div>
           </div>
         </section>
@@ -166,35 +166,20 @@
           <div class="section-line"><h2 id="learn-title">Study tools</h2><span class="learned" hidden><b id="home-progress-count"></b> learned</span></div>
           <div class="tool-grid">
             <button data-view="practice">
-              <svg class="tile-art cube" aria-hidden="true" viewBox="0 0 100 80">
-                <g transform="rotate(-12 50 40)"><path d="M21 24 49 9l30 15v33L50 72 21 57Zm0 0 29 15 29-15M50 39v33"/>
-                <g class="pip"><circle cx="36" cy="48" r="5.5"/></g>
-                <g fill="currentColor" stroke="none"><ellipse cx="42" cy="20" rx="4" ry="2.5"/><ellipse cx="57" cy="27" rx="4" ry="2.5"/><ellipse cx="59" cy="57" rx="3" ry="4"/><ellipse cx="65" cy="48" rx="3" ry="4"/><ellipse cx="71" cy="39" rx="3" ry="4"/></g></g>
-              </svg>
-              <span>Take a quiz</span>
+              <span class="object" aria-hidden="true"></span>
+              <span>Quick quiz<small>Match a term to its meaning</small></span>
             </button>
             <button data-view="paths">
-              <svg class="tile-art steps" aria-hidden="true" viewBox="0 0 100 80">
-                <path d="M16 70V56h18V42h18V28h18v42ZM16 56l13-8h5m0 8 13-8v-6m-13 0 13-8h5m0 8 13-8v-6m-13 0 13-8h18L70 28m13-8v42l-13 8"/>
-                <circle class="pip" cx="67" cy="11" r="7.5"/>
-              </svg>
-              <span>Follow a path</span>
+              <span class="object" aria-hidden="true"></span>
+              <span>Learning paths<small>Study a field step by step</small></span>
             </button>
             <button data-view="map">
-              <svg class="tile-art network" aria-hidden="true" viewBox="0 0 100 80">
-                <path d="m27 19 23 22 24-20m-24 20 28 17m-28-17L22 59m28-18v26"/>
-                <g fill="var(--tile)"><circle cx="27" cy="19" r="9"/><circle cx="74" cy="21" r="7"/><circle cx="22" cy="59" r="7"/><circle cx="78" cy="58" r="10"/><circle cx="50" cy="67" r="5"/></g>
-                <circle class="pip" cx="50" cy="41" r="12"/>
-              </svg>
-              <span>Connect terms</span>
+              <span class="object" aria-hidden="true"></span>
+              <span>Concept map<small>See how terms connect</small></span>
             </button>
             <button data-view="prompts">
-              <svg class="tile-art speech" aria-hidden="true" viewBox="0 0 100 80">
-                <path d="M39 32h40q6 0 6 6v20q0 5-6 5h-4v9L61 63H39q-6 0-6-6V38q0-6 6-6Z"/>
-                <g class="bubble"><path fill="var(--tile)" d="M21 11h40q6 0 6 6v24q0 6-6 6H40L24 58V47h-3q-6 0-6-6V17q0-6 6-6Z"/>
-                <path class="pip" d="M41 18q2 10 11 11-9 1-11 11-2-10-11-11 9-1 11-11Z"/></g>
-              </svg>
-              <span>Try a prompt</span>
+              <span class="object" aria-hidden="true"></span>
+              <span>Prompt studio<small>Use a term in a prompt</small></span>
             </button>
           </div>
         </section>
@@ -298,6 +283,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toast-message">Done</span></div>
   <!-- Term data now streams after first paint (see streamTermData in app.js). -->
   <script defer src="/assets/term-icons.js?v=1"></script>
-  <script defer src="/assets/app.js?v=guide8"></script>
+  <script defer src="/assets/app.js?v=guide9"></script>
 </body>
 </html>

@@ -45,10 +45,11 @@ and a prompt that actually gets the result.
 
 The catalogue loads in chunks as you browse. The interface uses locally
 hosted DM Sans, a custom Vocvia wordmark and the original seated speaker artwork. It supports
-light and dark themes, keyboard navigation and reduced motion. The dark theme
+monochrome light and dark themes, keyboard navigation and reduced motion. The dark theme
 uses a separate pearl-suit portrait. Each Practical skills term has its own
 diagram. Other words without a dedicated diagram use a short letter mark.
 
+On desktop, the hero scales with the window height to keep search visible.
 As you scroll, the wordmark and speaker zoom out at different speeds. The footer
 letters rise in sequence as they come into view. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
