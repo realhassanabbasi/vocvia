@@ -9,7 +9,7 @@ they can describe what they want precisely, especially when prompting AI
 tools. Knowing the right word is the difference between "make it look nice"
 and a prompt that actually gets the result.
 
-**Live site:** https://vocvia.tabtest131.workers.dev
+**Live site:** https://vocvia-showcase-2026.tabtest131.workers.dev
 
 ## What's inside
 
