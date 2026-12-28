@@ -11,7 +11,7 @@ and a prompt that actually gets the result.
 
 [Live preview (owner sign-in)](https://vocvia-touch-preview.vexcort-2992.chatgpt.site) · [Current mobile screenshots](docs/Vocvia-mobile.jpg)
 
-The [original showcase](https://vocvia-showcase-2026.tabtest131.workers.dev) is a separate, earlier deployment. The `main` branch contains the complete current website, including its local images, fonts, vocabulary data and learning tools.
+The [original showcase](https://vocvia-showcase-2026.tabtest131.workers.dev) is a separate, earlier deployment. To publish the current version at a public `workers.dev` address, connect this repository to Cloudflare using the instructions below. The `main` branch contains the complete current website, including its local images, fonts, vocabulary data and learning tools.
 
 ## Interface preview
 
@@ -107,7 +107,8 @@ data/
   practical-skills.json   curated practical-skill areas and topics
   seeds/revised/          validated seed glossaries + source notes
 scripts/                  catalogue build / enrich / validate tooling
-wrangler.jsonc            Worker + D1 configuration (fill in your own ids)
+wrangler.jsonc            ready-to-deploy static Workers configuration
+wrangler.signup.jsonc     optional Worker + D1 configuration
 ```
 
 ## Run and deploy
@@ -118,6 +119,24 @@ tools run entirely in the browser.
 ```sh
 python3 -m http.server 8000 --directory public
 ```
+
+### Public Cloudflare Workers deployment
+
+Deploy the existing repository without any database or API credentials for the learning features. The default `wrangler.jsonc` serves the complete `public/` directory and enables a public Workers subdomain.
+
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to Workers & Pages.
+2. Create a Worker using the GitHub import option. Select this existing repository (`realhassanabbasi/vocvia`) and production branch `main`.
+3. Use `vocvia` as the Worker name, leave the build command empty, and set the deploy command to `npx wrangler deploy`.
+4. Deploy and open the public `workers.dev` URL shown in your dashboard. Future pushes to `main` can automatically update the connected Worker.
+
+Alternatively, deploy from an authenticated Wrangler session in a clone of the repository:
+
+```sh
+npx wrangler login
+npx wrangler deploy
+```
+
+See the [Cloudflare Git integration guide](https://developers.cloudflare.com/workers/ci-cd/builds/) for details. The exact live address depends on the account’s Workers subdomain. The public deployment does not require the optional signup backend.
 
 ### Optional email signup
 
@@ -131,17 +150,17 @@ link activates or changes a subscription. The link expires after 15 minutes.
 Expired pending records are cleared on subsequent signup requests.
 The site has no email form. No messages are sent by the tests.
 
-For a Worker deployment, supply your account and database IDs in wrangler.jsonc.
+For a separate signup-enabled Worker, set the database ID in `wrangler.signup.jsonc` (and your account ID if needed). This configuration uses a separate name (`vocvia-signup`) so the public learning site can remain unchanged.
 
 ```sh
-# 1. Create the D1 database and paste the printed id into wrangler.jsonc
+# 1. Create the D1 database and paste the printed id into wrangler.signup.jsonc
 npx wrangler d1 create vocvia-signups
 
 # 2. Apply the schema
-npx wrangler d1 migrations apply vocvia-signups --remote
+npx wrangler d1 migrations apply vocvia-signups --remote --config wrangler.signup.jsonc
 
-# 3. Deploy (also fills in your account_id in wrangler.jsonc)
-npx wrangler deploy
+# 3. Deploy the optional signup Worker
+npx wrangler deploy --config wrangler.signup.jsonc
 ```
 
 For local development:
