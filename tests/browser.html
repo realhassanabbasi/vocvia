@@ -56,9 +56,20 @@ for(const width of [320,1280]){
   frame.width=width;await pause(100);
   const header=q('.header-inner'),start=header.getBoundingClientRect().top;
   for(const y of [280,180]){
-    w.scrollTo(0,y);await pause(400);
+    w.scrollTo(0,y);
+    await ready(()=>w.scrollY===y&&q('.topbar').classList.contains('scrolled'));
     const rect=header.getBoundingClientRect();
     ck(w.scrollY===y&&rect.top>=0&&Math.abs(rect.top-start)<1&&rect.bottom<=w.innerHeight,'pinned header at '+width+' scroll '+y);
+    if(y===280){
+      for(const theme of ['light','dark']){
+        if(d.documentElement.dataset.theme!==theme)tap('#theme-toggle');
+        const style=w.getComputedStyle(header);
+        if((w.CSS.supports('backdrop-filter','blur(1px)')||w.CSS.supports('-webkit-backdrop-filter','blur(1px)'))&&!w.matchMedia('(prefers-reduced-transparency:reduce),(forced-colors:active)').matches){
+          ck((style.backdropFilter||style.webkitBackdropFilter).includes('blur('),'frosted '+theme+' '+width);
+        }
+        ck([header,q('.brand-wordmark'),q('#nav-more-trigger')].every(el=>w.getComputedStyle(el).opacity==='1'&&el.getBoundingClientRect().width>0),'opaque controls '+theme+' '+width);
+      }
+    }
   }
 }
 frame.width=320;
@@ -66,6 +77,7 @@ tap('#nav-more-trigger');ck(!q('#nav-more-menu').hidden,'mobile menu');
 d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
 ck(q('#nav-more-menu').hidden&&d.activeElement===q('#nav-more-trigger'),'escape focus');
 tap('#back-top');await ready(()=>w.scrollY===0);ck(d.activeElement===q('.brand'),'back to top');
+await ready(()=>!q('.topbar').classList.contains('scrolled'));
 log('Complete')
 }catch(e){log('FAIL '+e.stack)}};
 frame.src='/fixture12.html';

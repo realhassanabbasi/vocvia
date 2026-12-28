@@ -58,7 +58,8 @@ diagram. Other words without a dedicated diagram use a short letter mark.
 
 On desktop, the hero scales with the window height to keep search visible.
 As you scroll, the wordmark and speaker zoom out at different speeds. The centered
-header stays visible as you scroll. The translucent search bar places suggestions
+header stays pinned and takes on a frosted background as you scroll. Its logo
+and menu remain opaque in both themes. The translucent search bar places suggestions
 above or below the input to keep them clear of the header. The footer
 keeps the social links and a shortcut back to the top. Browsers
 with scroll timelines also move the photos inside field covers. Navigation

@@ -644,8 +644,15 @@
     $('explore-query').value = $('home-search').value.trim();
     selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
   });
-  // Leave room for the pinned navigation and the on-screen keyboard.
   const topbar = document.querySelector('.topbar');
+  function syncHeader() {
+    topbar.classList.toggle('scrolled', window.scrollY > 4);
+  }
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, {passive:true});
+  window.addEventListener('pageshow', syncHeader);
+
+  // Leave room for the pinned navigation and the on-screen keyboard.
   function positionHomeSuggestions() {
     const panel = $('home-suggestions');
     if (panel.hidden) return;
