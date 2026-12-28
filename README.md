@@ -9,7 +9,7 @@ they can describe what they want precisely, especially when prompting AI
 tools. Knowing the right word is the difference between "make it look nice"
 and a prompt that actually gets the result.
 
-**Live site:** https://vocvia-showcase-2026.tabtest131.workers.dev
+[Original showcase](https://vocvia-showcase-2026.tabtest131.workers.dev) · [Current mobile screenshots](docs/Vocvia-mobile.jpg)
 
 ## Interface preview
 
@@ -18,7 +18,7 @@ and a prompt that actually gets the result.
 <details>
 <summary>Mobile homepage in both themes</summary>
 
-![The speaker, dark vocabulary browser and quick study question on mobile](docs/Vocvia-mobile.jpg)
+![Vocvia header and home search in light and dark modes, alongside the study quiz](docs/Vocvia-mobile.jpg)
 
 </details>
 
@@ -94,7 +94,8 @@ public/
     speaker-pearl.webp    speaker artwork for dark mode
     term-icons.js         word-specific SVG diagrams
     editions-*.webp       two cover sheets for all 19 fields and study tools
-    vocvia.svg            brand icon
+    vocvia-icon.png       browser and home screen icon
+    vocvia-wordmark.png   header logo
     dm-sans.woff          local font (see dm-sans-LICENSE.txt)
 src/worker.js             Cloudflare Worker: assets + /api signup endpoint
 migrations/               D1 schema

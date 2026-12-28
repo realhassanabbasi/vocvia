@@ -22,10 +22,11 @@
   <meta name="twitter:description" content="Explore practical creative and technical skills through clear meanings, everyday examples, field examples, and ready-to-use prompts." />
   <meta name="twitter:image" content="https://vocvia-showcase-2026.tabtest131.workers.dev/assets/subject-no-bg.webp" />
   <title>Vocvia — Learn the language behind the work</title>
-  <link rel="icon" href="/assets/vocvia.svg?v=9" type="image/svg+xml">
+  <link rel="icon" href="/assets/vocvia-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/vocvia-icon.png">
   <link rel="preload" href="/assets/dm-sans.woff" as="font" crossorigin>
   <link rel="preload" href="/assets/subject-no-bg.webp" as="image">
-  <link rel="stylesheet" href="/assets/guide.css?v=12">
+  <link rel="stylesheet" href="/assets/guide.css?v=13">
 </head>
 <body data-current-view="home">
   <a class="skip-link" href="#workspace">Skip to content</a>
@@ -48,19 +49,32 @@
     <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10.5 8-4 8m7-8 4 8M8 19h8"/></symbol>
     <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3Z M7 9h10M7 12h6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="4" stroke-linecap="butt"/></symbol>
-    <symbol id="i-burst" viewBox="0 0 40 40">
-      <g stroke="currentColor" stroke-width="5" stroke-linecap="butt">
-        <path d="M0 20H40M20 0V40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/>
-        <path transform="rotate(22.5 20 20)" d="M0 20H40M20 0V40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/>
-      </g>
-    </symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
     <symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(-16 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/></g></symbol>
   </svg>
   <header class="topbar">
     <div class="header-inner">
-      <a class="brand" href="#home" data-view="home" aria-label="Vocvia home"><svg aria-hidden="true"><use href="#i-burst"/></svg>Vocvia</a>
+      <a class="brand" href="#home" data-view="home" aria-label="Vocvia home">
+        <svg class="brand-wordmark" viewBox="130 782 1776 368" aria-hidden="true" focusable="false">
+          <!-- Keep the original logo intact. Only the canvas and white ink adapt to the header. -->
+          <defs>
+            <filter id="logo-day" color-interpolation-filters="sRGB">
+              <feColorMatrix values="0.8670653 -1.9236431 0 0 1.1232444
+                -0.1290248 -0.8670653 0 0 1.0902078
+                0.0231634 -0.9589302 0 0 1.088708
+                0 0 0 1 0"/>
+            </filter>
+            <filter id="logo-night" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1.0281246 -0.0636089 0 0 0.0354843
+                0.0035156 0.9920489 0 0 0.0044355
+                0.0945919 0.8982126 0 0 0.0071954
+                0 0 0 1 0"/>
+            </filter>
+          </defs>
+          <image href="/assets/vocvia-wordmark.png" width="2000" height="2000"/>
+        </svg>
+      </a>
       <nav id="main-nav" aria-label="Main navigation">
         <button class="nav-tab" data-view="terms">Terms</button>
         <button class="nav-tab" data-view="fields">Fields</button>

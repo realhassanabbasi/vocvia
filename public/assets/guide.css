@@ -54,9 +54,11 @@ p{color:var(--muted);text-wrap:pretty}
   .header-inner{animation:nav-arrive .46s cubic-bezier(.2,.8,.2,1)}
   @keyframes nav-arrive{from{transform:translateY(-115%)}}
 }
-.brand{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-size:24px;letter-spacing:-.065em;font-weight:820;line-height:1}
-.brand svg{width:23px;height:23px;color:var(--accent);transition:transform .5s}
-.brand:hover svg{transform:rotate(90deg)}
+.brand{display:inline-flex;align-items:center;min-height:44px;border-radius:8px}
+.brand .brand-wordmark{width:122px;height:auto;overflow:hidden;transition:transform .22s ease-out}
+.brand-wordmark image{filter:url(#logo-day)}
+[data-theme=dark] .brand-wordmark image{filter:url(#logo-night)}
+.brand:hover .brand-wordmark{transform:translateY(-1px)}
 #main-nav,.tools,.nav-tab,#nav-more-trigger,.theme-toggle{display:flex;align-items:center}
 #main-nav{gap:2px}
 .nav-tab,#nav-more-trigger,.theme-toggle{min-height:44px;font-size:14px;font-weight:580;position:relative;border-radius:24px}
@@ -516,8 +518,7 @@ select{cursor:pointer;max-width:208px}
   :root{--gutter:5vw;scroll-padding-top:72px}
   .topbar{height:62px;padding-top:8px}
   .header-inner{height:54px;width:min(480px,100% - 24px);padding:0 4px 0 14px}
-  .brand{font-size:24px;gap:5px}
-  .brand svg{width:24px;height:24px}
+  .brand .brand-wordmark{width:clamp(94px,28vw,116px)}
   #main-nav,.path-badge,.graph-foot,.quiz-bottom>span,.modal-footer>span,.hero-search kbd{display:none}
   .mobile-link{display:flex}
   .tools{gap:0}
@@ -585,7 +586,6 @@ select{cursor:pointer;max-width:208px}
   .side-link{font-size:13px;gap:5px}
   .hero-search{padding-left:13px}
   #surprise{width:32px}
-  .brand{font-size:22px}
   .section-line h2{font-size:26px}
   .field-row strong{font-size:16px}
   .library-caption{gap:8px;font-size:12px}
