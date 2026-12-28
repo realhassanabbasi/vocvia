@@ -644,18 +644,30 @@
     $('explore-query').value = $('home-search').value.trim();
     selectedField = 'All'; initial = 'All'; selectedTopic = 'All'; savedOnly = false; visibleCount = 12; setView('terms');
   });
+  // Leave room for the pinned navigation and the on-screen keyboard.
+  const topbar = document.querySelector('.topbar');
+  function positionHomeSuggestions() {
+    const panel = $('home-suggestions');
+    if (panel.hidden) return;
+    const bar = $('home-search-form').getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const above = bar.top - Math.max(top, topbar.getBoundingClientRect().bottom) - 16;
+    const below = top + (viewport?.height ?? innerHeight) - bar.bottom - 16;
+    const openAbove = below < 390 && above > below;
+    panel.classList.toggle('above', openAbove);
+    panel.style.setProperty('--available', Math.max(0, openAbove ? above : below) + 'px');
+  }
   function renderSearchSuggestions(inputId, panelId) {
     const input = $(inputId), panel = $(panelId), query = input.value.trim();
     if (document.activeElement !== input || !termsReady) return;
     const matches = searchSuggestions(query, 5, inputId);
     const canSearch = normalizeSearch(query).length >= 2;
+    panel.hidden = !canSearch;
     if (canSearch && panelId === 'home-suggestions') {
-      const bar = input.form.getBoundingClientRect();
-      const below = innerHeight - bar.bottom;
-      panel.classList.toggle('above', below < 370 && bar.top > below);
+      positionHomeSuggestions();
       panel.scrollTop = 0;
     }
-    panel.hidden = !canSearch;
     input.setAttribute('aria-expanded', String(canSearch));
     if (!matches.length) {
       panel.innerHTML = canSearch ? '<div class="search-suggestion-empty" role="status">No close match yet. Try a shorter word or a field name.</div>' : '';
@@ -1484,18 +1496,22 @@
   function updateHero() {
     scrollFrame = 0;
     if (document.body.dataset.currentView !== 'home') return;
+    positionHomeSuggestions();
     const distance = Math.max(1, hero.clientHeight);
     const t = reducedMotion.matches ? 0 : Math.max(0, Math.min(scrollY / distance, 1));
     masthead.style.transform = t ? `translateY(${distance * .19 * t}px) scale(${1 - .48 * t})` : '';
     stage.style.transform = t ? `translateY(${distance * .09 * t}px) scale(${1 - .26 * t})` : '';
   }
   function requestHero() {
-    if (!scrollFrame && !reducedMotion.matches && document.body.dataset.currentView === 'home') {
+    if (!scrollFrame && document.body.dataset.currentView === 'home' &&
+        (!reducedMotion.matches || !$('home-suggestions').hidden)) {
       scrollFrame = requestAnimationFrame(updateHero);
     }
   }
   window.addEventListener('scroll', requestHero, {passive:true});
   window.addEventListener('resize', requestHero);
+  window.visualViewport?.addEventListener('resize', requestHero);
+  window.visualViewport?.addEventListener('scroll', requestHero);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) pendingTurn?.skipTransition();
     updateHero();
@@ -1504,24 +1520,6 @@
     document.querySelector('.brand').focus({preventScroll:true});
     window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
   });
-  // Ignore small scroll reversals and elastic overscroll at either edge.
-  const topbar = document.querySelector('.topbar');
-  let lastY = 0;
-  function revealNav() {
-    topbar.classList.remove('tucked');
-    lastY = Math.max(0, scrollY);
-  }
-  function trackNav() {
-    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
-    if (y < 80 || !$('nav-more-menu').hidden || topbar.querySelector(':focus-visible')) {
-      revealNav();
-    } else if (Math.abs(y - lastY) >= 14) {
-      topbar.classList.toggle('tucked', y > lastY);
-      lastY = y;
-    }
-  }
-  topbar.addEventListener('focusin', revealNav);
-  window.addEventListener('scroll', trackNav, {passive:true});
   updateHero();
 
   // Study tools use a single working preview. The quick question runs entirely

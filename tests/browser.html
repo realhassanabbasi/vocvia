@@ -17,6 +17,8 @@ ck(q('#home-suggestions').hidden,'failed part never exposes partial result');
 tap('#retry-data');await ready(()=>q('#data-progress').hidden);
 q('#home-search').focus();fire('#home-search','design');
 await ready(()=>q('.all-results'));
+const suggestions=q('#home-suggestions').getBoundingClientRect();
+ck(suggestions.height>0&&suggestions.top>=q('.topbar').getBoundingClientRect().bottom&&suggestions.bottom<=w.innerHeight,'suggestions clear pinned header');
 log('Results '+all('#home-suggestions small').map(x=>x.textContent));
 ck(new Set(all('#home-suggestions [data-suggestion-term] small').map(x=>x.textContent)).size>=2,'mixed fields')
 fire('#home-search','wireframe');await ready(()=>all('#home-suggestions b').filter(x=>x.textContent==='Wireframe').length===3)
@@ -49,8 +51,17 @@ await ready(()=>d.documentElement.scrollWidth<=d.documentElement.clientWidth)
 ck(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'mobile '+view)
 }
 await go('home');await pause(400)
-q('#home-search').blur();w.scrollTo(0,280);await ready(()=>q('.header-inner').getBoundingClientRect().bottom<=0);
-w.scrollTo(0,180);await ready(()=>q('.header-inner').getBoundingClientRect().top>=7);
+q('#home-search').blur();
+for(const width of [320,1280]){
+  frame.width=width;await pause(100);
+  const header=q('.header-inner'),start=header.getBoundingClientRect().top;
+  for(const y of [280,180]){
+    w.scrollTo(0,y);await pause(400);
+    const rect=header.getBoundingClientRect();
+    ck(w.scrollY===y&&rect.top>=0&&Math.abs(rect.top-start)<1&&rect.bottom<=w.innerHeight,'pinned header at '+width+' scroll '+y);
+  }
+}
+frame.width=320;
 tap('#nav-more-trigger');ck(!q('#nav-more-menu').hidden,'mobile menu');
 d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
 ck(q('#nav-more-menu').hidden&&d.activeElement===q('#nav-more-trigger'),'escape focus');

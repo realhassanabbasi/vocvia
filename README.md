@@ -52,13 +52,14 @@ the full catalogue in parallel, check each packed part and offer a retry after a
 failed request. Older browsers without gzip streams use the source chunks.
  The interface uses locally
 hosted DM Sans, a custom Vocvia wordmark and the original seated speaker artwork. It supports
-monochrome light and dark themes, keyboard navigation and reduced motion. The dark theme
+light and dark themes with subtle teal accents, keyboard navigation and reduced motion. The dark theme
 uses a separate pearl-suit portrait. Each Practical skills term has its own
 diagram. Other words without a dedicated diagram use a short letter mark.
 
 On desktop, the hero scales with the window height to keep search visible.
 As you scroll, the wordmark and speaker zoom out at different speeds. The centered
-header slides away on downward scroll and returns on upward scroll. The footer
+header stays visible as you scroll. The translucent search bar places suggestions
+above or below the input to keep them clear of the header. The footer
 keeps the social links and a shortcut back to the top. Browsers
 with scroll timelines also move the photos inside field covers. Navigation
 uses a short crossfade and keeps the header in place. Enable reduced motion on your device
