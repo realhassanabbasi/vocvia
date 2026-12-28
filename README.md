@@ -9,7 +9,9 @@ they can describe what they want precisely, especially when prompting AI
 tools. Knowing the right word is the difference between "make it look nice"
 and a prompt that actually gets the result.
 
-[Original showcase](https://vocvia-showcase-2026.tabtest131.workers.dev) · [Current mobile screenshots](docs/Vocvia-mobile.jpg)
+[Live preview (owner sign-in)](https://vocvia-touch-preview.vexcort-2992.chatgpt.site) · [Current mobile screenshots](docs/Vocvia-mobile.jpg)
+
+The [original showcase](https://vocvia-showcase-2026.tabtest131.workers.dev) is a separate, earlier deployment. The `main` branch contains the complete current website, including its local images, fonts, vocabulary data and learning tools.
 
 ## Interface preview
 
@@ -171,6 +173,10 @@ uses isolated progress and simulates one interrupted download.
 preview=$(python3 tests/prepare-preview.py)
 python3 -m http.server 8001 --directory "$preview"
 ```
+
+The current frontend has passed 103 browser checks, including search, study tools,
+responsive layouts and the pinned glass header in both themes. The four Node
+regression tests verify catalogue parity and the optional signup backend.
 
 ## Roadmap
 
